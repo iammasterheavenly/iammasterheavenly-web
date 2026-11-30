@@ -16,12 +16,14 @@ export default function Footer() {
         <div>
           <p className="text-sm font-semibold uppercase tracking-wider text-zinc-300">Explore</p>
           <ul className="mt-4 space-y-2 text-sm text-zinc-400">
-            <li><a href="#calculator" className="hover:text-gold">Petrol &amp; Trip Calculator</a></li>
-            <li><a href="#tools" className="hover:text-gold">Quote &amp; Savings Calculators</a></li>
-            <li><a href="#scripture" className="hover:text-gold">Scripture of the Day</a></li>
-            <li><a href="#showcase" className="hover:text-gold">Web Apps Showcase</a></li>
-            <li><a href="#ai" className="hover:text-gold">AI Assistants</a></li>
-            <li><a href="#ebooks" className="hover:text-gold">E-Books &amp; PDFs</a></li>
+            <li><a href="/#calculator" className="hover:text-gold">Petrol &amp; Trip Calculator</a></li>
+            <li><a href="/#tools" className="hover:text-gold">Quote &amp; Savings Calculators</a></li>
+            <li><a href="/#scripture" className="hover:text-gold">Scripture of the Day</a></li>
+            <li><a href="/#portfolio" className="hover:text-gold">Portfolio</a></li>
+            <li><a href="/#showcase" className="hover:text-gold">Web Apps Showcase</a></li>
+            <li><a href="/cv" className="hover:text-gold">CV — Ndikho Master Ndzima</a></li>
+            <li><a href="/#ai" className="hover:text-gold">AI Assistants</a></li>
+            <li><a href="/#ebooks" className="hover:text-gold">E-Books &amp; PDFs</a></li>
           </ul>
         </div>
 

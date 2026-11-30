@@ -2,6 +2,7 @@ import FuelCalculator from "../components/FuelCalculator.jsx";
 import ToolsSuite from "../components/ToolsSuite.jsx";
 import DailyScripture from "../components/DailyScripture.jsx";
 import AIAssistants from "../components/AIAssistants.jsx";
+import Portfolio from "../components/Portfolio.jsx";
 
 const SHOWCASE = [
   {
@@ -164,6 +165,16 @@ export default function Home() {
       </section>
 
       {/* Showcase */}
+      {/* Portfolio */}
+      <section id="portfolio" className="scroll-mt-20 border-t border-edge/60 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading eyebrow="Portfolio" title="Apps & platforms built by iammasterheavenly">
+            Real products, from idea to launch — mobile apps, web platforms and automation.
+          </SectionHeading>
+          <Portfolio />
+        </div>
+      </section>
+
       <section id="showcase" className="scroll-mt-20 border-t border-edge/60 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading eyebrow="Our Work" title="Full-Stack Web Apps & Calculators">

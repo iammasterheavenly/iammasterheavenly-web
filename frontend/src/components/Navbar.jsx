@@ -1,11 +1,13 @@
 import { useState } from "react";
 
+// "/#…" so the links also work from the /cv page.
 const LINKS = [
-  { href: "#calculator", label: "Calculators" },
-  { href: "#scripture", label: "Scripture" },
-  { href: "#showcase", label: "Our Work" },
-  { href: "#ai", label: "AI Assistants" },
-  { href: "#ebooks", label: "E-Books" },
+  { href: "/#calculator", label: "Calculators" },
+  { href: "/#portfolio", label: "Portfolio" },
+  { href: "/#showcase", label: "Our Work" },
+  { href: "/#ai", label: "AI Assistants" },
+  { href: "/#scripture", label: "Scripture" },
+  { href: "/cv", label: "CV" },
 ];
 
 export default function Navbar() {
@@ -14,7 +16,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-edge/70 bg-ink/80 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-        <a href="#home" className="flex items-center gap-2" onClick={() => setOpen(false)}>
+        <a href="/#home" className="flex items-center gap-2" onClick={() => setOpen(false)}>
           <span className="grid h-9 w-9 place-items-center rounded-lg bg-gold font-black text-ink">
             M
           </span>

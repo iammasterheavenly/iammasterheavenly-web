@@ -48,3 +48,14 @@ input[type="number"]::-webkit-inner-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
 }
+
+/* ---------- CV: clean A4 print / Save as PDF ---------- */
+@media print {
+  @page { size: A4; margin: 12mm 14mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  html { scroll-behavior: auto; color-scheme: light; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10pt; }
+  a { text-decoration: none; }
+  .cv-avoid-break { break-inside: avoid; page-break-inside: avoid; }
+  .cv-section h2 { break-after: avoid; }
+}
