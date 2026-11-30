@@ -129,8 +129,10 @@ export const PROJECTS = [
   },
   {
     name: "BACF Farmer Portal & Conference Platform",
-    blurb: "Full-stack web platform with role-based access control, audit logs, Mailchimp integration, and PayFast payment processing.",
-    skills: ["JavaScript (ES6+)", "React.js", "REST APIs", "SQL", "MySQL", "Git"],
+    blurb:
+      "Full-stack farmer portal and conference platform for the Black Agricultural Commodities Federation: registration and payments, bulk SMS and email (Clickatell, Mailchimp), invoices, staff roles and audit logs, and a check-in page with cash at the door and an attendance register, built for its 2nd International Conference (25–26 November 2026).",
+    skills: ["JavaScript (ES6+)", "React.js", "Node.js", "REST APIs", "SQL", "MySQL", "Git"],
+    link: { href: "/work/bacf", label: "Read the case study" },
   },
   {
     name: "Cross-Platform Ride-Hailing Mobile App",

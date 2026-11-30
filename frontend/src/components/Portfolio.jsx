@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PROJECTS } from "../data/cv.js";
+import { BACF } from "../data/bacf.js";
 
 const UC_URL = "https://iammasterheavenly.github.io/ultimate-connect-web/";
 
@@ -16,7 +17,7 @@ const UC_STACK = ["React Native (Expo)", "Expo Router", "Supabase / PostgreSQL",
 /** Portfolio — Ultimate Connect as the featured project, then the other key projects from the CV. */
 export default function Portfolio() {
   const [demo, setDemo] = useState(false);
-  const others = PROJECTS.filter((p) => !p.name.startsWith("Ultimate Connect"));
+  const others = PROJECTS.filter((p) => !p.name.startsWith("Ultimate Connect") && !p.name.startsWith("BACF"));
 
   return (
     <div className="space-y-6">
@@ -68,6 +69,41 @@ export default function Portfolio() {
                 className="h-[600px] w-full rounded-[1.6rem] bg-black" allow="geolocation" />
             </div>
           </div>
+        </div>
+      </article>
+
+      <article className="overflow-hidden rounded-2xl border border-gold/40 bg-panel">
+        <div className="grid gap-0 lg:grid-cols-[1.1fr_1fr]">
+          <div className="p-6 sm:p-8">
+            <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold">
+              Featured · Web Platform & Live Event
+            </span>
+            <h3 className="mt-3 text-2xl font-extrabold text-white">{BACF.title}</h3>
+            <p className="text-sm text-zinc-400">{BACF.client} · {BACF.period}</p>
+            <p className="mt-5 leading-relaxed text-zinc-300">
+              The farmer portal and conference tools for BACF's 2nd International Conference on Sweet Sorghum & Sugarcane:
+              registration and payments, bulk SMS and email, invoices, staff roles, a check-in page with cash at the door,
+              and the live Microsoft Teams stream.
+            </p>
+            <dl className="mt-5 grid grid-cols-2 gap-3">
+              {BACF.stats.slice(0, 4).map((s) => (
+                <div key={s.label} className="rounded-xl border border-edge bg-ink p-3">
+                  <dd className="text-xl font-extrabold text-gold">{s.value}</dd>
+                  <dt className="text-xs text-zinc-400">{s.label}</dt>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {BACF.stack.slice(0, 7).map((s) => <span key={s} className="rounded-md border border-edge bg-ink px-2 py-0.5 text-xs text-zinc-400">{s}</span>)}
+            </div>
+            <a href="/work/bacf" className="mt-6 inline-block rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
+              Read the case study →
+            </a>
+          </div>
+          <a href="/work/bacf" className="block border-t border-edge bg-ink/60 lg:border-l lg:border-t-0" aria-label="Open the BACF case study">
+            <img src="/portfolio/bacf/website-home.jpg" alt="bacf.africa conference section" loading="lazy"
+              className="h-full max-h-[520px] w-full object-cover object-top" />
+          </a>
         </div>
       </article>
 
