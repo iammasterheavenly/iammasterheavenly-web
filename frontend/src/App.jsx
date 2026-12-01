@@ -5,6 +5,7 @@ import WordOfTheDay from "./components/WordOfTheDay.jsx";
 import Home from "./pages/Home.jsx";
 import CvPage from "./pages/CvPage.jsx";
 import BacfCaseStudy from "./pages/BacfCaseStudy.jsx";
+import FounderPage from "./pages/FounderPage.jsx";
 
 export default function App() {
   // Visit /?wallpaper to see the scripture collage on its own at full strength
@@ -17,6 +18,8 @@ export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "");
   const isCv = path === "/cv";
   const isBacf = path === "/work/bacf";
+  const isFounder = path === "/founder" || path.startsWith("/founder/vlog/");
+  const vlogSlug = path.startsWith("/founder/vlog/") ? decodeURIComponent(path.slice("/founder/vlog/".length)) : null;
 
   return (
     // `isolate` keeps the -z-10 backdrop inside this stacking context, behind the content.
@@ -27,7 +30,7 @@ export default function App() {
       <div className="print:hidden"><WordOfTheDay /></div>
       <div className="sticky top-0 z-50 print:hidden"><Navbar /></div>
       <main className="flex-1">
-        {isCv ? <CvPage /> : isBacf ? <BacfCaseStudy /> : <Home />}
+        {isCv ? <CvPage /> : isBacf ? <BacfCaseStudy /> : isFounder ? <FounderPage slug={vlogSlug} /> : <Home />}
       </main>
       <div className="print:hidden"><Footer /></div>
     </div>

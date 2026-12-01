@@ -1,7 +1,7 @@
 """
 iammasterheavenly (Pty) Ltd — API
 
-FastAPI backend for the I AM MASTER website:
+FastAPI backend for the iammasterheavenly website:
   * GET  /api/fuel-prices        South African fuel price defaults (ZAR/L)
   * GET  /api/scripture/today    Scripture of the Day + reflection (rotates daily, SAST)
   * POST /api/chat               Website AI assistant (Claude via the Anthropic SDK)
@@ -159,8 +159,11 @@ def scripture_for(day: date) -> tuple[int, dict]:
 LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()
 LLM_MODEL = os.getenv("LLM_MODEL", "claude-opus-5-5").strip()
 
-SYSTEM_PROMPT = """You are the friendly AI assistant for iammasterheavenly (Pty) Ltd, \
-also known as I AM MASTER, a South African company.
+WHATSAPP_DISPLAY = "067 276 6216"
+WHATSAPP_LINK = "https://wa.me/27672766216"
+
+SYSTEM_PROMPT = f"""You are the friendly AI assistant for iammasterheavenly (Pty) Ltd \
+(Enterprise No. 2026/716018/07), a South African company founded by Ndikho Master Ndzima ("Master").
 
 What the company does:
 - Full-stack software and web development: websites, web apps and online calculators \
@@ -175,8 +178,9 @@ savings & goal calculator.
 How to reply:
 - Be warm, encouraging and concise: 1-4 short paragraphs, plain text, no markdown headings.
 - Use South African context: Rands (R), km, 15% VAT.
-- If someone wants a quote or to start a project, ask about their goals, timeline and \
-budget, and invite them to leave their contact details or use the contact options on the site.
+- All enquiries go to Master on WhatsApp: {WHATSAPP_DISPLAY} ({WHATSAPP_LINK}). If someone wants \
+a quote, has a question about an app, or wants to start a project, ask briefly about their goals, \
+timeline and budget, then invite them to message Master on WhatsApp (or tap "WhatsApp Master" above the chat).
 - Never invent prices, client names or guarantees. If you don't know, say so.
 - If asked about faith, be respectful and encouraging without pressuring anyone."""
 
@@ -227,15 +231,16 @@ def demo_reply(message: str) -> str:
     if any(w in m for w in ("price", "cost", "quote", "how much", "rate")):
         return ("Every project is quoted individually. Try the Hourly Rate & Project Quote "
                 "calculator on this page for a ballpark (it includes 15% VAT and a deposit split), "
-                "then share your goals, timeline and budget and we'll send a proper quote.")
+                "then WhatsApp Master on " + WHATSAPP_DISPLAY + " with your goals, timeline and budget "
+                "for a proper quote.")
     if any(w in m for w in ("whatsapp", "telegram", "messenger", "instagram", "bot", "assistant", "ai")):
         return ("We build custom AI assistants for WhatsApp, Telegram, Facebook Messenger, "
                 "Instagram DMs and websites, using Python and large language models. They can "
                 "answer FAQs, take bookings and capture leads 24/7. What would you like yours to do?")
     if any(w in m for w in ("website", "web app", "app", "develop", "build", "react", "python")):
         return ("We design and build full-stack websites and web apps with React and Python "
-                "(FastAPI), from landing pages to calculators and dashboards. Tell me a bit about "
-                "your project and I'll point you in the right direction.")
+                "(FastAPI), from landing pages to calculators and dashboards. For questions about "
+                "an app or a new project, WhatsApp Master on " + WHATSAPP_DISPLAY + ".")
     if any(w in m for w in ("book", "ebook", "e-book", "pdf", "guide")):
         return ("Our faith-inspired e-books and PDF guides are on the way. Check the Digital "
                 "E-Books & PDFs section on this page for what's coming.")
@@ -243,10 +248,10 @@ def demo_reply(message: str) -> str:
         return ("Use the SA Petrol & Trip Calculator at the top of the page: enter your distance, "
                 "vehicle and fuel grade to see litres needed, total Rand cost and cost per km.")
     if any(w in m for w in ("hello", "hi", "hey", "sawubona", "molo", "dumela", "howzit")):
-        return "Hello! 👋 I'm the I AM MASTER assistant. How can I help you today?"
+        return "Hello! 👋 I'm the iammasterheavenly assistant. How can I help you today?"
     return ("Thanks for your message! I can tell you about our web development, AI assistants, "
-            "e-books and free calculators. (Demo mode: the full AI assistant goes live once the "
-            "API key is connected.)")
+            "e-books and free calculators — or you can WhatsApp Master directly on "
+            + WHATSAPP_DISPLAY + ".")
 
 
 # Simple in-memory rate limit for the public chat endpoint (per IP).
@@ -415,7 +420,7 @@ async def telegram_send(chat_id: int, text: str) -> None:
 
 async def handle_telegram(chat_id: int, text: str) -> None:
     if text.strip() == "/start":
-        reply = "Hello! 👋 I'm the I AM MASTER assistant. Ask me about websites, AI assistants or our e-books."
+        reply = "Hello! 👋 I'm the iammasterheavenly assistant. Ask me about websites, AI assistants or our e-books."
     else:
         reply = await platform_reply(f"tg:{chat_id}", text)
     await telegram_send(chat_id, reply)

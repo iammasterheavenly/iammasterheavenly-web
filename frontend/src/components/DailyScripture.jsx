@@ -19,7 +19,7 @@ export default function DailyScripture() {
     };
   }, []);
 
-  const shareText = `"${verse.text}" — ${verse.reference} (${verse.translation})\n\n${verse.reflection}\n\nScripture of the Day · I AM MASTER`;
+  const shareText = `"${verse.text}" — ${verse.reference} (${verse.translation})\n\n${verse.reflection}\n\nScripture of the Day · iammasterheavenly`;
 
   const copy = async () => {
     try {

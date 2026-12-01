@@ -1,12 +1,14 @@
 import { useState } from "react";
+import { COMPANY } from "../lib/company.js";
 
-// "/#…" so the links also work from the /cv page.
+// "/#…" so the links also work from the /cv and /founder pages.
 const LINKS = [
   { href: "/#calculator", label: "Calculators" },
   { href: "/#portfolio", label: "Portfolio" },
   { href: "/#showcase", label: "Our Work" },
   { href: "/#ai", label: "AI Assistants" },
   { href: "/#scripture", label: "Scripture" },
+  { href: "/founder", label: "Founder" },
   { href: "/cv", label: "CV" },
 ];
 
@@ -21,10 +23,10 @@ export default function Navbar() {
             M
           </span>
           <span className="leading-tight">
-            <span className="block text-sm font-extrabold tracking-widest text-white">
-              I AM MASTER
+            <span className="block text-sm font-extrabold tracking-wide text-white">
+              iammasterheavenly
             </span>
-            <span className="block text-[11px] text-zinc-400">iammasterheavenly (Pty) Ltd</span>
+            <span className="block text-[11px] text-zinc-400">(Pty) Ltd · Reg. {COMPANY.enterpriseNo}</span>
           </span>
         </a>
 

@@ -1,4 +1,16 @@
-# iammasterheavenly (Pty) Ltd — I AM MASTER
+# iammasterheavenly (Pty) Ltd
+
+Enterprise No. 2026/716018/07 · Founder & Director: Ndikho Master Ndzima ("Master").
+All website enquiries go to Master's WhatsApp (067 276 6216) — set in `frontend/src/lib/company.js`.
+
+## Founder page (/founder) — gallery & vlog
+
+- **Photos:** drop .jpg/.png/.webp files into `frontend/src/content/founder/photos/`. The file name is the caption;
+  start it with a date (`2026-11-25 BACF conference.jpg`) to sort newest first. Name one `profile.jpg` for the
+  round picture at the top.
+- **Vlog posts:** add Markdown notes to `frontend/src/content/vlog/` (copy `_template.md`). Front matter:
+  `title`, `date`, `category` (Life | God | IT), optional `video` (YouTube or TikTok link), `summary`, `draft`.
+- Commit and push — Cloudflare rebuilds the site in about two minutes.
 
 Website for **iammasterheavenly (Pty) Ltd**, a South African **full-stack software &
 web development studio**, **AI assistant builder** and **faith-inspired digital publisher**.

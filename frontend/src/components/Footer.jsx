@@ -1,3 +1,5 @@
+import { COMPANY, WHATSAPP_DISPLAY, whatsappLink } from "../lib/company.js";
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -5,12 +7,16 @@ export default function Footer() {
     <footer id="about" className="border-t border-edge bg-panel/60">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4">
         <div className="md:col-span-2">
-          <p className="text-lg font-extrabold tracking-widest text-white">I AM MASTER</p>
-          <p className="mt-1 text-sm text-zinc-400">iammasterheavenly (Pty) Ltd</p>
+          <p className="text-lg font-extrabold tracking-wide text-white">iammasterheavenly</p>
+          <p className="mt-1 text-sm text-zinc-400">{COMPANY.name} · Enterprise No. {COMPANY.enterpriseNo}</p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
             A South African full-stack software and web development studio, AI assistant builder and
-            faith-inspired digital publisher.
+            faith-inspired digital publisher, founded by Master.
           </p>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
+            WhatsApp Master · {WHATSAPP_DISPLAY}
+          </a>
         </div>
 
         <div>
@@ -21,6 +27,7 @@ export default function Footer() {
             <li><a href="/#scripture" className="hover:text-gold">Scripture of the Day</a></li>
             <li><a href="/#portfolio" className="hover:text-gold">Portfolio</a></li>
             <li><a href="/#showcase" className="hover:text-gold">Web Apps Showcase</a></li>
+            <li><a href="/founder" className="hover:text-gold">Founder — Gallery &amp; Vlog</a></li>
             <li><a href="/cv" className="hover:text-gold">CV — Ndikho Master Ndzima</a></li>
             <li><a href="/#ai" className="hover:text-gold">AI Assistants</a></li>
             <li><a href="/#ebooks" className="hover:text-gold">E-Books &amp; PDFs</a></li>
@@ -30,17 +37,19 @@ export default function Footer() {
         <div>
           <p className="text-sm font-semibold uppercase tracking-wider text-zinc-300">Company</p>
           <ul className="mt-4 space-y-2 text-sm text-zinc-400">
-            <li>Registered in the Republic of South Africa</li>
+            <li>{COMPANY.name}</li>
+            <li>Enterprise No: {COMPANY.enterpriseNo}</li>
             <li>Private Company — (Pty) Ltd</li>
-            <li>Registration No: [CIPC number]</li>
+            <li>Registered in the Republic of South Africa</li>
+            <li>Founder &amp; Director: {COMPANY.founder}</li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-edge">
         <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-zinc-500 sm:px-6">
-          © {year} iammasterheavenly (Pty) Ltd. All rights reserved. Calculator results are estimates
-          only and not financial advice. Fuel prices are indicative; confirm the official price at the pump.
+          © {year} {COMPANY.name} (Enterprise No. {COMPANY.enterpriseNo}). All rights reserved. Calculator results
+          are estimates only and not financial advice. Fuel prices are indicative; confirm the official price at the pump.
           Scripture quotations from the King James Version (public domain).
         </p>
       </div>

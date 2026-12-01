@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { API_URL } from "../lib/api.js";
+import { WHATSAPP_NUMBER, whatsappLink } from "../lib/company.js";
 
 // Launch links come from environment variables so you can switch each channel
 // "live" without touching code. Leave a variable empty to show "Coming soon".
@@ -10,8 +11,9 @@ const CHANNELS = [
     id: "whatsapp",
     name: "WhatsApp",
     desc: "24/7 customer support, bookings and lead capture on the app South Africa uses most.",
-    handle: env.VITE_WHATSAPP_NUMBER, // digits only, e.g. 27821234567
-    href: (h) => `https://wa.me/${h.replace(/\D/g, "")}`,
+    // All enquiries go straight to Master's WhatsApp (override with VITE_WHATSAPP_NUMBER if needed).
+    handle: env.VITE_WHATSAPP_NUMBER || WHATSAPP_NUMBER,
+    href: (h) => `https://wa.me/${h.replace(/\D/g, "")}?text=${encodeURIComponent("Hi Master, I'd like an AI assistant for my business.")}`,
     color: "text-emerald-300 border-emerald-500/40 bg-emerald-500/10",
     icon: "M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z",
   },
@@ -46,7 +48,7 @@ const CHANNELS = [
 
 const GREETING = {
   role: "assistant",
-  content: "Hi! 👋 I'm the I AM MASTER assistant. Ask me about websites, AI chatbots, our calculators or e-books.",
+  content: "Hi! 👋 I'm the iammasterheavenly assistant. Ask me about websites, AI chatbots, our calculators or e-books — or tap \"WhatsApp Master\" to talk to Master directly.",
 };
 
 const SUGGESTIONS = [
@@ -54,6 +56,12 @@ const SUGGESTIONS = [
   "How much does a website cost?",
   "What tools do you offer?",
 ];
+
+// Pre-fill the WhatsApp message with the visitor's latest question, so Master sees it straight away.
+function lastQuestion(messages) {
+  const q = [...messages].reverse().find((m) => m.role === "user")?.content;
+  return q ? `Hi Master, I was chatting on your website: "${q.slice(0, 300)}"` : undefined;
+}
 
 function ChatWidget() {
   const [messages, setMessages] = useState([GREETING]);
@@ -114,14 +122,20 @@ function ChatWidget() {
         <div className="flex items-center gap-3">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-gold font-black text-ink">M</span>
           <div>
-            <p className="font-semibold text-white">I AM MASTER Assistant</p>
+            <p className="font-semibold text-white">iammasterheavenly Assistant</p>
             <p className="text-xs text-zinc-400">Python · FastAPI · Claude</p>
           </div>
         </div>
-        <span className="inline-flex items-center gap-2 rounded-full border border-edge px-3 py-1 text-xs text-zinc-300">
-          <span className={`h-2 w-2 rounded-full ${badge[1]}`} />
-          {badge[0]}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="hidden items-center gap-2 rounded-full border border-edge px-3 py-1 text-xs text-zinc-300 sm:inline-flex">
+            <span className={`h-2 w-2 rounded-full ${badge[1]}`} />
+            {badge[0]}
+          </span>
+          <a href={whatsappLink(lastQuestion(messages))} target="_blank" rel="noopener noreferrer"
+            className="rounded-full bg-emerald-500 px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-emerald-400">
+            WhatsApp Master
+          </a>
+        </div>
       </div>
 
       <div ref={scroller} className="flex-1 space-y-3 overflow-y-auto px-5 py-4" aria-live="polite">

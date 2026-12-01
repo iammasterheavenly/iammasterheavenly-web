@@ -1,6 +1,15 @@
 import { useState } from "react";
 import { PROJECTS } from "../data/cv.js";
 import { BACF } from "../data/bacf.js";
+import { whatsappLink } from "../lib/company.js";
+
+// "Questions about this app?" — goes straight to Master's WhatsApp.
+const AskOnWhatsApp = ({ app }) => (
+  <a href={whatsappLink(`Hi Master, I have a question about ${app}.`)} target="_blank" rel="noopener noreferrer"
+    className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
+    Questions? WhatsApp Master
+  </a>
+);
 
 const UC_URL = "https://iammasterheavenly.github.io/ultimate-connect-web/";
 // Android APK hosted as a GitHub release asset; "latest" always points at the newest release.
@@ -89,6 +98,7 @@ export default function Portfolio() {
                 className="rounded-lg border border-edge px-4 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-gold/60 hover:text-gold lg:hidden">
                 {demo ? "Hide demo" : "Try it here"}
               </button>
+              <AskOnWhatsApp app="Ultimate Connect" />
             </div>
             <p className="mt-3 text-xs text-zinc-500">
               Demo uses clearly labelled sample businesses. Android app: 105 MB APK — open it on your phone and allow installs from this source when asked.
@@ -178,6 +188,7 @@ export default function Portfolio() {
                 className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
                 Open the live app ↗
               </a>
+              <AskOnWhatsApp app="Spaza Stock" />
             </div>
             <div className="mt-5 rounded-xl border border-gold/40 bg-ink p-4">
               <p className="text-sm font-bold text-white">Demo login: try it without signing up</p>

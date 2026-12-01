@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { BACF, BACF_AREAS, BACF_SHOTS, BACF_TIMELINE } from "../data/bacf.js";
+import { whatsappLink } from "../lib/company.js";
 
 function Section({ title, kicker, children }) {
   return (
@@ -133,7 +134,8 @@ export default function BacfCaseStudy() {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a href="/#contact" className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">Start a conversation</a>
+          <a href={whatsappLink("Hi Master, I saw the BACF case study and I'd like something similar.")} target="_blank" rel="noopener noreferrer"
+            className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">WhatsApp Master</a>
           <a href="/cv" className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">View CV →</a>
         </div>
       </div>

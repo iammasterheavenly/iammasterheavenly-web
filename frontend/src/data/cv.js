@@ -42,7 +42,7 @@ export const EXPERIENCE = [
     dates: "September 2026 – Present",
     tracks: ["tech", "ops"],
     points: [
-      "Founded and registered a private South African tech enterprise (CIPC registered).",
+      "Founded and registered a private South African tech enterprise (CIPC Enterprise No. 2026/716018/07).",
       "Architecting the corporate web platform (React & Python) featuring interactive everyday utility calculators, web applications, and multi-platform AI chat assistants (WhatsApp, Telegram, Facebook, Instagram, TikTok).",
       "Leading full-stack development on a cross-platform ride-hailing mobile app (React Native Expo + Python backend) and an offline-first mobile POS and multi-store inventory system for independent mini-markets and spaza shops.",
     ],

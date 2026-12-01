@@ -3,6 +3,7 @@ import ToolsSuite from "../components/ToolsSuite.jsx";
 import DailyScripture from "../components/DailyScripture.jsx";
 import AIAssistants from "../components/AIAssistants.jsx";
 import Portfolio from "../components/Portfolio.jsx";
+import { COMPANY, WHATSAPP_DISPLAY, whatsappLink } from "../lib/company.js";
 
 const SHOWCASE = [
   {
@@ -98,21 +99,30 @@ export default function Home() {
         <div aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(245,197,66,0.15),transparent_60%)]" />
         <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-20 sm:px-6 sm:pt-28">
-          <p className="mb-4 inline-block rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold">
-            Proudly South African
-          </p>
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <p className="inline-block rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold">
+              Proudly South African
+            </p>
+            <p className="inline-block rounded-full border border-edge bg-ink/60 px-3 py-1 text-xs font-semibold tracking-wider text-zinc-300">
+              Enterprise No. {COMPANY.enterpriseNo}
+            </p>
+          </div>
           <h1 className="max-w-3xl text-4xl font-black leading-tight text-white sm:text-6xl">
             iammasterheavenly <span className="text-gold">(Pty) Ltd</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-300">
-            <span className="font-semibold text-white">I AM MASTER</span> is a full-stack software and
-            web development studio. We build websites, web apps and calculators, create custom AI
-            assistants for WhatsApp, Telegram, Messenger and Instagram, and publish faith-inspired
-            e-books and PDFs.
+            <span className="font-semibold text-white">iammasterheavenly</span> is a full-stack software and
+            web development studio founded by <a href="/founder" className="font-semibold text-white underline decoration-gold/60 underline-offset-4 hover:text-gold">Master</a>.
+            We build websites, web apps and calculators, create custom AI assistants for WhatsApp, Telegram,
+            Messenger and Instagram, and publish faith-inspired e-books and PDFs.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#ai" className="rounded-lg bg-gold px-5 py-3 font-semibold text-ink transition hover:bg-gold-dim">
               Try the AI Assistant
+            </a>
+            <a href={whatsappLink("Hi Master, I'd like to talk about a project with iammasterheavenly.")} target="_blank" rel="noopener noreferrer"
+              className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-5 py-3 font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
+              WhatsApp Master
             </a>
             <a href="#calculator"
               className="rounded-lg border border-edge px-5 py-3 font-semibold text-white transition hover:border-gold hover:text-gold">
@@ -246,11 +256,12 @@ export default function Home() {
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <h2 className="text-3xl font-bold text-white sm:text-4xl">Have a project in mind?</h2>
           <p className="mx-auto mt-3 max-w-2xl text-zinc-400">
-            Websites, web apps, calculators or an AI assistant for your business — tell the assistant
-            what you need and we'll take it from there.
+            Websites, web apps, calculators or an AI assistant for your business — message Master directly
+            on WhatsApp and we'll take it from there.
           </p>
-          <a href="#ai" className="mt-8 inline-block rounded-lg bg-gold px-6 py-3 font-semibold text-ink transition hover:bg-gold-dim">
-            Start a conversation
+          <a href={whatsappLink("Hi Master, I have a project in mind for iammasterheavenly.")} target="_blank" rel="noopener noreferrer"
+            className="mt-8 inline-block rounded-lg bg-gold px-6 py-3 font-semibold text-ink transition hover:bg-gold-dim">
+            WhatsApp Master · {WHATSAPP_DISPLAY}
           </a>
         </div>
       </section>

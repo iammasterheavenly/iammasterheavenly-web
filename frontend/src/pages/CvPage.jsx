@@ -44,7 +44,7 @@ export default function CvPage() {
 
   useEffect(() => {
     const prev = document.title;
-    document.title = `${PROFILE.name} — CV | I AM MASTER`;
+    document.title = `${PROFILE.name} — CV | iammasterheavenly`;
     return () => { document.title = prev; };
   }, []);
 
