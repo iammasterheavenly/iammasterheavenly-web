@@ -14,10 +14,32 @@ const UC_FEATURES = [
 ];
 const UC_STACK = ["React Native (Expo)", "Expo Router", "Supabase / PostgreSQL", "Leaflet / OpenStreetMap", "Android & Web"];
 
+const SPAZA_URL = "/spaza/";
+
+const SPAZA_FEATURES = [
+  "Works with no signal: sells and counts save on the phone, then sync",
+  "Scan barcodes to count, sell and add deliveries (cases become singles)",
+  "New item? Scan it and add the product on the spot",
+  "Credit book (“book”) with WhatsApp payment reminders",
+  "Stock transfers between sister shops, with shortages tracked",
+  "Owner dashboard: profit, missing stock and what to order",
+];
+const SPAZA_STACK = ["React Native (Expo)", "SQLite (offline)", "Python FastAPI", "MySQL / TiDB", "Android & Web"];
+const SPAZA_TILES = [
+  ["Sell", "Till & pay later", "#C2410C"],
+  ["Add stock", "Scan deliveries in", "#B45309"],
+  ["Count stock", "Scan & count", "#0B6E4F"],
+  ["Credit book", "Who owes", "#1FA855"],
+  ["Transfers", "Send & receive", "#0E7490"],
+  ["Other shops", "Stock at sister shops", "#0B4F8A"],
+];
+
 /** Portfolio — Ultimate Connect as the featured project, then the other key projects from the CV. */
 export default function Portfolio() {
   const [demo, setDemo] = useState(false);
-  const others = PROJECTS.filter((p) => !p.name.startsWith("Ultimate Connect") && !p.name.startsWith("BACF"));
+  const others = PROJECTS.filter(
+    (p) => !p.name.startsWith("Ultimate Connect") && !p.name.startsWith("BACF") && !p.name.startsWith("Spaza Stock"),
+  );
 
   return (
     <div className="space-y-6">
@@ -103,6 +125,73 @@ export default function Portfolio() {
           <a href="/work/bacf" className="block border-t border-edge bg-ink/60 lg:border-l lg:border-t-0" aria-label="Open the BACF case study">
             <img src="/portfolio/bacf/website-home.jpg" alt="bacf.africa conference section" loading="lazy"
               className="h-full max-h-[520px] w-full object-cover object-top" />
+          </a>
+        </div>
+      </article>
+
+      <article className="overflow-hidden rounded-2xl border border-gold/40 bg-panel">
+        <div className="grid gap-0 lg:grid-cols-[1.1fr_1fr]">
+          <div className="p-6 sm:p-8">
+            <div className="flex items-center gap-4">
+              <img src="/portfolio/spaza-stock-icon.svg" alt="Spaza Stock logo" width="72" height="72"
+                className="h-18 w-18 rounded-2xl" loading="lazy" />
+              <div>
+                <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold">
+                  Featured · Offline-First POS & Inventory
+                </span>
+                <h3 className="mt-2 text-2xl font-extrabold text-white">Spaza Stock</h3>
+                <p className="text-sm text-zinc-400">Count, sell and share stock between your shops</p>
+              </div>
+            </div>
+            <p className="mt-5 leading-relaxed text-zinc-300">
+              An inventory, till and multi-shop stock app built for spaza shops and mini-markets, where load-shedding and
+              patchy data are normal. Everything works offline on an ordinary phone and syncs when there is signal, so the
+              owner always knows what was sold, what is missing and what to order.
+            </p>
+            <ul className="mt-5 grid gap-2 text-sm text-zinc-300 sm:grid-cols-2">
+              {SPAZA_FEATURES.map((f) => (
+                <li key={f} className="flex gap-2"><span className="mt-0.5 text-gold" aria-hidden="true">✓</span>{f}</li>
+              ))}
+            </ul>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {SPAZA_STACK.map((s) => <span key={s} className="rounded-md border border-edge bg-ink px-2 py-0.5 text-xs text-zinc-400">{s}</span>)}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={SPAZA_URL} target="_blank" rel="noopener"
+                className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
+                Open the live app ↗
+              </a>
+            </div>
+            <p className="mt-3 text-xs text-zinc-500">Create a free shop to try it. The free server sleeps when idle, so the first sign-in can take a minute.</p>
+          </div>
+
+          {/* A drawn preview of the home screen (the real app needs its own tab for its offline database). */}
+          <a href={SPAZA_URL} target="_blank" rel="noopener" aria-label="Open Spaza Stock"
+            className="flex items-center justify-center border-t border-edge bg-ink/60 p-6 lg:border-l lg:border-t-0">
+            <div className="relative w-[300px] rounded-[2.2rem] border-[10px] border-zinc-800 bg-[#F4F6F5] shadow-2xl shadow-black/60">
+              <div className="absolute left-1/2 top-1.5 z-10 h-4 w-20 -translate-x-1/2 rounded-full bg-zinc-800" aria-hidden="true" />
+              <div className="rounded-t-[1.6rem] bg-[#0B6E4F] px-4 pb-3 pt-7 text-white">
+                <div className="flex items-center justify-between">
+                  <span className="text-base font-extrabold">Spaza Stock</span>
+                  <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-[#0B6E4F]">● Synced</span>
+                </div>
+              </div>
+              <div className="space-y-3 p-3">
+                <div className="rounded-xl bg-[#0F1A15] p-3 text-white">
+                  <p className="text-sm font-extrabold">Dashboard</p>
+                  <p className="text-[11px] text-zinc-300">Sales, profit, missing stock, what to order</p>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {SPAZA_TILES.map(([t, sub, c]) => (
+                    <div key={t} className="rounded-xl border border-zinc-200 bg-white p-2.5">
+                      <span className="mb-1.5 block h-7 w-7 rounded-lg" style={{ backgroundColor: c }} aria-hidden="true" />
+                      <p className="text-[13px] font-extrabold text-[#0F1A15]">{t}</p>
+                      <p className="text-[10px] leading-tight text-zinc-500">{sub}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </a>
         </div>
       </article>

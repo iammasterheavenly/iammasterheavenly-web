@@ -140,9 +140,11 @@ export const PROJECTS = [
     skills: ["React Native (Expo)", "Python", "REST APIs", "JavaScript (ES6+)"],
   },
   {
-    name: "Offline-First Retail POS & Inventory App",
-    blurb: "Mobile inventory counting, point-of-sale, and multi-store stock-linking app tailored for spaza shops and mini-markets.",
-    skills: ["React Native (Expo)", "SQLite", "JavaScript (ES6+)"],
+    name: "Spaza Stock — Offline-First POS & Inventory App",
+    blurb:
+      "Mobile inventory counting, point-of-sale, credit book and multi-store stock-linking app for spaza shops and mini-markets. Works offline and syncs to a Python (FastAPI) and MySQL backend.",
+    skills: ["React Native (Expo)", "SQLite", "Python", "SQL", "MySQL", "REST APIs", "JavaScript (ES6+)"],
+    link: { href: "/spaza/", label: "Live web app" },
   },
   {
     name: "Algorithmic Trading & Automation Pipeline",
