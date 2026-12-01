@@ -168,8 +168,9 @@ export default function Home() {
       {/* Portfolio */}
       <section id="portfolio" className="scroll-mt-20 border-t border-edge/60 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading eyebrow="Portfolio" title="Apps & platforms built by iammasterheavenly">
-            Real products, from idea to launch — mobile apps, web platforms and automation.
+          <SectionHeading eyebrow="Portfolio" title="Apps & platforms I've built">
+            Real products, from idea to launch — mobile apps, web platforms and automation. Each project says who it
+            was built for: iammasterheavenly's own products, or client work done as an intern at E-Africa Telecoms.
           </SectionHeading>
           <Portfolio />
         </div>

@@ -102,6 +102,11 @@ export default function Portfolio() {
             </span>
             <h3 className="mt-3 text-2xl font-extrabold text-white">{BACF.title}</h3>
             <p className="text-sm text-zinc-400">{BACF.client} · {BACF.period}</p>
+            <p className="mt-1 text-sm text-zinc-400">
+              Built during my internship at{" "}
+              <a href={BACF.employerHref} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">{BACF.employer}</a>
+              {" "}— an E-Africa Telecoms client project, not an iammasterheavenly project.
+            </p>
             <p className="mt-5 leading-relaxed text-zinc-300">
               The farmer portal and conference tools for BACF's 2nd International Conference on Sweet Sorghum & Sugarcane:
               registration and payments, bulk SMS and email, invoices, staff roles, a check-in page with cash at the door,

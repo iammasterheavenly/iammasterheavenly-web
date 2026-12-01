@@ -26,6 +26,7 @@ export const EXPERIENCE = [
   {
     role: "Full-Stack Software & Web Developer Intern",
     org: "E-Africa Telecoms (Africa Telecommunications)",
+    orgHref: "https://eafricatelecoms.co.za/",
     dates: "November 2026 – Present",
     tracks: ["tech"],
     points: [
@@ -49,10 +50,10 @@ export const EXPERIENCE = [
   {
     role: "Receptionist & Security Officer",
     org: "EC College",
-    dates: "Current (Concurrent Role)",
+    dates: "Until November 2026",
     tracks: ["ops"],
     points: [
-      "Manage front-desk reception, visitor access control, campus security monitoring, and daily administrative support.",
+      "Managed front-desk reception, visitor access control, campus security monitoring, and daily administrative support.",
     ],
   },
   {
@@ -130,7 +131,7 @@ export const PROJECTS = [
   {
     name: "BACF Farmer Portal & Conference Platform",
     blurb:
-      "Full-stack farmer portal and conference platform for the Black Agricultural Commodities Federation: registration and payments, bulk SMS and email (Clickatell, Mailchimp), invoices, staff roles and audit logs, and a check-in page with cash at the door and an attendance register, built for its 2nd International Conference (25–26 November 2026).",
+      "Built during my internship at E-Africa Telecoms (an E-Africa Telecoms client project, not an iammasterheavenly project). Full-stack farmer portal and conference platform for the Black Agricultural Commodities Federation: registration and payments, bulk SMS and email (Clickatell, Mailchimp), invoices, staff roles and audit logs, and a check-in page with cash at the door and an attendance register, built for its 2nd International Conference (25–26 November 2026).",
     skills: ["JavaScript (ES6+)", "React.js", "Node.js", "REST APIs", "SQL", "MySQL", "Git"],
     link: { href: "/work/bacf", label: "Read the case study" },
   },

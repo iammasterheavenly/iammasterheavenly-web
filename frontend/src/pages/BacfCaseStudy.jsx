@@ -14,7 +14,7 @@ function Section({ title, kicker, children }) {
 /** Case study — /work/bacf */
 export default function BacfCaseStudy() {
   useEffect(() => {
-    document.title = "BACF Farmer Portal case study | iammasterheavenly";
+    document.title = "BACF Farmer Portal case study | Ndikho Master Ndzima";
     window.scrollTo(0, 0);
   }, []);
 
@@ -126,7 +126,11 @@ export default function BacfCaseStudy() {
       <div className="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl border border-gold/40 bg-panel p-6 sm:flex-row sm:items-center">
         <div>
           <p className="font-bold text-white">Need a portal, event platform or website like this?</p>
-          <p className="text-sm text-zinc-400">Built by Ndikho Master Ndzima · iammasterheavenly (Pty) Ltd</p>
+          <p className="text-sm text-zinc-400">
+            Built by Ndikho Master Ndzima as a developer intern at{" "}
+            <a href={BACF.employerHref} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">{BACF.employer}</a>
+            {" "}— an E-Africa Telecoms client project, not an iammasterheavenly project.
+          </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <a href="/#contact" className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">Start a conversation</a>

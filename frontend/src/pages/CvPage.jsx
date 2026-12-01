@@ -155,6 +155,12 @@ export default function CvPage() {
                     </span>
                     <span className={`mt-1 text-zinc-500 transition print:hidden ${expanded ? "rotate-180 text-gold" : ""}`}><Icon d={ICONS.chevron} /></span>
                   </button>
+                  {job.orgHref && (
+                    <a href={job.orgHref} target="_blank" rel="noopener noreferrer"
+                      className="-mt-2 mb-3 ml-4 inline-block text-xs text-gold hover:underline print:m-0 print:text-[9pt] print:text-zinc-700">
+                      {job.orgHref.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗
+                    </a>
+                  )}
                   <ul className={`${expanded ? "" : "hidden"} list-disc space-y-1.5 px-4 pb-4 pl-9 text-sm leading-relaxed text-zinc-300 print:block print:space-y-0.5 print:px-0 print:pb-0 print:pl-5 print:pt-1 print:text-[9.5pt] print:leading-snug print:text-black`}>
                     {job.points.map((p) => <li key={p}>{p}</li>)}
                   </ul>

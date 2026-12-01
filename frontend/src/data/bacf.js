@@ -4,7 +4,9 @@
 export const BACF = {
   title: "BACF Farmer Portal & Conference Platform",
   client: "Black Agricultural Commodities Federation (BACF)",
-  role: "Full-Stack Software & Web Developer (via E-Africa Telecoms)",
+  role: "Full-Stack Software & Web Developer Intern at E-Africa Telecoms",
+  employer: "E-Africa Telecoms",
+  employerHref: "https://eafricatelecoms.co.za/",
   period: "November 2026",
   summary:
     "BACF is a federation of Black agricultural commodity organisations in South Africa. I develop and maintain its Farmer Portal (a dual dashboard for farmers and staff) and work on the bacf.africa website. In November 2026 I shipped the tools BACF needed for its 2nd International Conference & Awareness Workshop on Sweet Sorghum & Sugarcane (25–26 November, DLRRD Auditorium, Pretoria): registration and payments, bulk SMS and email, invoices, staff management, a check-in page for the door, and the live online stream.",
