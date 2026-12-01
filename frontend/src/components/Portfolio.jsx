@@ -17,6 +17,10 @@ const UC_FEATURES = [
 const UC_STACK = ["React Native (Expo)", "Expo Router", "Supabase / PostgreSQL", "Leaflet / OpenStreetMap", "Android & Web"];
 
 const SPAZA_URL = "/spaza/";
+const SPAZA_DEMO = [
+  { role: "Owner", note: "sees everything", phone: "082 000 0001", pin: "1234" },
+  { role: "Cashier", note: "sells, counts blind", phone: "082 000 0002", pin: "4321" },
+];
 
 const SPAZA_FEATURES = [
   "Works with no signal: sells and counts save on the phone, then sync",
@@ -175,7 +179,22 @@ export default function Portfolio() {
                 Open the live app ↗
               </a>
             </div>
-            <p className="mt-3 text-xs text-zinc-500">Create a free shop to try it. The free server sleeps when idle, so the first sign-in can take a minute.</p>
+            <div className="mt-5 rounded-xl border border-gold/40 bg-ink p-4">
+              <p className="text-sm font-bold text-white">Demo login: try it without signing up</p>
+              <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+                {SPAZA_DEMO.map((d) => (
+                  <div key={d.role} className="rounded-lg border border-edge bg-panel px-3 py-2">
+                    <dt className="text-xs text-zinc-400">{d.role} · {d.note}</dt>
+                    <dd className="font-mono font-semibold text-gold">{d.phone} <span className="text-zinc-500">PIN</span> {d.pin}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-3 text-xs leading-relaxed text-zinc-400">
+                On the login screen, tap <span className="text-zinc-200">Use</span> next to a demo login. Please leave your thoughts
+                with <span className="text-zinc-200">Send feedback</span> (on the login and home screens). Shared demo data, and the
+                free server sleeps when idle, so the first sign-in can take a minute.
+              </p>
+            </div>
           </div>
 
           {/* A drawn preview of the home screen (the real app needs its own tab for its offline database). */}
