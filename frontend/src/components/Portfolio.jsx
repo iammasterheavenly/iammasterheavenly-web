@@ -26,6 +26,7 @@ const UC_FEATURES = [
 const UC_STACK = ["React Native (Expo)", "Expo Router", "Supabase / PostgreSQL", "Leaflet / OpenStreetMap", "Android & Web"];
 
 const SPAZA_URL = "/spaza/";
+const SPAZA_GUIDE = "/portfolio/spaza-stock-user-guide.pdf";
 const SPAZA_DEMO = [
   { role: "Owner", note: "sees everything", phone: "082 000 0001", pin: "1234" },
   { role: "Cashier", note: "sells, counts blind", phone: "082 000 0002", pin: "4321" },
@@ -188,6 +189,10 @@ export default function Portfolio() {
                 className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
                 Open the live app ↗
               </a>
+              <a href={SPAZA_GUIDE} download="Spaza-Stock-User-Guide.pdf"
+                className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
+                Download the picture guide (PDF) ↓
+              </a>
               <AskOnWhatsApp app="Spaza Stock" />
             </div>
             <div className="mt-5 rounded-xl border border-gold/40 bg-ink p-4">
@@ -206,6 +211,11 @@ export default function Portfolio() {
                 free server sleeps when idle, so the first sign-in can take a minute.
               </p>
             </div>
+            <p className="mt-4 text-xs text-zinc-500">
+              Spaza Stock was created by iammasterheavenly. © {new Date().getFullYear()} iammasterheavenly (Pty) Ltd
+              (Enterprise No. 2026/716018/07). All rights reserved. The app, its design, name, logo and guide may not be
+              copied or reproduced without written permission.
+            </p>
           </div>
 
           {/* A drawn preview of the home screen (the real app needs its own tab for its offline database). */}
