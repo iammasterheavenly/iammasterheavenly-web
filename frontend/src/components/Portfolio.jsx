@@ -27,6 +27,8 @@ const UC_STACK = ["React Native (Expo)", "Expo Router", "Supabase / PostgreSQL",
 
 const SPAZA_URL = "/spaza/";
 const SPAZA_GUIDE = "/portfolio/spaza-stock-user-guide.pdf";
+const SPAZA_MANUAL = "/portfolio/spaza-stock-quick-start-manual.pdf";
+const SPAZA_LEGAL = "/portfolio/spaza-stock-legal-and-ip-notices.pdf";
 const SPAZA_DEMO = [
   { role: "Owner", note: "sees everything", phone: "082 000 0001", pin: "1234" },
   { role: "Cashier", note: "sells, counts blind", phone: "082 000 0002", pin: "4321" },
@@ -192,6 +194,14 @@ export default function Portfolio() {
               <a href={SPAZA_GUIDE} download="Spaza-Stock-User-Guide.pdf"
                 className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
                 Download the picture guide (PDF) ↓
+              </a>
+              <a href={SPAZA_MANUAL} download="Spaza-Stock-Quick-Start-Manual.pdf"
+                className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
+                Shopkeeper quick-start manual (PDF) ↓
+              </a>
+              <a href={SPAZA_LEGAL} target="_blank" rel="noopener"
+                className="rounded-lg border border-edge px-4 py-2.5 text-sm font-semibold text-zinc-300 transition hover:border-gold hover:text-gold">
+                Licence, IP &amp; POPIA notices (PDF)
               </a>
               <AskOnWhatsApp app="Spaza Stock" />
             </div>
