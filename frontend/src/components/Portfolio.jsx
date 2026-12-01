@@ -3,6 +3,8 @@ import { PROJECTS } from "../data/cv.js";
 import { BACF } from "../data/bacf.js";
 
 const UC_URL = "https://iammasterheavenly.github.io/ultimate-connect-web/";
+// Android APK hosted as a GitHub release asset; "latest" always points at the newest release.
+const UC_APK_URL = "https://github.com/iammasterheavenly/ultimate-connect-web/releases/latest/download/UltimateConnect.apk";
 
 const UC_FEATURES = [
   "Location-based discovery with an interactive map and category pins",
@@ -75,12 +77,18 @@ export default function Portfolio() {
                 className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
                 Open the live app ↗
               </a>
+              <a href={UC_APK_URL} download
+                className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
+                Download for Android ↓
+              </a>
               <button type="button" onClick={() => setDemo((v) => !v)} aria-expanded={demo}
                 className="rounded-lg border border-edge px-4 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-gold/60 hover:text-gold lg:hidden">
                 {demo ? "Hide demo" : "Try it here"}
               </button>
             </div>
-            <p className="mt-3 text-xs text-zinc-500">Demo uses clearly labelled sample businesses.</p>
+            <p className="mt-3 text-xs text-zinc-500">
+              Demo uses clearly labelled sample businesses. Android app: 105 MB APK — open it on your phone and allow installs from this source when asked.
+            </p>
           </div>
 
           {/* Live demo in a phone frame — always on large screens, on demand on phones (it's a full app). */}
