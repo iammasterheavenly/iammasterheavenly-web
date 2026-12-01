@@ -3,6 +3,7 @@ import ToolsSuite from "../components/ToolsSuite.jsx";
 import DailyScripture from "../components/DailyScripture.jsx";
 import AIAssistants from "../components/AIAssistants.jsx";
 import Portfolio from "../components/Portfolio.jsx";
+import TradingRobots from "../components/TradingRobots.jsx";
 import { COMPANY, WHATSAPP_DISPLAY, whatsappLink } from "../lib/company.js";
 
 const SHOWCASE = [
@@ -47,6 +48,13 @@ const SHOWCASE = [
     blurb: "Booking systems, portals, internal tools and calculators built around how your business works.",
     stack: ["React", "Python", "APIs"],
     href: "#contact",
+  },
+  {
+    tag: "Service",
+    title: "Custom Trading Robots",
+    blurb: "Automated trading robots built around your strategy and trading style, plus ready-made robots for sale.",
+    stack: ["MetaTrader 5", "MQL5", "Python"],
+    href: "#trading",
   },
 ];
 
@@ -114,7 +122,8 @@ export default function Home() {
             <span className="font-semibold text-white">iammasterheavenly</span> is a full-stack software and
             web development studio founded by <a href="/founder" className="font-semibold text-white underline decoration-gold/60 underline-offset-4 hover:text-gold">Master</a>.
             We build websites, web apps and calculators, create custom AI assistants for WhatsApp, Telegram,
-            Messenger and Instagram, and publish faith-inspired e-books and PDFs.
+            Messenger and Instagram, build custom trading robots that automate a trader's strategy, and publish
+            faith-inspired e-books and PDFs.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#ai" className="rounded-lg bg-gold px-5 py-3 font-semibold text-ink transition hover:bg-gold-dim">
@@ -130,10 +139,11 @@ export default function Home() {
             </a>
           </div>
 
-          <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-edge pt-6">
+          <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-6 border-t border-edge pt-6 sm:grid-cols-4">
             {[
               ["Web Development", "React · Python"],
               ["AI Assistants", "4 platforms"],
+              ["Trading Robots", "Custom & ready-made"],
               ["E-Books & PDFs", "Faith-inspired"],
             ].map(([a, b]) => (
               <div key={a}>
@@ -210,6 +220,16 @@ export default function Home() {
               </a>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Trading robots */}
+      <section id="trading" className="scroll-mt-20 border-t border-edge/60 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading eyebrow="Trading Robots" title="Automate your trading strategy">
+            Custom trading robots designed for your trading style — or buy one of our ready-made robots.
+          </SectionHeading>
+          <TradingRobots />
         </div>
       </section>
 

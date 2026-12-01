@@ -10,8 +10,8 @@ export default function Footer() {
           <p className="text-lg font-extrabold tracking-wide text-white">iammasterheavenly</p>
           <p className="mt-1 text-sm text-zinc-400">{COMPANY.name} · Enterprise No. {COMPANY.enterpriseNo}</p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
-            A South African full-stack software and web development studio, AI assistant builder and
-            faith-inspired digital publisher, founded by Master.
+            A South African full-stack software and web development studio, AI assistant and trading robot
+            builder, and faith-inspired digital publisher, founded by Master.
           </p>
           <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"
             className="mt-5 inline-flex items-center gap-2 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
@@ -29,6 +29,7 @@ export default function Footer() {
             <li><a href="/#showcase" className="hover:text-gold">Web Apps Showcase</a></li>
             <li><a href="/founder" className="hover:text-gold">Founder — Gallery &amp; Vlog</a></li>
             <li><a href="/cv" className="hover:text-gold">CV — Ndikho Master Ndzima</a></li>
+            <li><a href="/#trading" className="hover:text-gold">Trading Robots</a></li>
             <li><a href="/#ai" className="hover:text-gold">AI Assistants</a></li>
             <li><a href="/#ebooks" className="hover:text-gold">E-Books &amp; PDFs</a></li>
           </ul>
@@ -49,7 +50,9 @@ export default function Footer() {
       <div className="border-t border-edge">
         <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-zinc-500 sm:px-6">
           © {year} {COMPANY.name} (Enterprise No. {COMPANY.enterpriseNo}). All rights reserved. Calculator results
-          are estimates only and not financial advice. Fuel prices are indicative; confirm the official price at the pump.
+          are estimates only and not financial advice. Trading involves a high risk of loss; trading robots are software
+          tools, not financial advice, and backtested results do not guarantee future performance. Fuel prices are
+          indicative; confirm the official price at the pump.
           Scripture quotations from the King James Version (public domain).
         </p>
       </div>

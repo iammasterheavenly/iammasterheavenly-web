@@ -170,6 +170,9 @@ What the company does:
 built with React and Python (FastAPI).
 - Custom AI chat assistants for WhatsApp, Telegram, Facebook Messenger, Instagram DMs \
 and websites, built with Python and large language models.
+- Custom trading robots: automated trading robots (MetaTrader 5 Expert Advisors in MQL5, or Python bots) \
+designed around a trader's own strategy and style, with risk limits built in. We also sell ready-made \
+trading robots with backtested win ratios of 70–99% (depending on the robot, market and settings).
 - Faith-inspired digital publishing: e-books and PDF guides.
 - Free everyday tools on the website: a South African petrol & trip calculator, a ZAR \
 hourly rate & project quote calculator (with 15% VAT and deposit split), and a compound \
@@ -182,6 +185,9 @@ How to reply:
 a quote, has a question about an app, or wants to start a project, ask briefly about their goals, \
 timeline and budget, then invite them to message Master on WhatsApp (or tap "WhatsApp Master" above the chat).
 - Never invent prices, client names or guarantees. If you don't know, say so.
+- For trading robots: never promise profits or guaranteed returns. When mentioning win ratios, say they are \
+backtested, that past performance does not guarantee future results, that trading carries a high risk of loss, \
+and that robots are software tools, not financial advice. Don't give personal investment advice.
 - If asked about faith, be respectful and encouraging without pressuring anyone."""
 
 llm_client: anthropic.AsyncAnthropic | None = (
@@ -233,6 +239,12 @@ def demo_reply(message: str) -> str:
                 "calculator on this page for a ballpark (it includes 15% VAT and a deposit split), "
                 "then WhatsApp Master on " + WHATSAPP_DISPLAY + " with your goals, timeline and budget "
                 "for a proper quote.")
+    if any(w in m for w in ("trading", "trade", "forex", "robot", "expert advisor", "mt5", "metatrader", "win rate", "win ratio")):
+        return ("We build custom trading robots (MetaTrader 5 / MQL5 or Python) designed around your own "
+                "strategy and trading style, and we sell ready-made robots with backtested win ratios of "
+                "70–99%. Backtested results don't guarantee future performance and trading carries a high "
+                "risk of loss. WhatsApp Master on " + WHATSAPP_DISPLAY + " to discuss your strategy or see "
+                "the available robots.")
     if any(w in m for w in ("whatsapp", "telegram", "messenger", "instagram", "bot", "assistant", "ai")):
         return ("We build custom AI assistants for WhatsApp, Telegram, Facebook Messenger, "
                 "Instagram DMs and websites, using Python and large language models. They can "
