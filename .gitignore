@@ -20,6 +20,3 @@ Thumbs.db
 .vscode/
 .idea/
 .obsidian/
-
-# Spaza Stock web build: its assets live under .../node_modules/... paths
-!frontend/public/spaza/**/node_modules/
