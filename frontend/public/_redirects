@@ -16,6 +16,7 @@
 /spaza/register /spaza/ 200
 /spaza/sell /spaza/ 200
 /spaza/settings /spaza/ 200
+/spaza/team /spaza/ 200
 /spaza/transfer/* /spaza/ 200
 /spaza/transfer/new /spaza/ 200
 /spaza/transfers /spaza/ 200
