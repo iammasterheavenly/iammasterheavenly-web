@@ -1,0 +1,48 @@
+# Keeps the website's saved fuel prices in sync with the official monthly SA prices.
+# Free on GitHub Actions. Runs every 3 hours; commits only when prices change,
+# which triggers Cloudflare Pages to rebuild the website automatically.
+# It also pings the Render API so the live price cache refreshes.
+name: Sync SA fuel prices
+
+on:
+  schedule:
+    - cron: "15 */3 * * *"   # every 3 hours (UTC), e.g. 00:15 UTC = 02:15 SAST
+  workflow_dispatch:          # "Run workflow" button on GitHub for a manual sync
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fuel-prices
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch official prices
+        run: python .github/scripts/sync_fuel_prices.py
+
+      - name: Commit if prices changed
+        run: |
+          if git diff --quiet -- backend/data/fuel_prices.json frontend/src/data/fuel_prices.json; then
+            echo "Prices unchanged."
+            exit 0
+          fi
+          git config user.name "fuel-price-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/data/fuel_prices.json frontend/src/data/fuel_prices.json
+          git commit -m "Sync official SA fuel prices"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
+
+      - name: Wake the API so its price cache refreshes
+        continue-on-error: true
+        run: curl -fsS --max-time 90 https://iammasterheavenly-api.onrender.com/api/fuel-prices > /dev/null && echo "API refreshed"
