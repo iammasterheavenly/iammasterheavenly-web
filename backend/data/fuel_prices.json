@@ -1,0 +1,39 @@
+{
+  "source": "Automobile Association of South Africa (aa.co.za/fuel-pricing)",
+  "synced_at": "2026-12-02T13:11:42Z",
+  "rows": [
+    {
+      "updatedOn": "2026-10-05",
+      "unleaded95Inland": 30.25,
+      "unleaded93Inland": 29.88,
+      "diesel50Inland": 32.8,
+      "diesel500Inland": 31.95,
+      "unleaded95Coast": 29.38,
+      "unleaded93Coast": 29.09,
+      "diesel50Coast": 32.03,
+      "diesel500Coast": 31.08
+    },
+    {
+      "updatedOn": "2026-11-04",
+      "unleaded95Inland": 30.24,
+      "unleaded93Inland": 29.87,
+      "diesel50Inland": 31.6,
+      "diesel500Inland": 30.85,
+      "unleaded95Coast": 29.37,
+      "unleaded93Coast": 29.08,
+      "diesel50Coast": 30.83,
+      "diesel500Coast": 29.98
+    },
+    {
+      "updatedOn": "2026-12-02",
+      "unleaded95Inland": 26.72,
+      "unleaded93Inland": 26.35,
+      "diesel50Inland": 30.66,
+      "diesel500Inland": 30.37,
+      "unleaded95Coast": 25.85,
+      "unleaded93Coast": 25.56,
+      "diesel50Coast": 29.89,
+      "diesel500Coast": 29.5
+    }
+  ]
+}

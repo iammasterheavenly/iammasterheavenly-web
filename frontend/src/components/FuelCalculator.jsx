@@ -6,21 +6,11 @@ import {
   SAFETY_BUFFER_LITRES, calculateTrip, convertConsumption, toL100,
 } from "../lib/fuelMath.js";
 
-// Last known official prices (effective 4 Nov 2026). Shown instantly and kept if
-// the free-tier backend is asleep or unreachable. Keep in sync with backend/main.py.
-const FALLBACK = {
-  effective_date: "2026-11-04",
-  prices: [
-    { id: "inland-95", label: "Unleaded 95", region: "inland", fuel: "95", price_per_litre: 30.24 },
-    { id: "inland-93", label: "Unleaded 93", region: "inland", fuel: "93", price_per_litre: 29.87 },
-    { id: "inland-d50", label: "Diesel 50ppm", region: "inland", fuel: "d50", price_per_litre: 31.6 },
-    { id: "inland-d500", label: "Diesel 500ppm", region: "inland", fuel: "d500", price_per_litre: 30.85 },
-    { id: "coastal-95", label: "Unleaded 95", region: "coastal", fuel: "95", price_per_litre: 29.37 },
-    { id: "coastal-93", label: "Unleaded 93", region: "coastal", fuel: "93", price_per_litre: 29.08 },
-    { id: "coastal-d50", label: "Diesel 50ppm", region: "coastal", fuel: "d50", price_per_litre: 30.83 },
-    { id: "coastal-d500", label: "Diesel 500ppm", region: "coastal", fuel: "d500", price_per_litre: 29.98 },
-  ],
-};
+import { snapshotPayload, todaySAST } from "../lib/fuelSnapshot.js";
+
+// Official prices saved by the GitHub Actions sync job (data/fuel_prices.json).
+// Shown instantly, then replaced by the live API result once it answers.
+const FALLBACK = snapshotPayload();
 
 const FUELS = [
   { id: "95", label: "Unleaded 95" },
@@ -39,8 +29,24 @@ const labelClass = "mb-2 block text-sm font-medium text-zinc-300";
 const chip = (on) =>
   `rounded-lg border px-3 py-2 text-sm transition ${on ? "border-gold bg-gold/10 text-white" : "border-edge bg-ink text-zinc-300 hover:border-zinc-500"}`;
 
-const formatDate = (iso) =>
-  new Date(`${iso}T12:00:00`).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" });
+const formatDate = (iso, weekday = false) =>
+  iso
+    ? new Date(`${iso}T12:00:00`).toLocaleDateString("en-ZA", {
+        ...(weekday && { weekday: "short" }), day: "numeric", month: "long", year: "numeric",
+      })
+    : "—";
+
+/** "today 15:11" / "1 Dec, 21:40" in South African time. */
+function formatChecked(isoUtc) {
+  if (!isoUtc) return "—";
+  const d = new Date(isoUtc);
+  const tz = { timeZone: "Africa/Johannesburg" };
+  const sameDay = d.toLocaleDateString("en-ZA", tz) === new Date().toLocaleDateString("en-ZA", tz);
+  const time = d.toLocaleTimeString("en-ZA", { ...tz, hour: "2-digit", minute: "2-digit" });
+  return sameDay ? `today ${time}` : `${d.toLocaleDateString("en-ZA", { ...tz, day: "numeric", month: "short" })}, ${time}`;
+}
+
+const daysBetween = (a, b) => Math.round((new Date(`${b}T12:00:00`) - new Date(`${a}T12:00:00`)) / 86_400_000);
 
 // ---- Saved vehicle profile (per browser) -----------------------------------
 // Remembers vehicle, consumption, units, tank size, condition, driving and fuel
@@ -495,10 +501,7 @@ export default function FuelCalculator() {
             </div>
           </dl>
           <div className="mt-auto space-y-2">
-            <p className="text-[11px] leading-relaxed text-zinc-500">
-              Official prices via the Automobile Association of South Africa, effective {formatDate(priceData.effective_date)}.
-              Diesel figures are official wholesale prices; pump prices may differ slightly. Estimates only.
-            </p>
+            <FuelPriceDates data={priceData} status={priceStatus} region={region} />
             <p className="text-[11px] text-zinc-500">
               Your vehicle settings are saved on this device.{" "}
               <button type="button" onClick={forgetProfile} className="text-gold hover:underline">Reset</button>
@@ -506,6 +509,69 @@ export default function FuelCalculator() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Dates for the official prices: in effect since, previous change, next change, last checked. */
+function FuelPriceDates({ data, status, region }) {
+  const today = todaySAST();
+  const age = daysBetween(data.effective_date, today);
+  const fresh = age >= 0 && age <= 7;
+  const up = data.upcoming;
+  const upRegion = up?.prices.filter((p) => p.region === region && ["95", "93", "d50"].includes(p.fuel)) ?? [];
+
+  return (
+    <div className="space-y-3">
+      {up && (
+        <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-100">
+          <p className="font-semibold">New prices announced — in effect from {formatDate(up.effective_date, true)}</p>
+          <ul className="mt-2 space-y-1">
+            {upRegion.map((p) => (
+              <li key={p.id} className="flex justify-between gap-2">
+                <span>{p.label}</span>
+                <span>
+                  R {zar.format(p.price_per_litre)}
+                  {p.change_from_last_month != null && p.change_from_last_month !== 0 && (
+                    <span className={p.change_from_last_month > 0 ? "text-red-300" : "text-emerald-300"}>
+                      {" "}({p.change_from_last_month > 0 ? "+" : "−"}{zar.format(Math.abs(p.change_from_last_month))})
+                    </span>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <dl className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-edge bg-ink/50 p-3 text-xs text-zinc-400">
+        <div className="col-span-2 flex items-center justify-between gap-2">
+          <dt>Prices in effect since</dt>
+          <dd className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
+            {formatDate(data.effective_date, true)}
+            {fresh && <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-300">{age === 0 ? "New today" : "New"}</span>}
+          </dd>
+        </div>
+        <div>
+          <dt>Previous change</dt>
+          <dd className="text-zinc-200">{formatDate(data.previous_effective_date)}</dd>
+        </div>
+        <div>
+          <dt>{up ? "Next change (announced)" : "Next change expected"}</dt>
+          <dd className="text-zinc-200">{formatDate(data.next_expected_date, true)}</dd>
+        </div>
+        <div className="col-span-2">
+          <dt>Last checked</dt>
+          <dd className="text-zinc-200">
+            {formatChecked(data.checked_at)}
+            <span className="text-zinc-500">{status === "live" ? " · live" : status === "loading" ? " · checking now…" : " · saved copy"}</span>
+          </dd>
+        </div>
+      </dl>
+      <p className="text-[11px] leading-relaxed text-zinc-500">
+        Official regulated prices via the Automobile Association of South Africa (aa.co.za), synced automatically.
+        SA prices change monthly, usually on the first Wednesday. Diesel figures are official wholesale prices; pump prices
+        may differ slightly. Estimates only.
+      </p>
     </div>
   );
 }
@@ -716,8 +782,8 @@ function PriceBadge({ status, effectiveDate }) {
   };
   const text = {
     loading: "Fetching official prices…",
-    live: `Official prices · ${formatDate(effectiveDate)}`,
-    stale: `Last known prices · ${formatDate(effectiveDate)}`,
+    live: `Official prices · effective ${formatDate(effectiveDate)}`,
+    stale: `Synced prices · effective ${formatDate(effectiveDate)}`,
   };
   return (
     <span className={`inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-xs ${styles[status]}`}>

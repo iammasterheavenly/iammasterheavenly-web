@@ -60,15 +60,19 @@ APP_VERSION = "2.0.0"
 SAST = timezone(timedelta(hours=2))  # South Africa has no daylight saving
 
 # ---------------------------------------------------------------------------
-# Fuel prices (ZAR per litre) — live official prices
-# South African fuel prices are regulated and change monthly (usually the first
-# Wednesday). We read the official figures published by the Automobile
-# Association of South Africa (aa.co.za/fuel-pricing), cache them for a few
-# hours, and fall back to the last known prices below if AA can't be reached.
-# Keep FALLBACK_* in sync with FALLBACK_PRICES in FuelCalculator.jsx.
+# Fuel prices (ZAR per litre) — live official prices, synced automatically
+# South African fuel prices are regulated and change monthly: the Department of
+# Mineral and Petroleum Resources announces them (usually a day or two before) and
+# they take effect at 00:01 on the first Wednesday of the month. We read the
+# official figures published by the Automobile Association of South Africa
+# (aa.co.za/fuel-pricing), re-check every hour, and pick the row in effect *today*
+# (South African time) — rows dated in the future are shown as "upcoming".
+# If AA can't be reached we use data/fuel_prices.json, which a free GitHub Actions
+# job (.github/workflows/fuel-prices.yml) refreshes every few hours.
 # ---------------------------------------------------------------------------
 AA_FUEL_URL = "https://aa.co.za/wp-admin/admin-ajax.php"
-FUEL_CACHE_SECONDS = 6 * 60 * 60
+FUEL_CACHE_SECONDS = 60 * 60  # re-check hourly so a new month's prices appear within the hour
+FUEL_SNAPSHOT = Path(__file__).parent / "data" / "fuel_prices.json"
 
 # (id, label, region, fuel, AA field name)
 FUEL_GRADES = [
@@ -82,38 +86,68 @@ FUEL_GRADES = [
     ("coastal-d500", "Diesel 500ppm", "coastal", "d500", "diesel500Coast"),
 ]
 
-FALLBACK_EFFECTIVE = "2026-11-04"
-FALLBACK_PRICES = {
-    "unleaded95Inland": 30.24, "unleaded93Inland": 29.87, "diesel50Inland": 31.60, "diesel500Inland": 30.85,
-    "unleaded95Coast": 29.37, "unleaded93Coast": 29.08, "diesel50Coast": 30.83, "diesel500Coast": 29.98,
-}
-
 _fuel_cache: dict = {"data": None, "fetched": 0.0}
 
 
-def _build_fuel_payload(current: dict, previous: dict | None, effective: str, live: bool) -> dict:
-    prices = []
+def first_wednesday_after(iso: str) -> str:
+    """First Wednesday of the month after `iso` — when SA's next adjustment usually takes effect."""
+    d = date.fromisoformat(iso)
+    y, m = (d.year + 1, 1) if d.month == 12 else (d.year, d.month + 1)
+    first = date(y, m, 1)
+    return (first + timedelta(days=(2 - first.weekday()) % 7)).isoformat()  # Mon=0 … Wed=2
+
+
+def split_rows(rows: list[dict], today: str) -> tuple[dict, dict | None, dict | None]:
+    """Pick the price row in effect today, the one before it, and the next announced one (if any)."""
+    rows = sorted((r for r in rows if r.get("updatedOn")), key=lambda r: r["updatedOn"])
+    past = [r for r in rows if r["updatedOn"] <= today]
+    future = [r for r in rows if r["updatedOn"] > today]
+    current = past[-1] if past else rows[-1]
+    previous = past[-2] if len(past) > 1 else None
+    upcoming = future[0] if future else None
+    return current, previous, upcoming
+
+
+def _grade_list(row: dict, compare_to: dict | None) -> list[dict]:
+    out = []
     for gid, label, region, fuel, field in FUEL_GRADES:
-        price = float(current[field])
-        change = round(price - float(previous[field]), 2) if previous and previous.get(field) else None
-        prices.append({
-            "id": gid,
-            "label": label,
-            "region": region,
-            "fuel": fuel,
-            "price_per_litre": price,
-            "change_from_last_month": change,
+        price = float(row[field])
+        change = round(price - float(compare_to[field]), 2) if compare_to and compare_to.get(field) else None
+        out.append({
+            "id": gid, "label": label, "region": region, "fuel": fuel,
+            "price_per_litre": price, "change_from_last_month": change,
         })
+    return out
+
+
+def build_fuel_payload(current: dict, previous: dict | None, upcoming: dict | None,
+                       live: bool, checked_at: str) -> dict:
+    effective = current["updatedOn"]
     return {
         "currency": "ZAR",
         "unit": "per_litre",
-        "effective_date": effective,
+        "effective_date": effective,                       # prices in effect now
+        "previous_effective_date": previous["updatedOn"] if previous else None,
+        "next_expected_date": upcoming["updatedOn"] if upcoming else first_wednesday_after(effective),
+        "upcoming": {                                      # announced but not yet in effect
+            "effective_date": upcoming["updatedOn"],
+            "prices": _grade_list(upcoming, current),
+        } if upcoming else None,
+        "checked_at": checked_at,                          # when we last checked the official source (UTC)
         "live": live,
         "source": "Automobile Association of South Africa (aa.co.za) — official regulated prices"
-        if live else "Last known official prices (live source unavailable)",
+        if live else "Last synced official prices (live source unavailable)",
         "note": "Petrol prices are regulated retail prices. Diesel figures are official wholesale prices; pumps may differ slightly.",
-        "prices": prices,
+        "prices": _grade_list(current, previous),
     }
+
+
+def _snapshot_payload() -> dict:
+    """Prices saved by the GitHub Actions sync job — used if the live source is down."""
+    snap = json.loads(FUEL_SNAPSHOT.read_text(encoding="utf-8"))
+    today = datetime.now(SAST).date().isoformat()
+    current, previous, upcoming = split_rows(snap["rows"], today)
+    return build_fuel_payload(current, previous, upcoming, live=False, checked_at=snap.get("synced_at"))
 
 
 async def get_fuel_prices() -> dict:
@@ -124,17 +158,19 @@ async def get_fuel_prices() -> dict:
         async with httpx.AsyncClient(timeout=15, headers={"User-Agent": "iammasterheavenly-fuel-calculator/1.0"}) as http:
             r = await http.post(AA_FUEL_URL, data={"action": "getFuelPricesStart"})
             r.raise_for_status()
-            rows = r.json()[0]["prices"]["fuelPrices"]
-        rows = sorted(rows, key=lambda row: row["updatedOn"], reverse=True)
-        current, previous = rows[0], (rows[1] if len(rows) > 1 else None)
-        payload = _build_fuel_payload(current, previous, current["updatedOn"], live=True)
+            data = r.json()[0]
+        rows = list(data["prices"]["fuelPrices"]) + list((data.get("upcoming") or {}).get("fuelPrices") or [])
+        today = datetime.now(SAST).date().isoformat()
+        current, previous, upcoming = split_rows(rows, today)
+        payload = build_fuel_payload(current, previous, upcoming, live=True,
+                                     checked_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
         _fuel_cache.update(data=payload, fetched=now)
         return payload
     except Exception as e:  # network error, layout change, etc.
-        log.warning("Live fuel prices unavailable, using fallback: %s", e)
+        log.warning("Live fuel prices unavailable, using synced snapshot: %s", e)
         if _fuel_cache["data"]:
             return _fuel_cache["data"]  # last successful live fetch
-        return _build_fuel_payload(FALLBACK_PRICES, None, FALLBACK_EFFECTIVE, live=False)
+        return _snapshot_payload()
 
 # ---------------------------------------------------------------------------
 # Scripture of the Day
