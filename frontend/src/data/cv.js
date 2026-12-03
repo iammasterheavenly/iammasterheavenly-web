@@ -174,7 +174,7 @@ export const EXPERIENCE = [
   },
   {
     role: "DJ (Self-employed)",
-    org: "Events & entertainment, Gauteng",
+    org: "Events & entertainment, Eastern Cape & Gauteng",
     dates: "2017 – 2018",
     tracks: ["ops"],
     points: [
