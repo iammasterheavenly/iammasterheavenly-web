@@ -6,6 +6,7 @@ const LINKS = [
   { href: "/#calculator", label: "Calculators" },
   { href: "/#portfolio", label: "Portfolio" },
   { href: "/#showcase", label: "Our Work" },
+  { href: "/#va", label: "Virtual Assistant" },
   { href: "/#trading", label: "Trading Robots" },
   { href: "/#ai", label: "AI Assistants" },
   { href: "/#scripture", label: "Scripture" },

@@ -209,6 +209,7 @@ and websites, built with Python and large language models.
 - Custom trading robots: automated trading robots (MetaTrader 5 Expert Advisors in MQL5, or Python bots) \
 designed around a trader's own strategy and style, with risk limits built in. We also sell ready-made \
 trading robots with backtested win ratios of 70–99% (depending on the robot, market and settings).
+- Remote virtual assistant (VA) and admin support for busy founders and CEOs (in South Africa, \nthe UK or anywhere): inbox management, calendar and scheduling across time zones, workflow and \ntask tracking in Asana, Trello or Notion, multi-business admin, and daily or weekly briefings. \nPart-time, full-time or per project; South Africa is only 1-2 hours ahead of the UK.
 - Faith-inspired digital publishing: e-books and PDF guides.
 - Free everyday tools on the website: a South African petrol & trip calculator, a ZAR \
 hourly rate & project quote calculator (with 15% VAT and deposit split), and a compound \
@@ -275,6 +276,12 @@ def demo_reply(message: str) -> str:
                 "calculator on this page for a ballpark (it includes 15% VAT and a deposit split), "
                 "then WhatsApp Master on " + WHATSAPP_DISPLAY + " with your goals, timeline and budget "
                 "for a proper quote.")
+    if any(w in m for w in ("virtual assistant", "virtual admin", " va ", "va?", "inbox", "calendar", "diary", "admin support", "personal assistant", "secretary")) or m.strip() == "va":
+        return ("Yes, we offer a remote virtual assistant service for busy founders and CEOs, in South Africa, "
+                "the UK or anywhere. That covers inbox management, calendar and scheduling across time zones, "
+                "keeping your tasks organised in Asana, Trello or Notion, admin across several businesses, and "
+                "short daily or weekly briefings. WhatsApp Master on " + WHATSAPP_DISPLAY + " to discuss what you "
+                "need, or see the Virtual Assistant section on this page.")
     if any(w in m for w in ("trading", "trade", "forex", "robot", "expert advisor", "mt5", "metatrader", "win rate", "win ratio")):
         return ("We build custom trading robots (MetaTrader 5 / MQL5 or Python) designed around your own "
                 "strategy and trading style, and we sell ready-made robots with backtested win ratios of "

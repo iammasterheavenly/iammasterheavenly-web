@@ -4,6 +4,7 @@ import DailyScripture from "../components/DailyScripture.jsx";
 import AIAssistants from "../components/AIAssistants.jsx";
 import Portfolio from "../components/Portfolio.jsx";
 import TradingRobots from "../components/TradingRobots.jsx";
+import VirtualAssistant from "../components/VirtualAssistant.jsx";
 import { COMPANY, WHATSAPP_DISPLAY, whatsappLink } from "../lib/company.js";
 
 const SHOWCASE = [
@@ -48,6 +49,13 @@ const SHOWCASE = [
     blurb: "Booking systems, portals, internal tools and calculators built around how your business works.",
     stack: ["React", "Python", "APIs"],
     href: "#contact",
+  },
+  {
+    tag: "Service",
+    title: "Virtual Assistant & Admin Support",
+    blurb: "Remote inbox, calendar and workflow management for busy founders and CEOs, in South Africa, the UK and beyond.",
+    stack: ["Google Workspace", "Asana", "Notion"],
+    href: "#va",
   },
   {
     tag: "Service",
@@ -122,7 +130,7 @@ export default function Home() {
             <span className="font-semibold text-white">iammasterheavenly</span> is a full-stack software and
             web development studio founded by <a href="/founder" className="font-semibold text-white underline decoration-gold/60 underline-offset-4 hover:text-gold">Master</a>.
             We build websites, web apps and calculators, create custom AI assistants for WhatsApp, Telegram,
-            Messenger and Instagram, build custom trading robots that automate a trader's strategy, and publish
+            Messenger and Instagram, offer remote virtual assistant support for busy business owners, build custom trading robots that automate a trader's strategy, and publish
             faith-inspired e-books and PDFs.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -220,6 +228,16 @@ export default function Home() {
               </a>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Virtual assistant */}
+      <section id="va" className="scroll-mt-20 border-t border-edge/60 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading eyebrow="Virtual Assistant" title="Remote admin support for busy business owners">
+            Inbox, calendar and workflow management for founders and CEOs running one business or several — from South Africa, for clients anywhere.
+          </SectionHeading>
+          <VirtualAssistant />
         </div>
       </section>
 

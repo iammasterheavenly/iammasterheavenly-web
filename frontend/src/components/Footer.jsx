@@ -10,7 +10,7 @@ export default function Footer() {
           <p className="text-lg font-extrabold tracking-wide text-white">iammasterheavenly</p>
           <p className="mt-1 text-sm text-zinc-400">{COMPANY.name} · Enterprise No. {COMPANY.enterpriseNo}</p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
-            A South African full-stack software and web development studio, AI assistant and trading robot
+            A South African full-stack software and web development studio, remote virtual assistant service, AI assistant and trading robot
             builder, and faith-inspired digital publisher, founded by Master.
           </p>
           <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"
@@ -29,6 +29,7 @@ export default function Footer() {
             <li><a href="/#showcase" className="hover:text-gold">Web Apps Showcase</a></li>
             <li><a href="/founder" className="hover:text-gold">Founder — Gallery &amp; Vlog</a></li>
             <li><a href="/cv" className="hover:text-gold">CV — Ndikho Master Ndzima</a></li>
+            <li><a href="/#va" className="hover:text-gold">Virtual Assistant</a></li>
             <li><a href="/#trading" className="hover:text-gold">Trading Robots</a></li>
             <li><a href="/#ai" className="hover:text-gold">AI Assistants</a></li>
             <li><a href="/#ebooks" className="hover:text-gold">E-Books &amp; PDFs</a></li>
