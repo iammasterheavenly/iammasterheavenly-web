@@ -78,6 +78,8 @@ function Brand() {
 
 function Login({ onDone }) {
   const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
+  const [needCode, setNeedCode] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -86,11 +88,17 @@ function Login({ onDone }) {
     setBusy(true);
     setError("");
     try {
-      await api("/login", { method: "POST", body: JSON.stringify({ password }) });
+      await api("/login", { method: "POST", body: JSON.stringify({ password, code: needCode ? code : undefined }) });
       setPassword("");
+      setCode("");
       onDone();
     } catch (err) {
-      setError(err.message);
+      if (err.message === "2FA_REQUIRED") {
+        setNeedCode(true);
+      } else {
+        setError(err.message);
+        if (needCode) setCode("");
+      }
     } finally {
       setBusy(false);
     }
@@ -107,10 +115,18 @@ function Login({ onDone }) {
             onChange={(e) => setPassword(e.target.value)}
             className="w-full rounded-xl border border-edge bg-panel px-4 py-4 text-base text-white outline-none focus:border-gold focus:ring-2 focus:ring-gold/30" />
         </label>
+        {needCode && (
+          <label className="block">
+            <span className="mb-2 block text-sm text-zinc-400">6-digit code from your authenticator app (or a backup code)</span>
+            <input autoFocus inputMode="text" autoComplete="one-time-code" required value={code} maxLength={12}
+              onChange={(e) => setCode(e.target.value.trim())} placeholder="123456"
+              className="w-full rounded-xl border border-edge bg-panel px-4 py-4 text-center text-2xl tracking-[0.3em] text-white outline-none focus:border-gold focus:ring-2 focus:ring-gold/30" />
+          </label>
+        )}
         {error && <p className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-300" role="alert">{error}</p>}
-        <button type="submit" disabled={busy || !password}
+        <button type="submit" disabled={busy || !password || (needCode && code.length < 6)}
           className="w-full rounded-xl bg-gold py-4 text-base font-bold text-ink transition active:scale-[0.99] disabled:opacity-50">
-          {busy ? "Signing in…" : "Sign in"}
+          {busy ? "Signing in…" : needCode ? "Verify & sign in" : "Sign in"}
         </button>
         <p className="text-center text-xs text-zinc-500">Private area · sessions last 12 hours</p>
       </form>
@@ -166,12 +182,34 @@ function Dashboard({ onLogout }) {
 
       {stats && (
         <>
+          {stats.database === "temporary" && (
+            <p className="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs leading-snug text-amber-200">
+              ⚠ Temporary database: stats reset when the server restarts. Set <code>DATABASE_URL</code> (PostgreSQL) on Render and run scripts/sync_db.py.
+            </p>
+          )}
           <section className="mt-4 grid grid-cols-2 gap-3" aria-label="Key metrics">
             <Kpi label="Total website visits" value={k.total_visits.toLocaleString("en-ZA")} sub={`${k.unique_visitors.toLocaleString("en-ZA")} unique visitors`} />
             <Kpi label="Calculator runs" value={k.calculator_runs.toLocaleString("en-ZA")} sub="Fuel & Distance Calculator" />
             <Kpi label="Activation rate" value={`${k.activation_rate}%`} sub={`${k.activated_visitors} visitors ran a calculation`} />
             <Kpi label="Top-Up · Older-vehicle" value={`${k.topup_usage}% · ${k.older_vehicle_usage}%`} sub={`Mid-Trip ${k.mid_trip_usage}% of runs`} small />
           </section>
+
+          <Card title="Apps & features" action={<span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">● {k.active_now} active now · {k.active_24h} today</span>}>
+            <AppsTable apps={stats.apps} />
+          </Card>
+
+          <Card title="Recent activity">
+            {stats.recent.length ? (
+              <ul className="divide-y divide-edge/60 text-sm">
+                {stats.recent.map((r, i) => (
+                  <li key={i} className="flex items-center justify-between gap-3 py-2">
+                    <span className="truncate text-zinc-300">{r.label}</span>
+                    <span className="shrink-0 text-xs text-zinc-500">{timeAgo(r.at)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="text-sm text-zinc-500">No activity yet.</p>}
+          </Card>
 
           <Card title="Usage trend">
             <TrendChart data={stats.daily} />
@@ -207,6 +245,8 @@ function Dashboard({ onLogout }) {
           </Card>
 
           <BusinessPlan stats={stats} onAuthLost={onLogout} />
+          <CompanyProfile onAuthLost={onLogout} />
+          <Security onAuthLost={onLogout} />
           <p className="mt-6 text-center text-xs text-zinc-500">
             Anonymous analytics · no IPs or personal data stored · updated {new Date(stats.generated_at).toLocaleString("en-ZA")}
           </p>
@@ -360,7 +400,7 @@ function BusinessPlan({ stats, onAuthLost }) {
         <BigButton busy={busy} onClick={download}>⬇ Download Updated Business Plan (PDF)</BigButton>
         <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
           className="w-full rounded-xl border border-edge py-3 text-sm font-semibold text-zinc-300 active:bg-ink">
-          {open ? "Hide profile editor ▴" : "Edit company profile ▾"}
+          {open ? "Hide business plan editor ▴" : "Edit business plan ▾"}
         </button>
       </div>
 
@@ -402,6 +442,196 @@ function BusinessPlan({ stats, onAuthLost }) {
             {msg && <span className="text-sm text-zinc-300">{msg}</span>}
           </div>
           {profile._updated_at && <p className="text-xs text-zinc-500">Last saved {new Date(profile._updated_at).toLocaleString("en-ZA")}</p>}
+        </div>
+      )}
+    </Card>
+  );
+}
+
+
+function timeAgo(iso) {
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins} min ago`;
+  const h = Math.round(mins / 60);
+  if (h < 24) return `${h} h ago`;
+  return new Date(iso).toLocaleDateString("en-ZA", { day: "numeric", month: "short" });
+}
+
+function AppsTable({ apps }) {
+  const max = Math.max(1, ...apps.map((a) => a.uses));
+  return (
+    <ul className="space-y-3">
+      {apps.map((a) => (
+        <li key={a.id}>
+          <div className="flex items-baseline justify-between gap-3 text-sm">
+            <span className="font-medium text-zinc-200">{a.name}</span>
+            <span className="shrink-0 font-bold text-white">{a.uses.toLocaleString("en-ZA")}</span>
+          </div>
+          <div className="mt-1 h-1.5 rounded-full bg-ink"><div className="h-1.5 rounded-full bg-gold" style={{ width: `${(a.uses / max) * 100}%` }} /></div>
+          <p className="mt-1 text-[11px] text-zinc-500">
+            {a.unique_sessions} visitors · {a.uses_7d} in last 7 days · {a.last_used ? `last ${timeAgo(a.last_used)}` : "not used yet"}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const fieldCls = "w-full rounded-xl border border-edge bg-ink px-3 py-3 text-base text-white outline-none focus:border-gold";
+
+function CompanyProfile({ onAuthLost }) {
+  const [c, setC] = useState(null);
+  const [open, setOpen] = useState(false);
+  const [msg, setMsg] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    api("/company").then(setC).catch((e) => (e.status === 401 ? onAuthLost() : setMsg(e.message)));
+  }, [onAuthLost]);
+
+  const set = (k, v) => setC((x) => ({ ...x, [k]: v }));
+  const save = async () => {
+    setSaving(true);
+    setMsg("");
+    try {
+      const { _updated_at, ...body } = c;
+      setC(await api("/company", { method: "PUT", body: JSON.stringify({ ...body, links: (body.links || []).map((l) => l.trim()).filter(Boolean) }) }));
+      setMsg("Saved ✓");
+    } catch (e) {
+      setMsg(e.status === 401 ? (onAuthLost(), "") : e.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (!c) return <Card title="Company profile"><p className="text-sm text-zinc-500">{msg || "Loading…"}</p></Card>;
+  const fields = [
+    ["company_name", "Company name"], ["enterprise_no", "Registration / Enterprise No."], ["registration_details", "Registration details", true],
+    ["location", "Address / location"], ["founder", "Founder"], ["founder_title", "Founder title"], ["email", "Email"],
+    ["phone", "Phone / WhatsApp"], ["contact", "Contact line (used in PDFs)"], ["website", "Website (https://…)"], ["logo_url", "Logo URL (https://…)"],
+  ];
+  return (
+    <Card title="Company profile">
+      <div className="flex items-center gap-3">
+        {c.logo_url ? <img src={c.logo_url} alt="" className="h-12 w-12 rounded-xl bg-white object-contain p-1" referrerPolicy="no-referrer" />
+          : <span className="grid h-12 w-12 place-items-center rounded-xl bg-gold text-xl font-black text-ink">{(c.company_name || "M")[0]}</span>}
+        <div className="min-w-0">
+          <p className="truncate font-bold text-white">{c.company_name}</p>
+          <p className="truncate text-xs text-zinc-400">{c.enterprise_no} · {c.location}</p>
+        </div>
+      </div>
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
+        className="mt-3 w-full rounded-xl border border-edge py-3 text-sm font-semibold text-zinc-300 active:bg-ink">
+        {open ? "Close editor ▴" : "Edit company profile ▾"}
+      </button>
+      {open && (
+        <div className="mt-4 space-y-4">
+          {fields.map(([k, label, multi]) => (
+            <label key={k} className="block">
+              <span className="mb-1 block text-xs font-semibold text-zinc-400">{label}</span>
+              {multi ? <textarea rows={3} value={c[k] || ""} onChange={(e) => set(k, e.target.value)} className={fieldCls} />
+                : <input value={c[k] || ""} onChange={(e) => set(k, e.target.value)} className={fieldCls}
+                    inputMode={k === "email" ? "email" : k === "phone" ? "tel" : k.endsWith("url") || k === "website" ? "url" : "text"} />}
+            </label>
+          ))}
+          <label className="block">
+            <span className="mb-1 block text-xs font-semibold text-zinc-400">Links (one per line, https://…)</span>
+            <textarea rows={4} value={(c.links || []).join("\n")} onChange={(e) => set("links", e.target.value.split("\n"))} className={fieldCls} />
+          </label>
+          <div className="sticky bottom-3 flex items-center gap-3 rounded-xl border border-edge bg-panel/95 p-2 backdrop-blur">
+            <button type="button" onClick={save} disabled={saving} className="flex-1 rounded-lg bg-gold py-3 font-bold text-ink disabled:opacity-60">
+              {saving ? "Saving…" : "Save company profile"}
+            </button>
+            {msg && <span className="text-sm text-zinc-300">{msg}</span>}
+          </div>
+        </div>
+      )}
+    </Card>
+  );
+}
+
+function Security({ onAuthLost }) {
+  const [status, setStatus] = useState(null);
+  const [setup, setSetup] = useState(null);
+  const [code, setCode] = useState("");
+  const [codes, setCodes] = useState(null);
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const refresh = useCallback(() => {
+    api("/2fa").then(setStatus).catch((e) => (e.status === 401 ? onAuthLost() : setMsg(e.message)));
+  }, [onAuthLost]);
+  useEffect(refresh, [refresh]);
+
+  const call = async (path, body) => {
+    setBusy(true);
+    setMsg("");
+    try {
+      return await api(path, { method: "POST", body: body ? JSON.stringify(body) : undefined });
+    } catch (e) {
+      if (e.status === 401) onAuthLost();
+      setMsg(e.message);
+      return null;
+    } finally {
+      setBusy(false);
+      setCode("");
+    }
+  };
+
+  const start = async () => { const r = await call("/2fa/setup"); if (r) { setSetup(r); setCodes(null); } };
+  const enable = async () => { const r = await call("/2fa/enable", { code }); if (r) { setCodes(r.backup_codes); setSetup(null); refresh(); } };
+  const newCodes = async () => { const r = await call("/2fa/backup-codes", { code }); if (r) { setCodes(r.backup_codes); refresh(); } };
+  const disable = async () => { const r = await call("/2fa/disable", { code }); if (r) { setCodes(null); refresh(); setMsg("2FA turned off"); } };
+
+  const codeInput = (
+    <input inputMode="numeric" autoComplete="one-time-code" value={code} maxLength={12} onChange={(e) => setCode(e.target.value.trim())}
+      placeholder="6-digit code" className={`${fieldCls} text-center tracking-[0.25em]`} />
+  );
+
+  return (
+    <Card title="Security · Two-factor (2FA)">
+      {!status ? <p className="text-sm text-zinc-500">{msg || "Loading…"}</p> : (
+        <div className="space-y-3">
+          <p className={`text-sm font-semibold ${status.enabled ? "text-emerald-300" : "text-amber-300"}`}>
+            {status.enabled ? `✓ 2FA is on · ${status.backup_codes_left} backup codes left` : "2FA is off — your portal is protected by password only"}
+          </p>
+
+          {codes && (
+            <div className="rounded-xl border border-gold/50 bg-gold/10 p-3">
+              <p className="text-sm font-bold text-gold">Your backup codes — save them now</p>
+              <p className="mt-1 text-xs text-zinc-300">Each works once if you lose your phone. They won't be shown again.</p>
+              <ul className="mt-3 grid grid-cols-2 gap-2 font-mono text-base text-white">{codes.map((c) => <li key={c}>{c}</li>)}</ul>
+              <button type="button" onClick={() => navigator.clipboard?.writeText(codes.join("\n")).then(() => setMsg("Codes copied"))}
+                className="mt-3 w-full rounded-lg border border-gold/50 py-2.5 text-sm font-semibold text-gold">Copy codes</button>
+            </div>
+          )}
+
+          {!status.enabled && !setup && <BigButton busy={busy} onClick={start}>Set up 2FA</BigButton>}
+
+          {setup && (
+            <div className="space-y-3">
+              <p className="text-sm text-zinc-300">1. Scan with Google Authenticator, Microsoft Authenticator or your iPhone's Passwords app.</p>
+              <img src={setup.qr_svg} alt="2FA QR code" className="mx-auto w-56 rounded-xl bg-white p-2" />
+              <p className="break-all text-center text-xs text-zinc-400">Can't scan? Enter this key: <span className="font-mono text-zinc-200">{setup.secret}</span></p>
+              <a href={setup.otpauth_uri} className="block text-center text-sm font-semibold text-gold">Open in authenticator app on this phone</a>
+              <p className="text-sm text-zinc-300">2. Enter the 6-digit code it shows:</p>
+              {codeInput}
+              <BigButton busy={busy} onClick={enable}>Turn on 2FA</BigButton>
+            </div>
+          )}
+
+          {status.enabled && (
+            <div className="space-y-3">
+              <p className="text-xs text-zinc-400">Enter a current code to manage 2FA:</p>
+              {codeInput}
+              <div className="grid grid-cols-2 gap-2">
+                <button type="button" disabled={busy || code.length < 6} onClick={newCodes} className="rounded-lg border border-edge py-3 text-sm font-semibold text-zinc-200 disabled:opacity-50">New backup codes</button>
+                <button type="button" disabled={busy || code.length < 6} onClick={disable} className="rounded-lg border border-red-500/50 py-3 text-sm font-semibold text-red-300 disabled:opacity-50">Turn off 2FA</button>
+              </div>
+            </div>
+          )}
+          {msg && <p className="text-sm text-zinc-300" role="status">{msg}</p>}
         </div>
       )}
     </Card>

@@ -46,6 +46,9 @@ export async function downloadStatsXlsx(stats) {
     ["Metric", "Value"],
     ...kpiRows(stats),
     [],
+    ["App / feature", "Uses", "Unique visitors", "Uses (last 7 days)", "Last used (UTC)"],
+    ...(stats.apps || []).map((x) => [x.name, x.uses, x.unique_sessions, x.uses_7d, x.last_used || "—"]),
+    [],
     ["Top pages", "Visits"],
     ...stats.breakdown.top_pages.map((p) => [p.path, p.visits]),
   ];
@@ -139,6 +142,8 @@ export async function downloadStatsPdf(stats) {
   header(doc, "Research & Traction Report", `Fuel & Distance Calculator and website usage · ${RANGE_LABEL[stats.range]} · generated ${fmtDate()}`);
 
   autoTable(doc, { ...tableTheme, startY: 54, head: [["Key metric", "Value"]], body: kpiRows(stats), columnStyles: { 1: { halign: "right" } } });
+  autoTable(doc, { ...tableTheme, startY: doc.lastAutoTable.finalY + 8, head: [["App / feature", "Uses", "Unique visitors", "Last 7 days"]],
+    body: (stats.apps || []).map((x) => [x.name, x.uses, x.unique_sessions, x.uses_7d]) });
   autoTable(doc, { ...tableTheme, startY: doc.lastAutoTable.finalY + 8, head: [["Feature", "Option", "Share of runs"]], body: breakdownRows(stats), columnStyles: { 2: { halign: "right" } } });
   autoTable(doc, {
     ...tableTheme, startY: doc.lastAutoTable.finalY + 8,

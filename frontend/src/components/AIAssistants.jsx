@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { trackFeature } from "../lib/analytics.js";
 import { API_URL } from "../lib/api.js";
 import { WHATSAPP_NUMBER, whatsappLink } from "../lib/company.js";
 
@@ -77,6 +78,7 @@ function ChatWidget() {
   const send = async (text) => {
     const content = text.trim();
     if (!content || sending) return;
+    trackFeature("ai_chat");
     const next = [...messages, { role: "user", content }];
     setMessages(next);
     setInput("");

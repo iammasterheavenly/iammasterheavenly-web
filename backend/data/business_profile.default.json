@@ -1,10 +1,19 @@
 {
   "company_name": "iammasterheavenly (Pty) Ltd",
   "enterprise_no": "2026/716018/07",
+  "registration_details": "Private company registered with CIPC (South Africa).",
   "location": "Brakpan, Gauteng, South Africa",
   "founder": "Ndikho Master Ndzima",
   "founder_title": "Founder & Director",
   "website": "https://iammasterheavenly-web.pages.dev",
+  "email": "ndikhomasterndzima@gmail.com",
+  "phone": "067 276 6216",
+  "logo_url": "",
+  "links": [
+    "https://iammasterheavenly-web.pages.dev/cv",
+    "https://www.linkedin.com/in/ndikho-master-ndzima",
+    "https://github.com/iammasterheavenly"
+  ],
   "contact": "WhatsApp 067 276 6216 · ndikhomasterndzima@gmail.com",
   "tagline": "Practical software for everyday South Africans and the businesses that serve them.",
   "executive_summary": "iammasterheavenly (Pty) Ltd is a South African full-stack software studio founded in 2026 by Ndikho Master Ndzima. We build web and mobile apps, situation-aware utility calculators and AI chat assistants for small businesses, community organisations and everyday South Africans — fast, mobile-first and affordable to run. Our flagship public tool, the Fuel & Distance Calculator, uses live official South African fuel prices and real-world driving conditions, and is the main source of the live traction figures in this plan.",

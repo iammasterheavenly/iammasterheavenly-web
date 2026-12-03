@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { trackFeature } from "../lib/analytics.js";
 import { COMPETENCIES, EDUCATION, EXPERIENCE, PROFILE, PROJECTS, SKILLS, SPOKEN, SUMMARY, SUMMARY_OPS } from "../data/cv.js";
 
 const FILTERS = [
@@ -76,7 +77,7 @@ export default function CvPage() {
           <div className="flex gap-2 print:hidden">
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={() => { trackFeature("cv_print"); window.print(); }}
               className="inline-flex items-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
               <Icon d={ICONS.print} /> Download / Print CV

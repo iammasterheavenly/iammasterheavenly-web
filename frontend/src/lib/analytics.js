@@ -66,3 +66,36 @@ export function trackCalculatorRun(meta, signature = JSON.stringify(meta)) {
   sentRuns.add(key);
   send({ event: "calculator_run", path: window.location.pathname, session_id: sessionId(), meta });
 }
+
+const FEATURES = new Set([
+  "vehicle_search", "quote_calculator", "savings_calculator", "ai_chat", "scripture_copy",
+  "scripture_share", "whatsapp_click", "cv_print", "spaza_open", "portfolio_open",
+]);
+const lastFeatureAt = new Map();
+/** Record one anonymous use of an app/feature (max once per 5 s per feature, to ignore double taps). */
+export function trackFeature(feature) {
+  if (!FEATURES.has(feature)) return;
+  const now = Date.now();
+  if (now - (lastFeatureAt.get(feature) || 0) < 5000) return;
+  lastFeatureAt.set(feature, now);
+  send({ event: "feature_use", feature, path: window.location.pathname, session_id: sessionId() });
+}
+
+/**
+ * Site-wide link tracking (installed once from App.jsx): links can name their feature with
+ * data-feature="..."; otherwise WhatsApp links, the Spaza Stock app and portfolio app links are recognised.
+ */
+export function installLinkTracking() {
+  const onClick = (e) => {
+    const a = e.target.closest?.("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    const feature = a.dataset.feature
+      || (/wa\.me\/|api\.whatsapp\.com/.test(href) ? "whatsapp_click"
+        : href.startsWith("/spaza") ? "spaza_open"
+        : /ultimate-connect|github\.io/.test(href) ? "portfolio_open" : null);
+    if (feature) trackFeature(feature);
+  };
+  document.addEventListener("click", onClick, true);
+  return () => document.removeEventListener("click", onClick, true);
+}

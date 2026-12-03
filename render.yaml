@@ -22,7 +22,7 @@ services:
         sync: false
       - key: ANALYTICS_SALT
         generateValue: true
-      - key: DATABASE_URL        # leave empty for SQLite; use MySQL for data that survives restarts
+      - key: DATABASE_URL        # permanent PostgreSQL: postgresql://...@host/iammasterheavenly?sslmode=require
         sync: false
       - key: TELEGRAM_BOT_TOKEN
         sync: false

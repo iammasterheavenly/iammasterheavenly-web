@@ -1,0 +1,62 @@
+# Daily encrypted backup of the permanent PostgreSQL database (pg_dump).
+# The repository is public, so the dump is ENCRYPTED (AES-256, gpg) before it is uploaded as an artifact.
+# Required repository secrets (Settings → Secrets and variables → Actions):
+#   DATABASE_URL        postgresql://user:pass@host:5432/iammasterheavenly?sslmode=require
+#   BACKUP_PASSPHRASE   long random passphrase — keep a copy somewhere safe, you need it to restore
+# Restore:
+#   gpg --decrypt iammasterheavenly-<date>.dump.gpg > backup.dump
+#   pg_restore --clean --if-exists --no-owner -d "$DATABASE_URL" backup.dump
+name: Database backup
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # daily 00:30 UTC (02:30 SAST)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check secrets
+        id: check
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "DATABASE_URL / BACKUP_PASSPHRASE secrets not set — skipping backup."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: pg_dump (PostgreSQL 17 client)
+        if: steps.check.outputs.skip != 'true'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          URL="${DATABASE_URL/postgres:\/\//postgresql://}"
+          URL="${URL/postgresql+psycopg:\/\//postgresql://}"
+          docker run --rm -e URL="$URL" -v "$PWD:/out" postgres:17 \
+            sh -c 'pg_dump --format=custom --no-owner --dbname="$URL" --file=/out/backup.dump'
+          ls -lh backup.dump
+
+      - name: Encrypt
+        if: steps.check.outputs.skip != 'true'
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          NAME="iammasterheavenly-$(date -u +%Y-%m-%d).dump.gpg"
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$BACKUP_PASSPHRASE" \
+              --symmetric --cipher-algo AES256 --output "$NAME" backup.dump
+          shred -u backup.dump
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.check.outputs.skip != 'true'
+        with:
+          name: ${{ env.NAME }}
+          path: ${{ env.NAME }}
+          retention-days: 30

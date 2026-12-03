@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { zar, toNumber, inputClass, labelClass } from "../lib/api.js";
+import { useFeatureTracking } from "../lib/useFeatureTracking.js";
 
 const VAT_RATE = 0.15;
 const DEPOSIT_PRESETS = [30, 50, 100];
@@ -12,6 +13,8 @@ export default function QuoteCalculator() {
   const [vatRegistered, setVatRegistered] = useState(true);
   const [deposit, setDeposit] = useState(50);
   const [customDeposit, setCustomDeposit] = useState("40");
+
+  useFeatureTracking("quote_calculator", [rate, hours, expenses, contingency, vatRegistered, deposit, customDeposit]);
 
   const depositPct = deposit === "custom" ? Math.min(toNumber(customDeposit), 100) : deposit;
 

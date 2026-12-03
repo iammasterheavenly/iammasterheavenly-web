@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { trackFeature } from "../lib/analytics.js";
 import { API_URL } from "../lib/api.js";
 import { todaysVerse } from "../lib/scripture.js";
 
@@ -22,6 +23,7 @@ export default function DailyScripture() {
   const shareText = `"${verse.text}" — ${verse.reference} (${verse.translation})\n\n${verse.reflection}\n\nScripture of the Day · iammasterheavenly`;
 
   const copy = async () => {
+    trackFeature("scripture_copy");
     try {
       await navigator.clipboard.writeText(shareText);
     } catch {
@@ -72,7 +74,7 @@ export default function DailyScripture() {
             className="rounded-lg bg-gold px-5 py-3 font-semibold text-ink transition hover:bg-gold-dim">
             {copied ? "Copied ✓" : "Copy Verse"}
           </button>
-          <a href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer"
+          <a href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer" data-feature="scripture_share"
             className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-5 py-3 font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z" />

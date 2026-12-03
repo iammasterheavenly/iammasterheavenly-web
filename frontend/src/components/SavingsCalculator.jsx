@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useFeatureTracking } from "../lib/useFeatureTracking.js";
 import { zar, toNumber, inputClass, labelClass } from "../lib/api.js";
 
 // Monthly compounding. Contributions are made at the end of each month.
@@ -52,6 +53,8 @@ export default function SavingsCalculator() {
   const [rate, setRate] = useState("8");
   const [years, setYears] = useState("10");
   const [goal, setGoal] = useState("300000");
+
+  useFeatureTracking("savings_calculator", [initial, monthly, rate, years, goal]);
 
   const p = useMemo(
     () => project(toNumber(initial), toNumber(monthly), toNumber(rate), toNumber(years)),

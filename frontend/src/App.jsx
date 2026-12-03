@@ -7,7 +7,7 @@ import CvPage from "./pages/CvPage.jsx";
 import BacfCaseStudy from "./pages/BacfCaseStudy.jsx";
 import FounderPage from "./pages/FounderPage.jsx";
 import { lazy, Suspense, useEffect } from "react";
-import { trackPageView } from "./lib/analytics.js";
+import { installLinkTracking, trackPageView } from "./lib/analytics.js";
 
 // Loaded only when /founder-portal is opened, so visitors never download the portal code.
 const FounderPortal = lazy(() => import("./pages/FounderPortal.jsx"));
@@ -18,7 +18,9 @@ export default function App() {
 
   // Anonymous page-view count (skipped for the private founder portal).
   useEffect(() => {
-    if (!isPortal) trackPageView(path || "/");
+    if (isPortal) return;
+    trackPageView(path || "/");
+    return installLinkTracking();
   }, [isPortal, path]);
 
   // Private, mobile-first founder portal: full-screen, without the public site chrome.

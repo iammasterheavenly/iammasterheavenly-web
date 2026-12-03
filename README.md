@@ -23,10 +23,25 @@ A password-protected, mobile-first dashboard for Master (works great on iPhone).
 - The browser calls `/api/*` on the same origin; `frontend/functions/api/[[path]].js` (a Cloudflare Pages
   Function) forwards it to Render and **removes visitor IP headers**. This also keeps the portal cookie
   first-party so it works in iPhone Safari.
-- Schema: `backend/schema.sql` (SQLite and MySQL). Default DB: SQLite at `backend/data/analytics.db`.
-  ⚠️ Render's free plan has a temporary disk, so SQLite data resets whenever the service restarts or redeploys.
-  For permanent data set `DATABASE_URL=mysql+pymysql://user:pass@host:3306/dbname` (your Ubuntu server, or a free
-  hosted MySQL such as TiDB Cloud Serverless or Aiven).
+- Tables: `analytics_events`, `business_profile`, `founder_security` (see `backend/schema.sql`); created and
+  migrated automatically on startup.
+
+### Permanent database (PostgreSQL) & sync
+
+- Set `DATABASE_URL=postgresql://user:pass@host:5432/iammasterheavenly?sslmode=require` on Render (e.g. a free
+  Neon project with a database named `iammasterheavenly`). Without it the API falls back to SQLite, which Render's
+  free plan wipes on every restart/redeploy (the portal shows a ⚠ banner).
+- `scripts/sync_db.py` copies existing data into the permanent DB — from the live site's export API
+  (`SYNC_SOURCE_API`, uses `FOUNDER_PASSWORD` + 2FA code) or from any DB URL (`SYNC_SOURCE_DATABASE_URL`). Safe to
+  re-run: events upsert on `uid`. `--verify-only` prints every table with its row count and columns.
+- `.github/workflows/db-backup.yml` takes a daily `pg_dump`, encrypts it (AES-256, `BACKUP_PASSPHRASE`) and keeps
+  30 days of artifacts. Repo secrets needed: `DATABASE_URL`, `BACKUP_PASSPHRASE`.
+
+### Two-factor authentication & company profile
+
+- Portal → Security: scan the QR code with an authenticator app, enter the 6-digit code, save the 10 backup codes
+  (stored PBKDF2-hashed; each works once). Login then asks for a code after the password.
+- Portal → Company profile: name, registration, address, contact, logo URL and links (`GET/PUT /api/founder/company`).
 
 ### Licensing
 

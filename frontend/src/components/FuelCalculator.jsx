@@ -6,7 +6,7 @@
  * written licence. See LICENSE-FUEL-CALCULATOR.md · Licensing: WhatsApp 067 276 6216.
  */
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { trackCalculatorRun } from "../lib/analytics.js";
+import { trackCalculatorRun, trackFeature } from "../lib/analytics.js";
 import { API_URL, zar, toNumber } from "../lib/api.js";
 import { VEHICLES, searchVehicles } from "../data/vehicles.js";
 import {
@@ -725,6 +725,7 @@ function VehicleSearch({ selected, onSelect }) {
   }, []);
 
   const choose = (v) => {
+    trackFeature("vehicle_search");
     onSelect(v);
     setQuery("");
     setOpen(false);
