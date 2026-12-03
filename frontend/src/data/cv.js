@@ -94,7 +94,7 @@ export const EXPERIENCE = [
   {
     role: "Receptionist & Security Officer",
     org: "EC College",
-    dates: "Until November 2026",
+    dates: "September 2026 – November 2026",
     tracks: ["ops"],
     points: [
       "Managed front-desk reception as the first point of contact for students, parents and visitors: answering and routing calls, taking messages and handling walk-in enquiries.",
