@@ -83,12 +83,15 @@ export const EXPERIENCE = [
     ],
   },
   {
-    role: "Election Voting Center & Counting Official",
+    role: "Voting Centre Officer — Local Government Elections",
     org: "Electoral Commission of South Africa (IEC)",
-    dates: "November 2026",
+    dates: "November 2026 (special votes 2–3 Nov · Election Day 4 Nov)",
     tracks: ["ops"],
     points: [
-      "Completed official IEC training and executed voter verification, ballot administration, and vote counting operations during the November 2026 municipal elections.",
+      "Served as a Voting Centre Officer during special voting (2–3 November 2026) and on Election Day (4 November 2026) of the 2026 Local Government Elections.",
+      "Trained in every voting-station role: voters' roll checks and voter identification, ballot paper issuing, inking, ballot box control, queue and door control, special-vote procedures, and vote counting and results reconciliation.",
+      "Completed the IEC cyber security course as part of official training, protecting voter information and election materials under strict procedures.",
+      "Helped a high volume of voters calmly and respectfully while keeping the voting process accurate, secure and on time.",
     ],
   },
   {
@@ -99,15 +102,6 @@ export const EXPERIENCE = [
     points: [
       "Managed front-desk reception as the first point of contact for students, parents and visitors: answering and routing calls, taking messages and handling walk-in enquiries.",
       "Controlled visitor access and signing-in registers, monitored campus security, and supported daily administration and record-keeping.",
-    ],
-  },
-  {
-    role: "Web & Domain Administrator (Freelance/Project)",
-    org: "South African Welders Association (sawa.africa)",
-    dates: "2026",
-    tracks: ["tech", "ops"],
-    points: [
-      "Managed domain registration, web hosting, site updates, and digital membership administrative workflows.",
     ],
   },
   {
@@ -131,6 +125,17 @@ export const EXPERIENCE = [
       "Executed commercial deliveries and operated heavy-duty 10-tonne forklifts for warehouse loading, unloading, and stock movement.",
       "Checked waybills, stock counts and delivery documents for accuracy before handing over to clients.",
       "Kept communication with clients professional and courteous, following SOPs and safety procedures.",
+    ],
+  },
+  {
+    role: "Freelance Web Developer & Domain Administrator",
+    org: "South African Welders Association (sawa.africa)",
+    dates: "2024 (from January)",
+    tracks: ["tech", "ops"],
+    points: [
+      "Designed and built the association's website from scratch, with online payments that went straight into the association's bank account.",
+      "Set up the membership back end with Jotform and Google Forms so that members joining through WhatsApp and through the website landed in one register.",
+      "Managed the domain registration, web hosting and site updates until the contract ended.",
     ],
   },
   {
@@ -165,6 +170,17 @@ export const EXPERIENCE = [
       "Helped clients complete registration forms, checked files for accuracy and completeness, and captured personal and account details onto electronic systems.",
       "Supported invoicing and payment-receipt tracking, replenished stationery stock, and kept confidential filing in line with POPIA.",
       "Resolved routine complaints courteously and escalated unresolved issues promptly to the supervisor.",
+    ],
+  },
+  {
+    role: "DJ (Self-employed)",
+    org: "Events & entertainment, Gauteng",
+    dates: "2017 – 2018",
+    tracks: ["ops"],
+    points: [
+      "Performed live at events after matric, reading the crowd and mixing on up to six decks with Virtual DJ.",
+      "Produced and edited music in FL Studio and Cubase.",
+      "Managed bookings, set planning and equipment independently, working with event organisers to keep events on schedule.",
     ],
   },
 ];
@@ -220,6 +236,7 @@ export const EDUCATION = [
   { title: "Certificate in Basic Bookkeeping", org: "Siyabonga Africa · 2023", detail: null },
   { title: "National Senior Certificate (Matric, NQF Level 4)", org: "Masibambane Senior Secondary School · 2016", detail: null },
   { title: "10-Tonne (10t) Forklift Operator License", org: null, detail: null },
+  { title: "IEC Electoral Officer Training, incl. Cyber Security Course", org: "Electoral Commission of South Africa · 2026", detail: "All voting-station roles, special votes, counting and results procedures" },
 ];
 
 export const SKILLS = {
@@ -230,6 +247,7 @@ export const SKILLS = {
   "Databases & Cloud/Tools": [
     "SQL", "MySQL", "SQLite", "REST APIs", "Git", "GitHub", "AWS", "Azure DevOps", "Visual Studio", "VS Code", "Microsoft 365",
   ],
+  "Admin & Creative Tools": ["MS Word", "MS Excel", "MS Outlook", "Google Forms", "Jotform", "FL Studio", "Virtual DJ", "Cubase"],
 };
 
 export const SPOKEN = [
