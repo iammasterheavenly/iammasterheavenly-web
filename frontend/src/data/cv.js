@@ -130,7 +130,7 @@ export const EXPERIENCE = [
   {
     role: "Freelance Web Developer & Domain Administrator",
     org: "South African Welders Association (sawa.africa)",
-    dates: "2024 (from January)",
+    dates: "January 2024 – November 2024",
     tracks: ["tech", "ops"],
     points: [
       "Designed and built the association's website from scratch, with online payments that went straight into the association's bank account.",
