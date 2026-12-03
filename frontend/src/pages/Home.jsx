@@ -171,6 +171,11 @@ export default function Home() {
             one-way or return.
           </SectionHeading>
           <FuelCalculator />
+          <p className="mt-4 text-center text-xs text-zinc-500">
+            © 2026 iammasterheavenly (Pty) Ltd. Proprietary calculator — all rights reserved.{" "}
+            <a href={whatsappLink("Hi Master, I'm interested in a licence to embed the Fuel & Distance Calculator on our website.")}
+              target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">Licence it for your business</a>
+          </p>
         </div>
       </section>
 

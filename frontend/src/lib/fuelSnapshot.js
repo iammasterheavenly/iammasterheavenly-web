@@ -1,3 +1,10 @@
+/*!
+ * iammasterheavenly Fuel & Distance Calculator
+ * Copyright (c) 2026 iammasterheavenly (Pty) Ltd (Enterprise No. 2026/716018/07). All rights reserved.
+ * SPDX-License-Identifier: LicenseRef-iammasterheavenly-Proprietary
+ * Proprietary and confidential — viewing only. Copying, modifying, embedding or commercial use requires a
+ * written licence. See LICENSE-FUEL-CALCULATOR.md · Licensing: WhatsApp 067 276 6216.
+ */
 // Turns data/fuel_prices.json (kept up to date by the GitHub Actions sync job) into the
 // same shape the API returns, so the calculator shows current official prices instantly —
 // even while the free API is waking up. Mirrors build_fuel_payload() in backend/main.py.

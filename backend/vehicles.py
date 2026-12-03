@@ -1,3 +1,8 @@
+# iammasterheavenly Fuel & Distance Calculator
+# Copyright (c) 2026 iammasterheavenly (Pty) Ltd (Enterprise No. 2026/716018/07). All rights reserved.
+# SPDX-License-Identifier: LicenseRef-iammasterheavenly-Proprietary
+# Proprietary — viewing only; copying, modifying or commercial use requires a written licence.
+# See LICENSE-FUEL-CALCULATOR.md.
 """
 Vehicle database for the fuel calculator.
 

@@ -3,6 +3,36 @@
 Enterprise No. 2026/716018/07 · Founder & Director: Ndikho Master Ndzima ("Master").
 All website enquiries go to Master's WhatsApp (067 276 6216) — set in `frontend/src/lib/company.js`.
 
+## Founder portal (/founder-portal) — private analytics & business plan
+
+A password-protected, mobile-first dashboard for Master (works great on iPhone).
+
+- **Login:** password from `FOUNDER_PASSWORD` (set it on Render → Environment). Login sets an `HttpOnly`,
+  `Secure`, `SameSite=Strict` JWT cookie for 12 hours. The portal is disabled (503) until the variable exists.
+- **KPIs:** total visits, calculator runs, visitor-to-user activation rate, Top-Up / Older-vehicle / Mid-Trip usage,
+  a daily trend chart and feature breakdowns, filtered by 7 days / 30 days / all time.
+- **Downloads (in the browser):** stats as `.xlsx` (SheetJS: *KPI Summary* + *Daily Usage & Feature Breakdown*),
+  a branded research & traction report `.pdf` (jsPDF + jspdf-autotable), and the **Updated Business Plan PDF**,
+  which merges the editable company profile (saved in the database) with live traction figures.
+
+### POPIA-friendly analytics
+
+- `POST /api/analytics/track` stores only `page_view` / `calculator_run` events: page path, a hashed random
+  per-tab ID, and for calculator runs `trip_mode`, `has_existing_fuel`, `vehicle_condition`,
+  `driving_environment`, `unit_used`. **No IPs, GPS, user-agents or personal data.** "Do Not Track" is respected.
+- The browser calls `/api/*` on the same origin; `frontend/functions/api/[[path]].js` (a Cloudflare Pages
+  Function) forwards it to Render and **removes visitor IP headers**. This also keeps the portal cookie
+  first-party so it works in iPhone Safari.
+- Schema: `backend/schema.sql` (SQLite and MySQL). Default DB: SQLite at `backend/data/analytics.db`.
+  ⚠️ Render's free plan has a temporary disk, so SQLite data resets whenever the service restarts or redeploys.
+  For permanent data set `DATABASE_URL=mysql+pymysql://user:pass@host:3306/dbname` (your Ubuntu server, or a free
+  hosted MySQL such as TiDB Cloud Serverless or Aiven).
+
+### Licensing
+
+The Fuel & Distance Calculator source is **proprietary — all rights reserved** (see `LICENSE-FUEL-CALCULATOR.md`).
+The code is public for viewing only; copying, embedding or commercial use needs a written licence.
+
 ## Founder page (/founder) — gallery & vlog
 
 - **Photos:** drop .jpg/.png/.webp files into `frontend/src/content/founder/photos/`. The file name is the caption;

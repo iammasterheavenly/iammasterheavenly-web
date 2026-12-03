@@ -3,3 +3,6 @@ uvicorn[standard]>=0.30.0
 httpx>=0.27.0
 anthropic>=2.13.0
 python-dotenv>=1.0.0
+SQLAlchemy>=2.0.30
+PyJWT>=2.9.0
+PyMySQL>=1.1.1

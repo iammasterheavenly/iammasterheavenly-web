@@ -1,3 +1,10 @@
+/*!
+ * iammasterheavenly Fuel & Distance Calculator
+ * Copyright (c) 2026 iammasterheavenly (Pty) Ltd (Enterprise No. 2026/716018/07). All rights reserved.
+ * SPDX-License-Identifier: LicenseRef-iammasterheavenly-Proprietary
+ * Proprietary and confidential — viewing only. Copying, modifying, embedding or commercial use requires a
+ * written licence. See LICENSE-FUEL-CALCULATOR.md · Licensing: WhatsApp 067 276 6216.
+ */
 // Fuel & trip maths for the SA Petrol & Trip Calculator.
 // Pure functions (no React) so the logic is easy to read and test.
 

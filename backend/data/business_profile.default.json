@@ -1,0 +1,42 @@
+{
+  "company_name": "iammasterheavenly (Pty) Ltd",
+  "enterprise_no": "2026/716018/07",
+  "location": "Brakpan, Gauteng, South Africa",
+  "founder": "Ndikho Master Ndzima",
+  "founder_title": "Founder & Director",
+  "website": "https://iammasterheavenly-web.pages.dev",
+  "contact": "WhatsApp 067 276 6216 · ndikhomasterndzima@gmail.com",
+  "tagline": "Practical software for everyday South Africans and the businesses that serve them.",
+  "executive_summary": "iammasterheavenly (Pty) Ltd is a South African full-stack software studio founded in 2026 by Ndikho Master Ndzima. We build web and mobile apps, situation-aware utility calculators and AI chat assistants for small businesses, community organisations and everyday South Africans — fast, mobile-first and affordable to run. Our flagship public tool, the Fuel & Distance Calculator, uses live official South African fuel prices and real-world driving conditions, and is the main source of the live traction figures in this plan.",
+  "mission": "To make reliable, locally relevant digital tools accessible to South African households, informal traders and small businesses.",
+  "products": [
+    {
+      "name": "Ultimate Connect (U Connect)",
+      "description": "Local business discovery platform with an interactive map, business profiles and owner dashboards, plus online radio, matric results lookup, school application links and a digital library. Developed by iammasterheavenly for K2026924549 (SOUTH AFRICA), which owns the concept and rights to the app."
+    },
+    {
+      "name": "Spaza Stock",
+      "description": "Offline-first inventory counting, point-of-sale and batch-expiry tracking app for spaza shops and mini-markets, with multi-store stock linking and a credit book."
+    },
+    {
+      "name": "Fuel & Distance Calculator",
+      "description": "Situation-aware trip fuel estimator using live official SA fuel prices, with Top-Up (fuel already in tank), Mid-Trip (remaining distance), Older-Vehicle and driving-environment adjustments, passenger cost split and saved vehicle profiles."
+    },
+    {
+      "name": "Client Web & Domain Infrastructure",
+      "description": "Websites, hosting, domains and online payment/membership systems for clients — including the website, payments and member registration managed for the South African Welders Association (sawa.africa)."
+    }
+  ],
+  "tech_stack": "Full-stack development across React.js, React Native (Expo), Node.js, Python (FastAPI), C#, Java, VB.NET, C++, SQL/MySQL/SQLite, Ubuntu Server administration, Git/GitHub and Cloudflare deployment.",
+  "qualifications": "Diploma in Information Technology (NQF Level 6), Damelin · Certificate in Basic Bookkeeping, Siyabonga Africa · Currently a Full-Stack Software & Web Developer Intern at E-Africa Telecoms.",
+  "services": [
+    "Custom full-stack web and mobile apps",
+    "AI chat assistants for WhatsApp, Telegram, Facebook Messenger, Instagram and TikTok",
+    "Utility calculators and online tools",
+    "Business websites, hosting and domain management",
+    "Remote virtual assistant and admin support"
+  ],
+  "licensing_model": "B2B SaaS subscriptions and white-label embed licences: businesses (e.g. fuel retailers, fleet operators, insurers, driving schools, community sites) can embed our calculators and tools on their own websites under their brand for a monthly licence fee, alongside once-off custom development projects and monthly support retainers.",
+  "market": "South African consumers who drive or commute, informal traders and spaza shops, small and medium businesses, schools and community organisations.",
+  "goals": "Grow monthly calculator users, sign the first B2B embed licence, launch Spaza Stock with pilot shops in Ekurhuleni, and grow AI-assistant clients."
+}

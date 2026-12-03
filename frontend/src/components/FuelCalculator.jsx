@@ -1,4 +1,12 @@
+/*!
+ * iammasterheavenly Fuel & Distance Calculator
+ * Copyright (c) 2026 iammasterheavenly (Pty) Ltd (Enterprise No. 2026/716018/07). All rights reserved.
+ * SPDX-License-Identifier: LicenseRef-iammasterheavenly-Proprietary
+ * Proprietary and confidential — viewing only. Copying, modifying, embedding or commercial use requires a
+ * written licence. See LICENSE-FUEL-CALCULATOR.md · Licensing: WhatsApp 067 276 6216.
+ */
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { trackCalculatorRun } from "../lib/analytics.js";
 import { API_URL, zar, toNumber } from "../lib/api.js";
 import { VEHICLES, searchVehicles } from "../data/vehicles.js";
 import {
@@ -185,6 +193,11 @@ export default function FuelCalculator() {
   };
 
   const grade = priceData.prices.find((p) => p.region === region && p.fuel === fuel);
+  // Switching to "custom" starts from the price currently shown, so it can be tweaked (e.g. a local garage's price).
+  const editPrice = (next) => {
+    if (next === "custom" && fuel !== "custom" && grade?.price_per_litre) setCustomPrice(grade.price_per_litre.toFixed(2));
+    setFuel(next);
+  };
   const pricePerLitre = fuel === "custom" ? toNumber(customPrice) : grade?.price_per_litre ?? 0;
   const baseL100 = toL100(toNumber(consumption), unit);
   const capacityNum = toNumber(tankCapacity);
@@ -210,6 +223,27 @@ export default function FuelCalculator() {
       }),
     [distance, roundTrip, mode, driven, baseL100, conditionInfo, environmentInfo, pricePerLitre, tankEnabled, tankLitres, capacityNum, buffer, passengers]
   );
+
+  // Anonymous analytics: count a "calculator run" once the user has stopped typing for 1.5 s and the
+  // result is valid. Only the option choices are sent (no distances, prices or locations).
+  const initialSignature = useRef(null);
+  useEffect(() => {
+    if (!(r.remainingKm > 0) || !(pricePerLitre > 0) || !(baseL100 > 0)) return;
+    const meta = {
+      trip_mode: mode,
+      has_existing_fuel: tankEnabled && toNumber(tankLitres) > 0,
+      vehicle_condition: condition,
+      driving_environment: environment,
+      unit_used: unit,
+    };
+    const signature = JSON.stringify([meta, distance, driven, roundTrip, consumption, fuel, region, tankLitres, passengers]);
+    // The defaults (or a saved profile) show a result on page load — only count a run once the visitor
+    // has actually changed something, so the activation rate reflects real use.
+    if (initialSignature.current === null) initialSignature.current = signature;
+    if (signature === initialSignature.current) return;
+    const t = setTimeout(() => trackCalculatorRun(meta, signature), 1500);
+    return () => clearTimeout(t);
+  }, [r, pricePerLitre, baseL100, mode, tankEnabled, tankLitres, condition, environment, unit, distance, driven, roundTrip, consumption, fuel, region, passengers]);
 
   const fuelMismatch =
     vehicle?.fuel && fuel !== "custom" && (vehicle.fuel === "diesel") !== fuel.startsWith("d");
@@ -326,7 +360,7 @@ export default function FuelCalculator() {
 
           <div>
             <label htmlFor="fuel" className={labelClass}>Fuel</label>
-            <select id="fuel" value={fuel} onChange={(e) => setFuel(e.target.value)} className={inputClass}>
+            <select id="fuel" value={fuel} onChange={(e) => editPrice(e.target.value)} className={inputClass}>
               {FUELS.map((f) => {
                 const p = priceData.prices.find((x) => x.region === region && x.fuel === f.id);
                 return (
@@ -341,11 +375,16 @@ export default function FuelCalculator() {
                 value={customPrice} onChange={(e) => setCustomPrice(e.target.value)} placeholder="R per litre"
                 className={`${inputClass} mt-3`} />
             ) : (
-              grade?.change_from_last_month != null && grade.change_from_last_month !== 0 && (
-                <p className={`mt-2 text-xs ${grade.change_from_last_month > 0 ? "text-red-300" : "text-emerald-300"}`}>
-                  {grade.change_from_last_month > 0 ? "▲ Up" : "▼ Down"} R{zar.format(Math.abs(grade.change_from_last_month))}/L since last month
-                </p>
-              )
+              <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                {grade?.change_from_last_month != null && grade.change_from_last_month !== 0 && (
+                  <span className={grade.change_from_last_month > 0 ? "text-red-300" : "text-emerald-300"}>
+                    {grade.change_from_last_month > 0 ? "▲ Up" : "▼ Down"} R{zar.format(Math.abs(grade.change_from_last_month))}/L since last month
+                  </span>
+                )}
+                <button type="button" onClick={() => editPrice("custom")} className="font-semibold text-gold underline-offset-2 hover:underline">
+                  Edit price
+                </button>
+              </p>
             )}
             {fuelMismatch && (
               <p className="mt-2 text-xs text-amber-300">Heads up: your {vehicle.make} {vehicle.model} uses {vehicle.fuel}.</p>
@@ -585,18 +624,25 @@ function TankStatus({ r }) {
     short: "border-red-500/50 bg-red-500/10 text-red-200",
   }[t.status];
   const icon = { enough: "✓", buffer: "!", short: "✕" }[t.status];
+  const one = (n) => n.toLocaleString("en-ZA", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const km = (n) => Math.round(n).toLocaleString("en-ZA");
+  let headline = null;
   let text;
   if (r.remainingKm === 0) text = "Enter a distance to see whether your fuel will last.";
-  else if (t.status === "enough")
-    text = `You have enough fuel to reach your destination (~${zar.format(t.spareKm)} km spare).`;
-  else if (t.status === "buffer")
-    text = `You can reach your destination (~${zar.format(t.spareKm)} km spare), but add ${zar.format(t.topUpLitres)} L (R ${zar.format(t.topUpCost)}) to keep your ${t.bufferLitres} L safety buffer.`;
-  else
-    text = `You need at least ${zar.format(t.shortLitres)} L (R ${zar.format(t.shortCost)}) more to reach your destination — your fuel runs out ~${zar.format(t.shortKm)} km short.`;
+  else if (t.status === "enough") {
+    headline = `Enough fuel to make it (~${km(t.spareKm)} km spare)`;
+    text = "No top-up needed for this trip.";
+  } else if (t.status === "buffer") {
+    headline = `Enough fuel to make it (~${km(t.spareKm)} km spare)`;
+    text = `Add ${zar.format(t.topUpLitres)} L (R ${zar.format(t.topUpCost)}) to keep your ${t.bufferLitres} L safety reserve.`;
+  } else {
+    headline = `Short by ${one(t.shortLitres)} L (R ${zar.format(t.shortCost)})`;
+    text = `Your fuel runs out ~${km(t.shortKm)} km before your destination.`;
+  }
   return (
     <div className={`flex gap-3 rounded-xl border p-3 text-sm leading-snug ${styles}`} role="status">
       <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-current/20 font-black" aria-hidden="true">{icon}</span>
-      <p>{text}</p>
+      <p>{headline && <strong className="block text-base">{headline}</strong>}{text}</p>
     </div>
   );
 }

@@ -6,8 +6,30 @@ import Home from "./pages/Home.jsx";
 import CvPage from "./pages/CvPage.jsx";
 import BacfCaseStudy from "./pages/BacfCaseStudy.jsx";
 import FounderPage from "./pages/FounderPage.jsx";
+import { lazy, Suspense, useEffect } from "react";
+import { trackPageView } from "./lib/analytics.js";
+
+// Loaded only when /founder-portal is opened, so visitors never download the portal code.
+const FounderPortal = lazy(() => import("./pages/FounderPortal.jsx"));
 
 export default function App() {
+  const path = window.location.pathname.replace(/\/+$/, "");
+  const isPortal = path === "/founder-portal";
+
+  // Anonymous page-view count (skipped for the private founder portal).
+  useEffect(() => {
+    if (!isPortal) trackPageView(path || "/");
+  }, [isPortal, path]);
+
+  // Private, mobile-first founder portal: full-screen, without the public site chrome.
+  if (isPortal) {
+    return (
+      <Suspense fallback={<div className="grid min-h-screen place-items-center bg-ink text-zinc-400">Loading…</div>}>
+        <FounderPortal />
+      </Suspense>
+    );
+  }
+
   // Visit /?wallpaper to see the scripture collage on its own at full strength
   // (handy for screenshots or using it as a desktop wallpaper).
   if (new URLSearchParams(window.location.search).has("wallpaper")) {
@@ -15,7 +37,6 @@ export default function App() {
   }
 
   // Simple path routing (Cloudflare Pages serves index.html for every path via public/_redirects).
-  const path = window.location.pathname.replace(/\/+$/, "");
   const isCv = path === "/cv";
   const isBacf = path === "/work/bacf";
   const isFounder = path === "/founder" || path.startsWith("/founder/vlog/");

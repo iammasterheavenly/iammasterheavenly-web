@@ -17,6 +17,13 @@ services:
       # Secrets: Render asks for these values in the dashboard (sync: false).
       - key: LLM_API_KEY
         sync: false
+      # Founder portal + analytics (see README → Founder portal)
+      - key: FOUNDER_PASSWORD
+        sync: false
+      - key: ANALYTICS_SALT
+        generateValue: true
+      - key: DATABASE_URL        # leave empty for SQLite; use MySQL for data that survives restarts
+        sync: false
       - key: TELEGRAM_BOT_TOKEN
         sync: false
       - key: TELEGRAM_WEBHOOK_SECRET

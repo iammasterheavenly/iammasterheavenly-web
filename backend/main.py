@@ -5,6 +5,8 @@ FastAPI backend for the iammasterheavenly website:
   * GET  /api/fuel-prices        South African fuel price defaults (ZAR/L)
   * GET  /api/scripture/today    Scripture of the Day + reflection (rotates daily, SAST)
   * POST /api/chat               Website AI assistant (Claude via the Anthropic SDK)
+  * POST /api/analytics/track    Anonymous page_view / calculator_run events (no IPs or personal data)
+  * /api/founder/*               Password-protected founder portal API (stats, business profile)
   * GET/POST /webhooks/meta      WhatsApp Cloud API, Messenger and Instagram DMs
   * POST /webhooks/telegram      Telegram bot
 
@@ -22,6 +24,10 @@ Environment variables (all optional — the site works without them):
   META_PAGE_ACCESS_TOKEN    Page access token (Messenger + Instagram DMs)
   WHATSAPP_ACCESS_TOKEN     WhatsApp Cloud API token
   GRAPH_API_VERSION         Meta Graph API version (default: v21.0)
+  DATABASE_URL              Analytics DB (default: SQLite file data/analytics.db; MySQL: mysql+pymysql://...)
+  ANALYTICS_SALT            Secret used to hash anonymous session IDs
+  FOUNDER_PASSWORD          Password for /founder-portal (portal disabled until set)
+  FOUNDER_JWT_SECRET        Optional session-signing key (derived from FOUNDER_PASSWORD if unset)
 """
 
 from __future__ import annotations
@@ -48,6 +54,8 @@ from fastapi.responses import PlainTextResponse
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
+import analytics
+import founder
 import vehicles
 
 load_dotenv()  # reads backend/.env locally; on Render, env vars come from the dashboard
@@ -70,6 +78,8 @@ SAST = timezone(timedelta(hours=2))  # South Africa has no daylight saving
 # If AA can't be reached we use data/fuel_prices.json, which a free GitHub Actions
 # job (.github/workflows/fuel-prices.yml) refreshes every few hours.
 # ---------------------------------------------------------------------------
+# The fuel-price code in this file is part of the proprietary Fuel & Distance Calculator
+# (SPDX: LicenseRef-iammasterheavenly-Proprietary) — see LICENSE-FUEL-CALCULATOR.md.
 AA_FUEL_URL = "https://aa.co.za/wp-admin/admin-ajax.php"
 FUEL_CACHE_SECONDS = 60 * 60  # re-check hourly so a new month's prices appear within the hour
 FUEL_SNAPSHOT = Path(__file__).parent / "data" / "fuel_prices.json"
@@ -351,6 +361,7 @@ extra_origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     # Load the vehicle database in the background (so startup stays fast) and refresh it every 24h.
+    analytics.init_db()  # creates analytics_events + business_profile tables if missing
     task = asyncio.create_task(vehicles.refresh_forever())
     yield
     task.cancel()
@@ -371,6 +382,10 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+app.include_router(analytics.router)
+app.include_router(founder.router)
 
 
 @app.get("/")

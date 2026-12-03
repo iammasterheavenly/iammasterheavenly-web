@@ -1,7 +1,6 @@
 import { COMPANY, WHATSAPP_DISPLAY, whatsappLink } from "../lib/company.js";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
 
   return (
     <footer id="about" className="border-t border-edge bg-panel/60">
@@ -50,7 +49,7 @@ export default function Footer() {
 
       <div className="border-t border-edge">
         <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-zinc-500 sm:px-6">
-          © {year} {COMPANY.name} (Enterprise No. {COMPANY.enterpriseNo}). All rights reserved. Calculator results
+          © 2026 iammasterheavenly (Pty) Ltd. All rights reserved. Enterprise No. {COMPANY.enterpriseNo}. Calculator results
           are estimates only and not financial advice. Trading involves a high risk of loss; trading robots are software
           tools, not financial advice, and backtested results do not guarantee future performance. Fuel prices are
           indicative; confirm the official price at the pump.
