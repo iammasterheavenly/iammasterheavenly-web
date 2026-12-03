@@ -190,7 +190,7 @@ export const PROJECTS = [
   {
     name: "Ultimate Connect — Local Business Discovery App",
     blurb:
-      "Location-based business discovery platform for Brakpan: interactive map, business profiles, owner dashboard with analytics, admin approvals, and a Supabase (PostgreSQL) backend with role-based security. Built by iammasterheavenly.",
+      "Location-based business discovery platform for Brakpan: interactive map, business profiles, owner dashboard with analytics, admin approvals, and a Supabase (PostgreSQL) backend with role-based security. Developed by iammasterheavenly for K2026924549 (SOUTH AFRICA) (Enterprise No. 2026/924549/07), which owns the concept and all rights to the app.",
     skills: ["React Native (Expo)", "JavaScript (ES6+)", "React.js", "SQL", "REST APIs", "Git", "GitHub"],
     link: { href: "https://iammasterheavenly.github.io/ultimate-connect-web/", label: "Live web app" },
   },

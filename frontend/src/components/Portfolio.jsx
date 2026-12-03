@@ -72,7 +72,7 @@ export default function Portfolio() {
                   Featured · Mobile & Web App
                 </span>
                 <h3 className="mt-2 text-2xl font-extrabold text-white">Ultimate Connect</h3>
-                <p className="text-sm text-zinc-400">Discover. Connect. Thrive. — built by iammasterheavenly</p>
+                <p className="text-sm text-zinc-400">Discover. Connect. Thrive. — developed by iammasterheavenly for K2026924549 (SOUTH AFRICA)</p>
               </div>
             </div>
             <p className="mt-5 leading-relaxed text-zinc-300">
@@ -105,6 +105,11 @@ export default function Portfolio() {
             </div>
             <p className="mt-3 text-xs text-zinc-500">
               Demo uses clearly labelled sample businesses. Android app: 105 MB APK — open it on your phone and allow installs from this source when asked.
+            </p>
+            <p className="mt-2 text-xs text-zinc-500">
+              © {new Date().getFullYear()} K2026924549 (SOUTH AFRICA), Enterprise No. 2026/924549/07 — owner of the Ultimate Connect
+              concept, name, logo, design and software. Developed by iammasterheavenly (Pty) Ltd and shown here with permission.
+              All rights reserved; no copying or reuse without written permission.
             </p>
           </div>
 
