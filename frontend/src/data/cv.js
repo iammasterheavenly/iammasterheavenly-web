@@ -22,6 +22,41 @@ export const SUMMARY =
   "service and financial/algorithmic systems, so I deliver software that fits how a business really runs: " +
   "reliable, well-documented and built around the people who use it.";
 
+// Shown instead of SUMMARY when the "Operations & Admin" filter is on — tailored to reception,
+// front-desk, office administration and customer service roles.
+export const SUMMARY_OPS =
+  "Person-centred, detail-oriented Receptionist and Administrative Professional with hands-on experience in " +
+  "front-desk reception, switchboard operations, appointment scheduling, client registration " +
+  "paperwork, pay-point cash-ups and confidential record administration. Holds a Diploma in Information " +
+  "Technology (NQF 6), a Certificate in Basic Bookkeeping and a Matric (NQF 4), with strong MS Word, Excel and " +
+  "Outlook skills, accurate data capture and financial reconciliation. A welcoming first point of contact and " +
+  "brand ambassador who keeps reception areas and client flow running smoothly, follows SOPs, and protects " +
+  "personal information in line with POPIA.";
+
+// Front-desk & administration strengths (from Master's reception CV), shown with the Operations & Admin view.
+export const COMPETENCIES = [
+  {
+    title: "Reception & Switchboard",
+    text: "Opening/closing the front desk, welcoming clients and visitors, multi-line switchboard etiquette, call routing, accurate message logging, appointment scheduling and waiting-room coordination.",
+  },
+  {
+    title: "Client Administration & Compliance",
+    text: "Registration paperwork checks, accurate capture of personal and account details, file completeness checks, POPIA confidentiality, SOP compliance, audit readiness and prompt escalation of urgent matters.",
+  },
+  {
+    title: "Pay Point, Billing & Bookkeeping",
+    text: "Cash, debit and credit card receipting, daily cash-ups, float checks and banking reconciliations, account allocation, communicating outstanding balances, statements, stock control and basic bookkeeping.",
+  },
+  {
+    title: "Systems & Computer Literacy",
+    text: "Intermediate-to-advanced MS Word, Excel and Outlook, electronic databases and fast, accurate data entry. An IT diploma holder who learns new booking, billing and ERP systems quickly.",
+  },
+  {
+    title: "Customer Care & Teamwork",
+    text: "Empathetic, respectful service, calm complaint handling and escalation, cross-department teamwork and cultural sensitivity. Fluent in English, isiZulu and isiXhosa, which helps with a diverse public.",
+  },
+];
+
 export const EXPERIENCE = [
   {
     role: "Full-Stack Software & Web Developer Intern",
@@ -48,21 +83,22 @@ export const EXPERIENCE = [
     ],
   },
   {
-    role: "Receptionist & Security Officer",
-    org: "EC College",
-    dates: "Until November 2026",
-    tracks: ["ops"],
-    points: [
-      "Managed front-desk reception, visitor access control, campus security monitoring, and daily administrative support.",
-    ],
-  },
-  {
     role: "Election Voting Center & Counting Official",
     org: "Electoral Commission of South Africa (IEC)",
     dates: "November 2026",
     tracks: ["ops"],
     points: [
       "Completed official IEC training and executed voter verification, ballot administration, and vote counting operations during the November 2026 municipal elections.",
+    ],
+  },
+  {
+    role: "Receptionist & Security Officer",
+    org: "EC College",
+    dates: "Until November 2026",
+    tracks: ["ops"],
+    points: [
+      "Managed front-desk reception as the first point of contact for students, parents and visitors: answering and routing calls, taking messages and handling walk-in enquiries.",
+      "Controlled visitor access and signing-in registers, monitored campus security, and supported daily administration and record-keeping.",
     ],
   },
   {
@@ -75,46 +111,60 @@ export const EXPERIENCE = [
     ],
   },
   {
-    role: "Administrator & Receptionist",
-    org: "Njomane & Mkholo Trading",
-    dates: "February 2022 – February 2023",
-    tracks: ["ops"],
+    role: "Educator's Assistant (ICT & Administrative Support)",
+    org: "Department of Education – Brakpan High School, Brakpan",
+    dates: "June 2025 – November 2025",
+    tracks: ["tech", "ops"],
     points: [
-      "Handled office administration, front-desk reception, client inquiries, record-keeping, and daily operational coordination.",
-    ],
-  },
-  {
-    role: "ICT Educator's Assistant",
-    org: "Department of Education",
-    dates: null,
-    tracks: ["tech"],
-    points: [
-      "Assisted educators and students with classroom ICT integration, hardware/software troubleshooting, and digital literacy support.",
+      "Gave daily front-line administrative, scheduling and ICT support to educators, learners and school stakeholders.",
+      "Assisted with classroom ICT integration, hardware/software troubleshooting and digital literacy support.",
+      "Prepared, checked and maintained administrative records and spreadsheets in MS Word, Excel and Outlook, keeping information confidential.",
+      "Coordinated communication between departments and assisted visitors and stakeholders promptly.",
     ],
   },
   {
     role: "Delivery Driver & 10-Tonne Forklift Operator",
-    org: "Mount Fletcher Logistics",
-    dates: null,
+    org: "Mount Fletcher Logistics, Gauteng",
+    dates: "August 2024 – April 2025",
     tracks: ["ops"],
     points: [
       "Executed commercial deliveries and operated heavy-duty 10-tonne forklifts for warehouse loading, unloading, and stock movement.",
+      "Checked waybills, stock counts and delivery documents for accuracy before handing over to clients.",
+      "Kept communication with clients professional and courteous, following SOPs and safety procedures.",
+    ],
+  },
+  {
+    role: "Cashier & Customer Service Attendant",
+    org: "Caltex Service Station, Gauteng",
+    dates: "November 2023 – February 2024",
+    tracks: ["ops"],
+    points: [
+      "Operated a busy pay point, processing cash, debit and credit card payments and issuing receipts accurately.",
+      "Completed daily shift cash-ups, float checks and banking reconciliations under strict financial controls.",
+      "Gave warm, efficient forecourt service to diverse customers, resolving queries calmly and escalating complex matters to management.",
     ],
   },
   {
     role: "Sales Consultant",
-    org: "Godz Eye Marketing",
-    dates: null,
-    tracks: ["ops"],
-    points: ["Drove direct customer acquisition, product presentations, and sales target execution."],
-  },
-  {
-    role: "Petrol Attendant & Cashier",
-    org: "Caltex Service Station",
-    dates: null,
+    org: "Gods Eye Marketing, Gauteng",
+    dates: "March 2023 – May 2023",
     tracks: ["ops"],
     points: [
-      "Delivered forecourt customer service, fuel dispensing, point-of-sale cash/card transactions, and shift reconciliations.",
+      "Acted as a frontline brand ambassador, engaging clients with empathy and explaining service offerings clearly.",
+      "Kept accurate client interaction logs, follow-up schedules and query records to support customer satisfaction and retention.",
+    ],
+  },
+  {
+    role: "Administrative Clerk & Receptionist",
+    org: "Njomane & Mkholo Trading, Gauteng",
+    dates: "February 2022 – February 2023",
+    tracks: ["ops"],
+    points: [
+      "Ran daily front-desk reception, preparing a neat, welcoming reception area each morning and acting as the first point of contact for visitors and clients.",
+      "Operated the switchboard with professional telephone etiquette, routing calls promptly, recording detailed messages and scheduling appointments accurately.",
+      "Helped clients complete registration forms, checked files for accuracy and completeness, and captured personal and account details onto electronic systems.",
+      "Supported invoicing and payment-receipt tracking, replenished stationery stock, and kept confidential filing in line with POPIA.",
+      "Resolved routine complaints courteously and escalated unresolved issues promptly to the supervisor.",
     ],
   },
 ];
@@ -163,11 +213,12 @@ export const PROJECTS = [
 
 export const EDUCATION = [
   {
-    title: "Diploma in Information Technology",
-    org: "Damelin",
+    title: "Diploma in Information Technology (NQF Level 6)",
+    org: "Damelin · 2021",
     detail: "Software Development, Web Development, Database Systems, Networking, Information Security, Systems Analysis & Design",
   },
-  { title: "Certificate in Basic Bookkeeping", org: null, detail: null },
+  { title: "Certificate in Basic Bookkeeping", org: "Siyabonga Africa · 2023", detail: null },
+  { title: "National Senior Certificate (Matric, NQF Level 4)", org: "Masibambane Senior Secondary School · 2016", detail: null },
   { title: "10-Tonne (10t) Forklift Operator License", org: null, detail: null },
 ];
 
@@ -181,4 +232,7 @@ export const SKILLS = {
   ],
 };
 
-export const SPOKEN = ["English", "isiXhosa", "isiZulu", "Afrikaans", "Sepedi", "Sesotho", "Japanese", "South Korean"];
+export const SPOKEN = [
+  "English (Fluent)", "isiZulu (Fluent)", "isiXhosa (Fluent)", "Sesotho (Proficient)", "Sepedi (Proficient)",
+  "Afrikaans (Conversational)", "Japanese (Conversational)", "Korean (Conversational)",
+];

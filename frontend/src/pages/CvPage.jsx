@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { EDUCATION, EXPERIENCE, PROFILE, PROJECTS, SKILLS, SPOKEN, SUMMARY } from "../data/cv.js";
+import { COMPETENCIES, EDUCATION, EXPERIENCE, PROFILE, PROJECTS, SKILLS, SPOKEN, SUMMARY, SUMMARY_OPS } from "../data/cv.js";
 
 const FILTERS = [
   { key: "all", label: "All Experience" },
@@ -93,8 +93,30 @@ export default function CvPage() {
       </header>
 
       <Section id="summary" title="Professional Summary">
-        <p className="leading-relaxed text-zinc-300 print:text-[10pt] print:leading-snug print:text-black">{SUMMARY}</p>
+        <p className="leading-relaxed text-zinc-300 print:text-[10pt] print:leading-snug print:text-black">
+          {filter === "ops" ? SUMMARY_OPS : SUMMARY}
+        </p>
+        {filter !== "ops" && (
+          <p className="mt-3 text-xs text-zinc-500 print:hidden">
+            Applying for reception or admin roles? Switch the experience filter to{" "}
+            <button type="button" onClick={() => setFilter("ops")} className="font-semibold text-gold hover:underline">Operations &amp; Admin</button>{" "}
+            for the admin-focused summary and competencies.
+          </p>
+        )}
       </Section>
+
+      {filter !== "tech" && (
+        <Section id="competencies" title="Core Competencies — Reception & Administration">
+          <dl className="grid gap-3 sm:grid-cols-2 print:block print:space-y-1">
+            {COMPETENCIES.map((c) => (
+              <div key={c.title} className="cv-avoid-break rounded-xl border border-edge bg-panel/80 p-4 print:rounded-none print:border-0 print:bg-transparent print:p-0">
+                <dt className="font-semibold text-white print:inline print:text-[9.5pt] print:text-black">{c.title}<span className="hidden print:inline">: </span></dt>
+                <dd className="mt-1 text-sm leading-relaxed text-zinc-400 print:inline print:text-[9.5pt] print:text-black">{c.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+      )}
 
       <Section
         id="experience"
