@@ -20,5 +20,5 @@
 /spaza/transfer/* /spaza/ 200
 /spaza/transfer/new /spaza/ 200
 /spaza/transfers /spaza/ 200
-/fx-demo/* /fx-demo/index.html 200
+/fx-demo/* /fx-demo/ 200
 /* /index.html 200
