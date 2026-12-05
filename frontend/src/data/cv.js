@@ -210,6 +210,13 @@ export const PROJECTS = [
     link: { href: "/work/eafrica-crm", label: "Read the case study" },
   },
   {
+    name: "FX Trading Assistant (MetaTrader 5)",
+    blurb:
+      "An iammasterheavenly in-house product. Runs a Demo and a Real MetaTrader 5 account side by side: a Python strategy engine with three modules and a risk gate (spread, volume, news and correlation filters, drawdown limits), approvals from any device via Web Push, Telegram and an installable web app, and a read-only AI auditor (Model Context Protocol) that proposes bounded improvements from wins, losses and blocked setups. 61 automated tests.",
+    skills: ["Python", "FastAPI", "Node.js", "React.js", "TypeScript", "PostgreSQL", "REST APIs", "Git"],
+    link: { href: "/work/fx-assistant", label: "Read the case study" },
+  },
+  {
     name: "Cross-Platform Ride-Hailing Mobile App",
     blurb: "Built with React Native (Expo) and a Python backend for real-time ride matching and dispatch.",
     skills: ["React Native (Expo)", "Python", "REST APIs", "JavaScript (ES6+)"],
