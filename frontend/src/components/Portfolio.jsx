@@ -240,6 +240,10 @@ export default function Portfolio() {
               <a href="/work/fx-assistant" className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
                 Read the case study →
               </a>
+              <a href={FXA.tutorialUrl} download="FX-Assistant-Tutorial.pdf"
+                className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
+                User tutorial (PDF) ↓
+              </a>
               <AskOnWhatsApp app="the FX Trading Assistant" />
             </div>
           </div>

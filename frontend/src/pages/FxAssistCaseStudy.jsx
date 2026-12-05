@@ -55,6 +55,8 @@ export default function FxAssistCaseStudy() {
         <div className="mt-6 flex flex-wrap gap-3">
           <a href={whatsappLink("Hi Master, I'd like a walkthrough of the FX Trading Assistant.")} target="_blank" rel="noopener noreferrer"
             className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">Book a walkthrough</a>
+          <a href={FXA.tutorialUrl} download="FX-Assistant-Tutorial.pdf"
+            className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">Download the tutorial (PDF) ↓</a>
           <a href={FXA.showcaseUrl} target="_blank" rel="noopener noreferrer"
             className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">GitHub showcase ↗</a>
           <a href="/#trading" className="rounded-lg border border-edge px-4 py-2.5 text-sm font-semibold text-zinc-300 transition hover:border-gold hover:text-gold">Trading robots →</a>
@@ -104,6 +106,14 @@ export default function FxAssistCaseStudy() {
           Screens come from a local copy running on a simulated paper market with sample trades. They are not real
           trading results.
         </p>
+        <a href={FXA.tutorialUrl} target="_blank" rel="noopener noreferrer"
+          className="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-gold/40 bg-panel p-5 transition hover:border-gold">
+          <span>
+            <span className="block font-bold text-white">FX Assistant user tutorial · 26-page illustrated PDF</span>
+            <span className="text-sm text-zinc-400">Signing in, phone alerts, approving setups, the kill switch, strategies, the Learning Lab and the owner's admin guide.</span>
+          </span>
+          <span className="shrink-0 rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink">Open PDF ↗</span>
+        </a>
       </Section>
 
       <Section kicker="How it was built" title="Five phases, December 2026">

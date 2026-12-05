@@ -7,6 +7,7 @@ export const FXA = {
   role: "Designer & full-stack developer",
   period: "December 2026",
   showcaseUrl: "https://github.com/iammasterheavenly/fx-trading-assistant-showcase",
+  tutorialUrl: "/portfolio/fx-assistant-tutorial.pdf",
   summary:
     "A multi-account forex trading assistant that runs a Demo and a Real MetaTrader 5 account side by side. A Python engine scans the markets at every candle close with three institutional-style strategies, checks every setup against spread, volume, news and correlation filters and strict drawdown limits, and sends it to my phone. I approve or skip from a push notification, Telegram or the web app, and the broker stays the single source of truth. A read-only AI auditor studies the wins, the losses and the setups the filters blocked, and proposes small, bounded improvements that only go live when I approve them.",
   stats: [
