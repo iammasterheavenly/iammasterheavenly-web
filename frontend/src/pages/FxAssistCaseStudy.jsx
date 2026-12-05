@@ -53,15 +53,20 @@ export default function FxAssistCaseStudy() {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
+          <a href={FXA.demoUrl} className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
+            Try the live demo →</a>
           <a href={whatsappLink("Hi Master, I'd like a walkthrough of the FX Trading Assistant.")} target="_blank" rel="noopener noreferrer"
-            className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">Book a walkthrough</a>
+            className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">Book a walkthrough</a>
           <a href={FXA.tutorialUrl} download="FX-Assistant-Tutorial.pdf"
             className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">Download the tutorial (PDF) ↓</a>
           <a href={FXA.showcaseUrl} target="_blank" rel="noopener noreferrer"
             className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">GitHub showcase ↗</a>
           <a href="/#trading" className="rounded-lg border border-edge px-4 py-2.5 text-sm font-semibold text-zinc-300 transition hover:border-gold hover:text-gold">Trading robots →</a>
         </div>
-        <p className="mt-2 text-xs text-zinc-500">Proprietary software owned by iammasterheavenly. The source code is private; walkthroughs are given on request.</p>
+        <p className="mt-2 text-xs text-zinc-500">
+          The live demo runs entirely in your browser on a simulated market with sample data: approve setups, try the kill switch,
+          build a strategy. No sign-up, no real money. Proprietary software owned by iammasterheavenly; the source code is private.
+        </p>
       </header>
 
       <Section kicker="What I built" title="From candle close to your phone, with risk checked first">

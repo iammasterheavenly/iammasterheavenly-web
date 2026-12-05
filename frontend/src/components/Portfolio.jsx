@@ -237,8 +237,11 @@ export default function Portfolio() {
               {FXA.stack.slice(0, 7).map((s) => <span key={s} className="rounded-md border border-edge bg-ink px-2 py-0.5 text-xs text-zinc-400">{s}</span>)}
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href="/work/fx-assistant" className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
-                Read the case study →
+              <a href={FXA.demoUrl} className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
+                Try the live demo →
+              </a>
+              <a href="/work/fx-assistant" className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
+                Case study
               </a>
               <a href={FXA.tutorialUrl} download="FX-Assistant-Tutorial.pdf"
                 className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
