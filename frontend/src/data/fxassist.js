@@ -13,7 +13,7 @@ export const FXA = {
     "A multi-account forex trading assistant that runs a Demo and a Real MetaTrader 5 account side by side. A Python engine scans the markets at every candle close with three institutional-style strategies, checks every setup against spread, volume, news and correlation filters and strict drawdown limits, and sends it to my phone. I approve or skip from a push notification, Telegram or the web app, and the broker stays the single source of truth. A read-only AI auditor studies the wins, the losses and the setups the filters blocked, and proposes small, bounded improvements that only go live when I approve them.",
   stats: [
     { value: "2", label: "MT5 accounts running at once" },
-    { value: "61", label: "automated tests passing" },
+    { value: "68", label: "automated tests passing" },
     { value: "3", label: "strategy modules + risk gate" },
     { value: "4", label: "read-only AI audit tools" },
   ],

@@ -136,7 +136,7 @@ export default function FxAssistCaseStudy() {
       <Section kicker="How I work" title="Built so a bug can't move money">
         <ul className="grid gap-3 text-sm leading-relaxed text-zinc-300 md:grid-cols-2">
           {[
-            "61 automated tests across the engine, the risk rules, the AI auditor and the gateway.",
+            "68 automated tests across the engine, the risk rules, the AI auditor and the gateway.",
             "Only the engine can send orders; the AI auditor has a read-only database login and no trading tools.",
             "Every approval, kill-switch press and settings change is written to an audit log.",
             "Manual approval is the default; full auto on a real account needs two separate switches.",
