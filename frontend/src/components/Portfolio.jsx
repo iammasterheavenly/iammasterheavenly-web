@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { PROJECTS } from "../data/cv.js";
 import { BACF } from "../data/bacf.js";
+import { EAFRICA } from "../data/eafrica.js";
 import { whatsappLink } from "../lib/company.js";
 
 // "Questions about this app?" — goes straight to Master's WhatsApp.
@@ -56,7 +57,7 @@ const SPAZA_TILES = [
 export default function Portfolio() {
   const [demo, setDemo] = useState(false);
   const others = PROJECTS.filter(
-    (p) => !p.name.startsWith("Ultimate Connect") && !p.name.startsWith("BACF") && !p.name.startsWith("Spaza Stock"),
+    (p) => !p.name.startsWith("Ultimate Connect") && !p.name.startsWith("BACF") && !p.name.startsWith("E-Africa") && !p.name.startsWith("Spaza Stock"),
   );
 
   return (
@@ -160,6 +161,52 @@ export default function Portfolio() {
           <a href="/work/bacf" className="block border-t border-edge bg-ink/60 lg:border-l lg:border-t-0" aria-label="Open the BACF case study">
             <img src="/portfolio/bacf/website-home.jpg" alt="bacf.africa conference section" loading="lazy"
               className="h-full max-h-[520px] w-full object-cover object-top" />
+          </a>
+        </div>
+      </article>
+
+      <article className="overflow-hidden rounded-2xl border border-gold/40 bg-panel">
+        <div className="grid gap-0 lg:grid-cols-[1.1fr_1fr]">
+          <div className="p-6 sm:p-8">
+            <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold">
+              Featured · Internal CRM & Invoicing
+            </span>
+            <h3 className="mt-3 text-2xl font-extrabold text-white">{EAFRICA.title}</h3>
+            <p className="text-sm text-zinc-400">{EAFRICA.client} · {EAFRICA.period}</p>
+            <p className="mt-1 text-sm text-zinc-400">
+              Built during my internship at{" "}
+              <a href={EAFRICA.employerHref} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">{EAFRICA.employer}</a>
+              {" "}— an E-Africa Telecoms internal project, not an iammasterheavenly project.
+            </p>
+            <p className="mt-5 leading-relaxed text-zinc-300">
+              The company's own workspace: attendance, reports and documents for every staff member, plus clients, a work
+              board for installs and tickets, quotes, tax invoices and recurring billing, with department isolation,
+              two-step sign-in and an audit log that can't be changed.
+            </p>
+            <dl className="mt-5 grid grid-cols-2 gap-3">
+              {EAFRICA.stats.slice(0, 4).map((s) => (
+                <div key={s.label} className="rounded-xl border border-edge bg-ink p-3">
+                  <dd className="text-xl font-extrabold text-gold">{s.value}</dd>
+                  <dt className="text-xs text-zinc-400">{s.label}</dt>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {EAFRICA.stack.slice(0, 7).map((s) => <span key={s} className="rounded-md border border-edge bg-ink px-2 py-0.5 text-xs text-zinc-400">{s}</span>)}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="/work/eafrica-crm" className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
+                Read the case study →
+              </a>
+              <a href={EAFRICA.demoUrl} target="_blank" rel="noopener noreferrer"
+                className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
+                Live demo ↗
+              </a>
+            </div>
+          </div>
+          <a href="/work/eafrica-crm" className="block border-t border-edge bg-ink/60 lg:border-l lg:border-t-0" aria-label="Open the E-Africa CRM case study">
+            <img src="/portfolio/eafrica/work-board.jpg" alt="E-Africa CRM work board" loading="lazy"
+              className="h-full max-h-[520px] w-full object-cover object-left-top" />
           </a>
         </div>
       </article>

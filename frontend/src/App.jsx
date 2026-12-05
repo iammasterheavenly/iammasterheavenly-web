@@ -5,6 +5,7 @@ import WordOfTheDay from "./components/WordOfTheDay.jsx";
 import Home from "./pages/Home.jsx";
 import CvPage from "./pages/CvPage.jsx";
 import BacfCaseStudy from "./pages/BacfCaseStudy.jsx";
+import EafricaCaseStudy from "./pages/EafricaCaseStudy.jsx";
 import FounderPage from "./pages/FounderPage.jsx";
 import { lazy, Suspense, useEffect } from "react";
 import { installLinkTracking, trackPageView } from "./lib/analytics.js";
@@ -41,6 +42,7 @@ export default function App() {
   // Simple path routing (Cloudflare Pages serves index.html for every path via public/_redirects).
   const isCv = path === "/cv";
   const isBacf = path === "/work/bacf";
+  const isEafrica = path === "/work/eafrica-crm";
   const isFounder = path === "/founder" || path.startsWith("/founder/vlog/");
   const vlogSlug = path.startsWith("/founder/vlog/") ? decodeURIComponent(path.slice("/founder/vlog/".length)) : null;
 
@@ -53,7 +55,7 @@ export default function App() {
       <div className="print:hidden"><WordOfTheDay /></div>
       <div className="sticky top-0 z-50 print:hidden"><Navbar /></div>
       <main className="flex-1">
-        {isCv ? <CvPage /> : isBacf ? <BacfCaseStudy /> : isFounder ? <FounderPage slug={vlogSlug} /> : <Home />}
+        {isCv ? <CvPage /> : isBacf ? <BacfCaseStudy /> : isEafrica ? <EafricaCaseStudy /> : isFounder ? <FounderPage slug={vlogSlug} /> : <Home />}
       </main>
       <div className="print:hidden"><Footer /></div>
     </div>

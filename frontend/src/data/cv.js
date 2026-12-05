@@ -66,6 +66,7 @@ export const EXPERIENCE = [
     tracks: ["tech"],
     points: [
       "Develop and maintain the Black Agricultural Commodities Federation (BACF) dual-dashboard farmer portal and bacf.africa website.",
+      "Designed and built E-Africa's internal staff workspace, CRM and invoicing system (attendance, reports, documents, work board, quotes, tax invoices and recurring billing) with department isolation, mandatory 2FA for super users and 117 automated tests.",
       "Implement role-based administrative controls, audit logging, Mailchimp subscriber syncing, and PayFast conference registration workflows.",
       "Collaborate with senior developers and operations coordinators on portal features, messaging integrations, and Asana-tracked sprints.",
       "Completed technical architecture review and QA testing on the Feedstock Registry onboarding platform, producing a 12-item QA test-case evaluation report.",
@@ -202,6 +203,13 @@ export const PROJECTS = [
     link: { href: "/work/bacf", label: "Read the case study" },
   },
   {
+    name: "E-Africa Staff Workspace, CRM & Invoicing",
+    blurb:
+      "Built during my internship at E-Africa Telecoms (an E-Africa Telecoms internal project, not an iammasterheavenly project). One secure place for the company's daily work: attendance register, searchable reports, documents with an Executive Vault, clients and a work board for installs and support tickets, quotes, SARS-style tax invoices, credit notes and recurring billing. Five roles with department isolation, mandatory two-step sign-in for super users and an append-only audit log.",
+    skills: ["JavaScript (ES6+)", "React.js", "Node.js", "REST APIs", "SQL", "PostgreSQL", "Git"],
+    link: { href: "/work/eafrica-crm", label: "Read the case study" },
+  },
+  {
     name: "Cross-Platform Ride-Hailing Mobile App",
     blurb: "Built with React Native (Expo) and a Python backend for real-time ride matching and dispatch.",
     skills: ["React Native (Expo)", "Python", "REST APIs", "JavaScript (ES6+)"],
@@ -245,7 +253,7 @@ export const SKILLS = {
     "React Native (Expo)", "Node.js", "ASP.NET", "Tailwind CSS", "Bootstrap",
   ],
   "Databases & Cloud/Tools": [
-    "SQL", "MySQL", "SQLite", "REST APIs", "Git", "GitHub", "AWS", "Azure DevOps", "Visual Studio", "VS Code", "Microsoft 365",
+    "SQL", "MySQL", "PostgreSQL", "SQLite", "REST APIs", "Git", "GitHub", "AWS", "Azure DevOps", "Visual Studio", "VS Code", "Microsoft 365",
   ],
   "Admin & Creative Tools": ["MS Word", "MS Excel", "MS Outlook", "Google Forms", "Jotform", "FL Studio", "Virtual DJ", "Cubase"],
 };
