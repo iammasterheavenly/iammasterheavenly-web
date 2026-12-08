@@ -8,10 +8,10 @@ const NAME = "Ndikho Master Ndzima";
 
 export const PAGE_META = {
   "/": {
-    title: `${NAME} | Full-Stack Developer · iammasterheavenly (Pty) Ltd`,
+    title: "iammasterheavenly (Pty) Ltd | Websites, web apps & AI assistants · founded by Ndikho Master Ndzima",
     description:
-      "Portfolio of Ndikho Master Ndzima, full-stack software and web developer (React, Node.js, Python, PostgreSQL) and founder of iammasterheavenly (Pty) Ltd. Case studies, CV, free calculators and AI assistants.",
-    image: "/og/master.jpg",
+      "iammasterheavenly (Pty) Ltd (Enterprise No. 2026/716018/07), founded by Ndikho Master Ndzima. South African full-stack web development, custom AI chat assistants, trading robots, free calculators and faith-inspired e-books. Hiring? See the case studies and CV.",
+    image: "/og/company.jpg",
   },
   "/cv": {
     title: `${NAME} | CV · Full-Stack Software & Web Developer`,
