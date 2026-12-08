@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { PAGE_META } from "../lib/pageMeta.js";
 import { FXA, FXA_AREAS, FXA_SHOTS, FXA_TIMELINE } from "../data/fxassist.js";
 import { whatsappLink } from "../lib/company.js";
 
@@ -15,7 +16,7 @@ function Section({ title, kicker, children }) {
 /** Case study — /work/fx-assistant */
 export default function FxAssistCaseStudy() {
   useEffect(() => {
-    document.title = "FX Trading Assistant case study | iammasterheavenly";
+    document.title = PAGE_META["/work/fx-assistant"].title;
     window.scrollTo(0, 0);
   }, []);
 

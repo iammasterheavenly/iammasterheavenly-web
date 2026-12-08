@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { PAGE_META } from "../lib/pageMeta.js";
 import { BACF, BACF_AREAS, BACF_SHOTS, BACF_TIMELINE } from "../data/bacf.js";
 import { whatsappLink } from "../lib/company.js";
 
@@ -15,7 +16,7 @@ function Section({ title, kicker, children }) {
 /** Case study — /work/bacf */
 export default function BacfCaseStudy() {
   useEffect(() => {
-    document.title = "BACF Farmer Portal case study | Ndikho Master Ndzima";
+    document.title = PAGE_META["/work/bacf"].title;
     window.scrollTo(0, 0);
   }, []);
 

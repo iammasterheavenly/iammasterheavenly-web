@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { PAGE_META } from "../lib/pageMeta.js";
 import { trackFeature } from "../lib/analytics.js";
 import { COMPETENCIES, EDUCATION, EXPERIENCE, PROFILE, PROJECTS, SKILLS, SPOKEN, SUMMARY, SUMMARY_OPS } from "../data/cv.js";
 
@@ -35,6 +36,7 @@ const ICONS = {
   link: "M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1 M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1",
   print: "M6 9V2h12v7 M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2 M6 14h12v8H6z",
   chevron: "M6 9l6 6 6-6",
+  code: "M8 6l-6 6 6 6 M16 6l6 6-6 6",
 };
 
 /** Interactive CV — /cv. Prints/saves to PDF on A4 via the print styles in index.css. */
@@ -45,7 +47,7 @@ export default function CvPage() {
 
   useEffect(() => {
     const prev = document.title;
-    document.title = `${PROFILE.name} — CV | iammasterheavenly`;
+    document.title = PAGE_META["/cv"].title;
     return () => { document.title = prev; };
   }, []);
 
@@ -89,6 +91,7 @@ export default function CvPage() {
           <li><a href={`mailto:${PROFILE.email}`} className="inline-flex items-center gap-2 text-zinc-300 hover:text-gold print:text-black"><Icon d={ICONS.mail} />{PROFILE.email}</a></li>
           <li><a href={PROFILE.phoneHref} className="inline-flex items-center gap-2 text-zinc-300 hover:text-gold print:text-black"><Icon d={ICONS.phone} />{PROFILE.phone}</a></li>
           <li><a href={PROFILE.linkedinHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-zinc-300 hover:text-gold print:text-black"><Icon d={ICONS.link} />{PROFILE.linkedin}</a></li>
+          <li><a href={PROFILE.githubHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-zinc-300 hover:text-gold print:text-black"><Icon d={ICONS.code} />{PROFILE.github}</a></li>
           <li className="inline-flex items-center gap-2 text-zinc-300 print:text-black"><Icon d={ICONS.pin} />{PROFILE.location}</li>
         </ul>
       </header>

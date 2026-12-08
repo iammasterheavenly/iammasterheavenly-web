@@ -5,6 +5,7 @@ import AIAssistants from "../components/AIAssistants.jsx";
 import Portfolio from "../components/Portfolio.jsx";
 import TradingRobots from "../components/TradingRobots.jsx";
 import VirtualAssistant from "../components/VirtualAssistant.jsx";
+import HireMe from "../components/HireMe.jsx";
 import { COMPANY, WHATSAPP_DISPLAY, whatsappLink } from "../lib/company.js";
 
 const SHOWCASE = [
@@ -137,6 +138,10 @@ export default function Home() {
             <a href="#ai" className="rounded-lg bg-gold px-5 py-3 font-semibold text-ink transition hover:bg-gold-dim">
               Try the AI Assistant
             </a>
+            <a href="#hire"
+              className="rounded-lg border border-gold/60 bg-gold/10 px-5 py-3 font-semibold text-gold transition hover:bg-gold/20">
+              Hiring? See my work
+            </a>
             <a href={whatsappLink("Hi Master, I'd like to talk about a project with iammasterheavenly.")} target="_blank" rel="noopener noreferrer"
               className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-5 py-3 font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
               WhatsApp Master
@@ -162,6 +167,9 @@ export default function Home() {
           </dl>
         </div>
       </section>
+
+      {/* Employer route: case studies, CV and contact */}
+      <HireMe />
 
       {/* Flagship tool */}
       <section id="calculator" className="scroll-mt-20 border-t border-edge/60 py-16">
