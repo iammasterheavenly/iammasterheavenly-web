@@ -1,13 +1,107 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a0a0f;
-  --color-panel: #13131c;
-  --color-edge: #262633;
-  --color-gold: #f5c542;
-  --color-gold-dim: #b8922c;
-  --color-violet: #8b5cf6;
-  --color-charcoal: #18181c;
+  /* iammasterheavenly palette: black, grey, silver and gold (matches the logo) */
+  --color-ink: #0b0b0c;          /* black */
+  --color-panel: #151517;        /* graphite panels */
+  --color-edge: #2d2e32;         /* grey borders */
+  --color-charcoal: #1c1c1f;
+  --color-gold: #d4af37;         /* metallic gold */
+  --color-gold-dim: #a8862a;
+  --color-gold-light: #f1d27a;
+  --color-silver: #c9ccd2;
+  --color-silver-dim: #8e939c;
+  --color-violet: #b4b7bd;       /* old violet accent -> silver */
+  /* Former blue/green/violet accent scales are remapped to silver so the whole site stays on-palette.
+     Red (errors) and amber (warnings) are left as they are for clarity. */
+  --color-emerald-50: #f7f7f8;
+  --color-emerald-100: #eeeef0;
+  --color-emerald-200: #e0e1e4;
+  --color-emerald-300: #cfd1d5;
+  --color-emerald-400: #b4b7bd;
+  --color-emerald-500: #979ba3;
+  --color-emerald-600: #7a7e86;
+  --color-emerald-700: #5f6269;
+  --color-emerald-800: #45474d;
+  --color-emerald-900: #2e3034;
+  --color-emerald-950: #1b1c1f;
+  --color-violet-50: #f7f7f8;
+  --color-violet-100: #eeeef0;
+  --color-violet-200: #e0e1e4;
+  --color-violet-300: #cfd1d5;
+  --color-violet-400: #b4b7bd;
+  --color-violet-500: #979ba3;
+  --color-violet-600: #7a7e86;
+  --color-violet-700: #5f6269;
+  --color-violet-800: #45474d;
+  --color-violet-900: #2e3034;
+  --color-violet-950: #1b1c1f;
+  --color-sky-50: #f7f7f8;
+  --color-sky-100: #eeeef0;
+  --color-sky-200: #e0e1e4;
+  --color-sky-300: #cfd1d5;
+  --color-sky-400: #b4b7bd;
+  --color-sky-500: #979ba3;
+  --color-sky-600: #7a7e86;
+  --color-sky-700: #5f6269;
+  --color-sky-800: #45474d;
+  --color-sky-900: #2e3034;
+  --color-sky-950: #1b1c1f;
+  --color-blue-50: #f7f7f8;
+  --color-blue-100: #eeeef0;
+  --color-blue-200: #e0e1e4;
+  --color-blue-300: #cfd1d5;
+  --color-blue-400: #b4b7bd;
+  --color-blue-500: #979ba3;
+  --color-blue-600: #7a7e86;
+  --color-blue-700: #5f6269;
+  --color-blue-800: #45474d;
+  --color-blue-900: #2e3034;
+  --color-blue-950: #1b1c1f;
+  --color-indigo-50: #f7f7f8;
+  --color-indigo-100: #eeeef0;
+  --color-indigo-200: #e0e1e4;
+  --color-indigo-300: #cfd1d5;
+  --color-indigo-400: #b4b7bd;
+  --color-indigo-500: #979ba3;
+  --color-indigo-600: #7a7e86;
+  --color-indigo-700: #5f6269;
+  --color-indigo-800: #45474d;
+  --color-indigo-900: #2e3034;
+  --color-indigo-950: #1b1c1f;
+  --color-purple-50: #f7f7f8;
+  --color-purple-100: #eeeef0;
+  --color-purple-200: #e0e1e4;
+  --color-purple-300: #cfd1d5;
+  --color-purple-400: #b4b7bd;
+  --color-purple-500: #979ba3;
+  --color-purple-600: #7a7e86;
+  --color-purple-700: #5f6269;
+  --color-purple-800: #45474d;
+  --color-purple-900: #2e3034;
+  --color-purple-950: #1b1c1f;
+  --color-teal-50: #f7f7f8;
+  --color-teal-100: #eeeef0;
+  --color-teal-200: #e0e1e4;
+  --color-teal-300: #cfd1d5;
+  --color-teal-400: #b4b7bd;
+  --color-teal-500: #979ba3;
+  --color-teal-600: #7a7e86;
+  --color-teal-700: #5f6269;
+  --color-teal-800: #45474d;
+  --color-teal-900: #2e3034;
+  --color-teal-950: #1b1c1f;
+  --color-green-50: #f7f7f8;
+  --color-green-100: #eeeef0;
+  --color-green-200: #e0e1e4;
+  --color-green-300: #cfd1d5;
+  --color-green-400: #b4b7bd;
+  --color-green-500: #979ba3;
+  --color-green-600: #7a7e86;
+  --color-green-700: #5f6269;
+  --color-green-800: #45474d;
+  --color-green-900: #2e3034;
+  --color-green-950: #1b1c1f;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Scripture collage fonts (loaded from Google Fonts in index.html) */
@@ -38,6 +132,51 @@ html {
 body {
   @apply bg-ink text-zinc-100 antialiased;
 }
+
+/* Soft graphite + gold glow so pure black isn't harsh on the eyes.
+   A fixed, GPU-composited layer (cheaper than background-attachment: fixed). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  pointer-events: none;
+  background: radial-gradient(1200px 600px at 15% -10%, rgba(201, 204, 210, 0.07), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(212, 175, 55, 0.06), transparent 55%);
+  transform: translateZ(0);
+}
+
+/* ---------- Glossy finish (unlayered, so it sits on top of Tailwind utilities) ---------- */
+/* Gold buttons and badges: polished metal with a top highlight */
+.bg-gold {
+  background-image: linear-gradient(180deg, #f7de8e 0%, #e2c057 30%, #d4af37 55%, #b8932c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 6px 18px rgba(212, 175, 55, 0.22);
+  color: #141414;
+}
+a.bg-gold:hover, button.bg-gold:hover { filter: brightness(1.06); }
+
+/* Cards and panels: glassy graphite with a soft sheen and depth */
+[class*="bg-panel"] {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 38%, rgba(255, 255, 255, 0) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+nav[class*="bg-panel"], footer[class*="bg-panel"] { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+
+/* Silver-tinted secondary buttons (formerly green/violet) */
+[class*="bg-emerald-500/"], [class*="bg-violet/"], [class*="bg-sky-500/"] {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 60%);
+}
+
+/* Gold headline accents get a metallic gradient */
+h1 .text-gold, h2 .text-gold, .text-gold-gloss {
+  background: linear-gradient(180deg, #f7de8e 0%, #d4af37 55%, #a8862a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Inputs: subtle inner shadow for a polished feel */
+input, select, textarea { box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35); }
 
 /* Remove number input spinners for a cleaner calculator */
 input[type="number"]::-webkit-outer-spin-button,

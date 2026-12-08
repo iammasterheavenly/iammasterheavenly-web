@@ -296,7 +296,7 @@ export default function FuelCalculator() {
               <label htmlFor="driven" className={labelClass}>Distance already driven (km)</label>
               <input id="driven-range" type="range" min="0" max={Math.max(1, r.totalKm)} step="1"
                 value={Math.min(toNumber(driven), r.totalKm)} onChange={(e) => setDriven(e.target.value)}
-                aria-label="Distance already driven" className="w-full accent-[#f5c542]" />
+                aria-label="Distance already driven" className="w-full accent-[#d4af37]" />
               <div className="mt-3 grid grid-cols-2 gap-3">
                 <div>
                   <span className="mb-1 block text-xs text-zinc-400">Already driven</span>
