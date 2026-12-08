@@ -377,7 +377,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=LOCAL_ORIGINS + extra_origins,
-    allow_origin_regex=r"https://([a-z0-9-]+\.)?iammasterheavenly(-web)?\.pages\.dev",
+    allow_origin_regex=r"https://(([a-z0-9-]+\.)?iammasterheavenly(-web)?\.pages\.dev|(www\.)?iammasterheavenly\.co\.za)",
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],

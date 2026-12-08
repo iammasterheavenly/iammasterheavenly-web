@@ -3,7 +3,7 @@
 // into the HTML before it is sent, so WhatsApp, LinkedIn and email previews show the right name and text.
 // Keep this file free of browser-only code: it also runs on Cloudflare.
 
-export const SITE_URL = "https://iammasterheavenly-web.pages.dev";
+export const SITE_URL = "https://iammasterheavenly.co.za";
 const NAME = "Ndikho Master Ndzima";
 
 export const PAGE_META = {
