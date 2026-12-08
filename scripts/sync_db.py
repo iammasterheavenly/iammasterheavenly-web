@@ -5,7 +5,7 @@ Copy (upsert) iammasterheavenly data into the permanent PostgreSQL database.
 Target  : DATABASE_URL                (the permanent `iammasterheavenly` PostgreSQL database)
 Source  : one of
   --source-url / SYNC_SOURCE_DATABASE_URL   any SQLAlchemy URL (sqlite:///..., postgresql://..., mysql://...)
-  --source-api / SYNC_SOURCE_API            the live site, e.g. https://iammasterheavenly-web.pages.dev
+  --source-api / SYNC_SOURCE_API            the live site, e.g. https://iammasterheavenly.co.za
                                             (logs in with FOUNDER_PASSWORD [+ --code if 2FA is on] and reads
                                             /api/founder/export — use this for the SQLite DB inside Render)
 
@@ -14,7 +14,7 @@ profile is copied only if the target has none or the source copy is newer (or wi
 2FA secrets are never exported or copied.
 
 Examples:
-  python scripts/sync_db.py --source-api https://iammasterheavenly-web.pages.dev --code 123456
+  python scripts/sync_db.py --source-api https://iammasterheavenly.co.za --code 123456
   python scripts/sync_db.py --source-url sqlite:///backend/data/analytics.db
   python scripts/sync_db.py --verify-only
 """

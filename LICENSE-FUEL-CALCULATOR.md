@@ -38,7 +38,7 @@ Unless you have a written licence agreement signed by iammasterheavenly (Pty) Lt
 
 iammasterheavenly offers **B2B SaaS and white-label embed licences** for the Fuel & Distance Calculator
 (for example for fuel retailers, fleet operators, insurers, driving schools and community websites).
-Contact: WhatsApp **067 276 6216** · ndikhomasterndzima@gmail.com · https://iammasterheavenly-web.pages.dev
+Contact: WhatsApp **067 276 6216** · ndikhomasterndzima@gmail.com · https://iammasterheavenly.co.za
 
 ## 5. Third-party data
 
