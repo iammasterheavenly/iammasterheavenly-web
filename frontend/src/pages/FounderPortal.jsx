@@ -329,7 +329,7 @@ function TrendChart({ data }) {
           );
         })}
         <path d={visitsPath} fill="none" stroke="#d4af37" strokeWidth="2.2" strokeLinejoin="round" />
-        <path d={runsPath} fill="none" stroke="#34d399" strokeWidth="2.2" strokeLinejoin="round" />
+        <path d={runsPath} fill="none" stroke="#c9ccd2" strokeWidth="2.2" strokeLinejoin="round" />
         {ticks.map((t) => (
           <text key={t.i} x={t.x} y={H - 6} textAnchor="middle" className="fill-zinc-500" fontSize="9">{t.label}</text>
         ))}
