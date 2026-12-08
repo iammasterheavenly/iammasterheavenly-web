@@ -21,9 +21,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-edge/70 bg-ink/80 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <a href="/#home" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-gold font-black text-ink">
-            M
-          </span>
+          <img src="/brand/mark-dark.svg" alt="" width="36" height="36" className="h-9 w-9" />
           <span className="leading-tight">
             <span className="block text-sm font-extrabold tracking-wide text-white">
               iammasterheavenly

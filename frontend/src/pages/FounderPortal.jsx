@@ -67,7 +67,7 @@ function Centered({ children }) {
 function Brand() {
   return (
     <div className="flex items-center gap-3">
-      <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold text-xl font-black text-ink">M</span>
+      <img src="/brand/mark-dark.svg" alt="" width="44" height="44" className="h-11 w-11" />
       <div>
         <p className="font-extrabold text-white">iammasterheavenly</p>
         <p className="text-xs text-zinc-400">Founder Portal</p>

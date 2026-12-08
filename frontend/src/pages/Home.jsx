@@ -115,6 +115,11 @@ export default function Home() {
         <div aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(245,197,66,0.15),transparent_60%)]" />
         <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-20 sm:px-6 sm:pt-28">
+          {/* Logo mark: four circles with the star of light, written around with scripture and prayers on the golden spiral */}
+          <img src="/brand/hero-mark.svg" alt="" aria-hidden="true" width="900" height="900"
+            className="pointer-events-none absolute -right-10 top-6 hidden w-[460px] select-none lg:block xl:-right-24 xl:w-[520px]" />
+          <img src="/brand/hero-mark.svg" alt="" aria-hidden="true" width="900" height="900"
+            className="mb-4 w-28 select-none lg:hidden" />
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <p className="inline-block rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold">
               Proudly South African
@@ -126,6 +131,7 @@ export default function Home() {
           <h1 className="max-w-3xl text-4xl font-black leading-tight text-white sm:text-6xl">
             iammasterheavenly <span className="text-gold">(Pty) Ltd</span>
           </h1>
+          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold sm:text-sm">For your heavenly solutions</p>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-300">
             <span className="font-semibold text-white">iammasterheavenly</span> is a full-stack software and
             web development studio founded by <a href="/founder" className="font-semibold text-white underline decoration-gold/60 underline-offset-4 hover:text-gold">Master</a>.

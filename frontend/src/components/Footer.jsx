@@ -6,7 +6,13 @@ export default function Footer() {
     <footer id="about" className="border-t border-edge bg-panel/60">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4">
         <div className="md:col-span-2">
-          <p className="text-lg font-extrabold tracking-wide text-white">iammasterheavenly</p>
+          <div className="flex items-center gap-3">
+            <img src="/brand/mark-dark.svg" alt="" width="44" height="44" className="h-11 w-11" />
+            <div>
+              <p className="text-lg font-extrabold tracking-wide text-white">iammasterheavenly</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">For your heavenly solutions</p>
+            </div>
+          </div>
           <p className="mt-1 text-sm text-zinc-400">{COMPANY.name} · Enterprise No. {COMPANY.enterpriseNo}</p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
             A South African full-stack software and web development studio, remote virtual assistant service, AI assistant and trading robot
