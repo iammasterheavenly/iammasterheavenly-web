@@ -288,9 +288,11 @@ def compute_stats(range_: str) -> dict:
                 continue
             name = row.feature or ("fuel_calculator" if row.event_type == "calculator_run" else None)
             if name and name.startswith("uc_"):
-                uc_sessions.add(row.session_hash)
                 parts = row.path.split("/")  # /uc/<platform>/<screen...>
                 platform = parts[2] if len(parts) > 2 and parts[2] else "web"
+                if platform not in ("web", "android", "ios"):
+                    continue  # ignore test/junk events that didn't come from the app
+                uc_sessions.add(row.session_hash)
                 uc_platform_sessions[platform].add(row.session_hash)
                 if name == "uc_open":
                     uc_daily[d] += 1
