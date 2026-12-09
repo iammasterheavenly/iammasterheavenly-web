@@ -29,9 +29,9 @@ const UC_STACK = ["React Native (Expo)", "Expo Router", "Supabase / PostgreSQL",
 
 const SPAZA_URL = "/tracesa/";
 const SPAZA_VERIFY = "/tracesa/verify";
-const SPAZA_GUIDE = "/portfolio/spaza-stock-user-guide.pdf";
-const SPAZA_MANUAL = "/portfolio/spaza-stock-quick-start-manual.pdf";
-const SPAZA_LEGAL = "/portfolio/spaza-stock-legal-and-ip-notices.pdf";
+const SPAZA_GUIDE = "/portfolio/tracesa-user-guide.pdf";
+const SPAZA_MANUAL = "/portfolio/tracesa-quick-start-manual.pdf";
+const SPAZA_LEGAL = "/portfolio/tracesa-legal-and-ip-notices.pdf";
 const SPAZA_DEMO = [
   { role: "Owner", note: "sees everything", phone: "082 000 0001", pin: "1234" },
   { role: "Cashier", note: "sells, counts blind", phone: "082 000 0002", pin: "4321" },
@@ -300,11 +300,11 @@ export default function Portfolio() {
                 className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
                 Open the live app ↗
               </a>
-              <a href={SPAZA_GUIDE} download="Spaza-Stock-User-Guide.pdf"
+              <a href={SPAZA_GUIDE} download="TraceSA-User-Guide.pdf"
                 className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
                 Download the picture guide (PDF) ↓
               </a>
-              <a href={SPAZA_MANUAL} download="Spaza-Stock-Quick-Start-Manual.pdf"
+              <a href={SPAZA_MANUAL} download="TraceSA-Quick-Start-Manual.pdf"
                 className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
                 Shopkeeper quick-start manual (PDF) ↓
               </a>
