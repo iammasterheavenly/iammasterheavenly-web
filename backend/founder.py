@@ -25,9 +25,11 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import json
 import os
 import secrets
 import time
+import urllib.request
 from collections import Counter, defaultdict, deque
 from datetime import date, timedelta
 
@@ -232,6 +234,25 @@ def twofa_disable(body: CodeBody, _: dict = Depends(require_founder)):
 # ---------------------------------------------------------------------------
 # Stats
 # ---------------------------------------------------------------------------
+_APK_CACHE: dict = {"at": 0.0, "value": None}
+UC_RELEASES_API = "https://api.github.com/repos/iammasterheavenly/ultimate-connect-web/releases"
+
+
+def apk_downloads() -> int | None:
+    """Total Ultimate Connect APK downloads across GitHub releases (public API, cached for an hour)."""
+    if _APK_CACHE["value"] is not None and time.time() - _APK_CACHE["at"] < 3600:
+        return _APK_CACHE["value"]
+    try:
+        req = urllib.request.Request(UC_RELEASES_API, headers={"Accept": "application/vnd.github+json", "User-Agent": "iammasterheavenly-founder-portal"})
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            releases = json.loads(resp.read())
+        total = sum(a.get("download_count", 0) for r in releases for a in r.get("assets", []) if a.get("name", "").endswith(".apk"))
+        _APK_CACHE.update(at=time.time(), value=total)
+    except Exception:
+        pass  # keep the last known value (or None) if GitHub is unreachable
+    return _APK_CACHE["value"]
+
+
 def compute_stats(range_: str) -> dict:
     days = {"7d": 7, "30d": 30}.get(range_)
     now = an.now_utc()
@@ -249,6 +270,10 @@ def compute_stats(range_: str) -> dict:
     paths: Counter = Counter()
     feat = Counter()
     apps: dict[str, dict] = {k: {"uses": 0, "sessions": set(), "last_used": None, "uses_7d": 0} for k in an.FEATURES}
+    uc_sessions: set[str] = set()
+    uc_platform_sessions: dict[str, set] = defaultdict(set)
+    uc_screens: Counter = Counter()
+    uc_daily: Counter = Counter()
     first_day = None
 
     with an.engine.connect() as conn:
@@ -262,6 +287,15 @@ def compute_stats(range_: str) -> dict:
                 paths[row.path] += 1
                 continue
             name = row.feature or ("fuel_calculator" if row.event_type == "calculator_run" else None)
+            if name and name.startswith("uc_"):
+                uc_sessions.add(row.session_hash)
+                parts = row.path.split("/")  # /uc/<platform>/<screen...>
+                platform = parts[2] if len(parts) > 2 and parts[2] else "web"
+                uc_platform_sessions[platform].add(row.session_hash)
+                if name == "uc_open":
+                    uc_daily[d] += 1
+                elif name == "uc_screen":
+                    uc_screens["/" + "/".join(parts[3:])] += 1
             if name in apps:
                 a = apps[name]
                 a["uses"] += 1
@@ -331,6 +365,14 @@ def compute_stats(range_: str) -> dict:
              "uses_7d": v["uses_7d"], "last_used": v["last_used"].isoformat() + "Z" if v["last_used"] else None}
             for k, v in sorted(apps.items(), key=lambda kv: -kv[1]["uses"])
         ],
+        "ultimate_connect": {
+            "users": len(uc_sessions),
+            "platforms": {p: len(s) for p, s in sorted(uc_platform_sessions.items())},
+            "counts": {k.removeprefix("uc_"): apps[k]["uses"] for k in an.UC_FEATURES},
+            "top_screens": [{"screen": s, "views": n} for s, n in uc_screens.most_common(8)],
+            "daily_opens": [{"date": p["date"], "opens": uc_daily.get(p["date"], 0)} for p in series],
+            "apk_downloads": apk_downloads(),
+        },
         "recent": [{"at": r.created_at.isoformat() + "Z", "label": recent_label(r), "type": r.event_type} for r in recent_rows],
         "breakdown": {
             "vehicle_condition": {k: pct(feat[f"cond_{k}"], runs) for k in ("modern", "older", "worn")},

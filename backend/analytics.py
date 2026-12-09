@@ -180,10 +180,21 @@ FEATURES: dict[str, str] = {
     "cv_print": "CV download / print",
     "spaza_open": "Spaza Stock app",
     "portfolio_open": "Portfolio app links",
+    # Ultimate Connect (web app + Android). Events come from the app itself; path = /uc/<platform>/<screen>.
+    "uc_open": "Ultimate Connect — app opens",
+    "uc_screen": "Ultimate Connect — screens viewed",
+    "uc_search": "Ultimate Connect — searches",
+    "uc_call": "Ultimate Connect — call taps",
+    "uc_whatsapp": "Ultimate Connect — WhatsApp taps",
+    "uc_directions": "Ultimate Connect — directions taps",
+    "uc_website": "Ultimate Connect — website taps",
+    "uc_register": "Ultimate Connect — business registrations",
 }
+UC_FEATURES = [k for k in FEATURES if k.startswith("uc_")]
 FeatureName = Literal[
     "vehicle_search", "quote_calculator", "savings_calculator", "ai_chat", "scripture_copy",
     "scripture_share", "whatsapp_click", "cv_print", "spaza_open", "portfolio_open",
+    "uc_open", "uc_screen", "uc_search", "uc_call", "uc_whatsapp", "uc_directions", "uc_website", "uc_register",
 ]
 
 
