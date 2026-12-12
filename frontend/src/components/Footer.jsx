@@ -27,6 +27,7 @@ export default function Footer() {
         <div>
           <p className="text-sm font-semibold uppercase tracking-wider text-zinc-300">Explore</p>
           <ul className="mt-4 space-y-2 text-sm text-zinc-400">
+            <li><a href="/services" className="font-semibold text-gold hover:text-gold-light">Services &amp; free mock-up</a></li>
             <li><a href="/#calculator" className="hover:text-gold">Petrol &amp; Trip Calculator</a></li>
             <li><a href="/#tools" className="hover:text-gold">Quote &amp; Savings Calculators</a></li>
             <li><a href="/#scripture" className="hover:text-gold">Scripture of the Day</a></li>

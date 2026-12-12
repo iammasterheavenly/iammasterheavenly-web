@@ -177,6 +177,7 @@ FEATURES: dict[str, str] = {
     "scripture_copy": "Scripture of the Day — copy",
     "scripture_share": "Scripture of the Day — WhatsApp share",
     "whatsapp_click": "WhatsApp enquiries",
+    "enquiry_sent": "Enquiry form sent",
     "cv_print": "CV download / print",
     "spaza_open": "Spaza Stock app",
     "portfolio_open": "Portfolio app links",
@@ -193,7 +194,7 @@ FEATURES: dict[str, str] = {
 UC_FEATURES = [k for k in FEATURES if k.startswith("uc_")]
 FeatureName = Literal[
     "vehicle_search", "quote_calculator", "savings_calculator", "ai_chat", "scripture_copy",
-    "scripture_share", "whatsapp_click", "cv_print", "spaza_open", "portfolio_open",
+    "scripture_share", "whatsapp_click", "enquiry_sent", "cv_print", "spaza_open", "portfolio_open",
     "uc_open", "uc_screen", "uc_search", "uc_call", "uc_whatsapp", "uc_directions", "uc_website", "uc_register",
 ]
 
