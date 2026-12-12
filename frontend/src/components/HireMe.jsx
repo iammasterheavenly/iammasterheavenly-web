@@ -1,4 +1,4 @@
-import { PROFILE } from "../data/cv.js";
+import { PROFILE, REFERENCES } from "../data/cv.js";
 import { EAFRICA } from "../data/eafrica.js";
 import { BACF } from "../data/bacf.js";
 import { FXA } from "../data/fxassist.js";
@@ -70,6 +70,20 @@ export default function HireMe() {
             </a>
           ))}
         </div>
+
+        {REFERENCES.some((r) => r.quote) && (
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {REFERENCES.filter((r) => r.quote).map((r) => (
+              <figure key={r.name} className="rounded-2xl border border-edge bg-panel/70 p-6">
+                <blockquote className="italic leading-relaxed text-zinc-300">“{r.quote}”</blockquote>
+                <figcaption className="mt-3 text-sm text-zinc-400">
+                  <span className="font-semibold text-white">{r.name}</span>
+                  {[r.role, r.org].filter(Boolean).length > 0 && `, ${[r.role, r.org].filter(Boolean).join(", ")}`}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="/cv" className={`${btn} bg-gold text-ink hover:bg-gold-dim`}>View my CV</a>

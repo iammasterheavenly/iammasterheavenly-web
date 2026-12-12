@@ -14,6 +14,8 @@ export const PROFILE = {
   linkedinHref: "https://www.linkedin.com/in/ndikho-master-ndzima",
   github: "github.com/iammasterheavenly",
   githubHref: "https://github.com/iammasterheavenly",
+  // Public code an employer can read (this website's own source).
+  codeSample: { label: "Source of this website (React + FastAPI)", href: "https://github.com/iammasterheavenly/iammasterheavenly-web" },
 };
 
 export const SUMMARY =
@@ -221,6 +223,7 @@ export const PROJECTS = [
   {
     name: "Cross-Platform Ride-Hailing Mobile App",
     blurb: "Built with React Native (Expo) and a Python backend for real-time ride matching and dispatch.",
+    status: "In development · private code, live walkthrough on request",
     skills: ["React Native (Expo)", "Python", "REST APIs", "JavaScript (ES6+)"],
   },
   {
@@ -233,8 +236,10 @@ export const PROJECTS = [
   {
     name: "Algorithmic Trading & Automation Pipeline",
     blurb:
-      "Automated multi-timeframe Floor Pivot Point and hedged-grid trading system integrating MetaTrader 5 (MT5), Python, local LLMs (AnythingLLM), Obsidian knowledge bases, and Telegram bot controls.",
+      "Automated multi-timeframe Floor Pivot Point and hedged-grid trading system integrating MetaTrader 5 (MT5), Python, local LLMs (AnythingLLM), Obsidian knowledge bases, and Telegram bot controls. Its approval and risk-gate ideas grew into the FX Trading Assistant.",
     skills: ["Python", "REST APIs"],
+    status: "Private research system · walkthrough on request",
+    link: { href: "/work/fx-assistant", label: "See the FX Assistant it led to" },
   },
   {
     name: "iammasterheavenly Interactive Web Suite",
@@ -270,6 +275,11 @@ export const SKILLS = {
   "Coursework (not yet used in a shipped project)": ["Java", "C#", "VB.NET", "C++", "ASP.NET", "AWS", "Azure DevOps"],
   "Admin & Creative Tools": ["MS Word", "MS Excel", "MS Outlook", "Google Forms", "Jotform", "FL Studio", "Virtual DJ", "Cubase"],
 };
+
+// Referees and short quotes. Add only with the person's permission, e.g.
+// { name: "…", role: "…", org: "…", quote: "…" }. Quotes also show in the homepage "Hire me" section.
+// While this list is empty the CV says "References available on request".
+export const REFERENCES = [];
 
 export const SPOKEN = [
   "English (Fluent)", "isiZulu (Fluent)", "isiXhosa (Fluent)", "Sesotho (Proficient)", "Sepedi (Proficient)",

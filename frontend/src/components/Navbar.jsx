@@ -3,10 +3,10 @@ import { COMPANY } from "../lib/company.js";
 
 // "/#…" so the links also work from the /cv and /founder pages.
 const LINKS = [
+  { href: "/#calculator", label: "Fuel Calculator" },
   { href: "/#hire", label: "Hire me" },
   { href: "/cv", label: "CV" },
   { href: "/#portfolio", label: "Portfolio" },
-  { href: "/#calculator", label: "Calculators" },
   { href: "/#showcase", label: "Our Work" },
   { href: "/#va", label: "Virtual Assistant" },
   { href: "/#trading", label: "Trading Robots" },
@@ -34,16 +34,24 @@ export default function Navbar() {
         <ul className="hidden items-center gap-5 whitespace-nowrap text-sm xl:flex">
           {LINKS.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className={`transition hover:text-gold ${link.href === "/#hire" ? "font-semibold text-gold" : "text-zinc-300"}`}>
+              <a href={link.href} className={link.href === "/#calculator"
+                ? "rounded-full bg-gold px-3 py-1.5 font-semibold text-ink transition hover:bg-gold-dim"
+                : `transition hover:text-gold ${link.href === "/#hire" ? "font-semibold text-gold" : "text-zinc-300"}`}>
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
 
+        {/* The fuel calculator brings in most visitors, so it stays one tap away on phones too. */}
+        <div className="flex items-center gap-2 xl:hidden">
+        <a href="/#calculator" onClick={() => setOpen(false)}
+          className="rounded-full bg-gold px-3 py-1.5 text-xs font-semibold text-ink transition hover:bg-gold-dim">
+          ⛽ Fuel<span className="hidden min-[400px]:inline"> Calculator</span>
+        </a>
         <button
           type="button"
-          className="rounded-md border border-edge p-2 text-zinc-300 xl:hidden"
+          className="rounded-md border border-edge p-2 text-zinc-300"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -56,6 +64,7 @@ export default function Navbar() {
             )}
           </svg>
         </button>
+        </div>
       </nav>
 
       {open && (

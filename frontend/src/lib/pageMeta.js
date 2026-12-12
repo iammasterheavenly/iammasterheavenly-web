@@ -10,7 +10,7 @@ export const PAGE_META = {
   "/": {
     title: "iammasterheavenly (Pty) Ltd — For your heavenly solutions",
     description:
-      "iammasterheavenly (Pty) Ltd (Enterprise No. 2026/716018/07), founded by Ndikho Master Ndzima. South African full-stack web development, custom AI chat assistants, trading robots, free calculators and faith-inspired e-books. Hiring? See the case studies and CV.",
+      "Free South African petrol & trip cost calculator with this month's fuel prices. iammasterheavenly (Pty) Ltd (Enterprise No. 2026/716018/07), founded by Ndikho Master Ndzima: full-stack web development, AI chat assistants, virtual assistant services and trading robots. Hiring? See the case studies and CV.",
     image: "/og-image.png",
   },
   "/cv": {

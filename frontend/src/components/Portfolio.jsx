@@ -373,11 +373,12 @@ export default function Portfolio() {
           <article key={p.name} className="flex flex-col rounded-2xl border border-edge bg-panel p-6 transition hover:-translate-y-1 hover:border-gold/60">
             <h3 className="text-lg font-bold text-white">{p.name}</h3>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">{p.blurb}</p>
+            {p.status && <p className="mt-3 w-fit rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">{p.status}</p>}
             <div className="mt-4 flex flex-wrap gap-2">
               {p.skills.slice(0, 5).map((s) => <span key={s} className="rounded-md border border-edge bg-ink px-2 py-0.5 text-xs text-zinc-400">{s}</span>)}
             </div>
             {p.link && p.link.href !== "/" && (
-              <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="mt-4 text-sm font-semibold text-gold hover:underline">{p.link.label} →</a>
+              <a href={p.link.href} target={p.link.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="mt-4 text-sm font-semibold text-gold hover:underline">{p.link.label} →</a>
             )}
           </article>
         ))}
