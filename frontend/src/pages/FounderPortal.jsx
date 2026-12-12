@@ -195,8 +195,10 @@ function Dashboard({ onLogout }) {
           </section>
 
           <Card title="Apps & features" action={<span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">● {k.active_now} active now · {k.active_24h} today</span>}>
-            <AppsTable apps={stats.apps} />
+            <AppsTable apps={stats.apps.filter((a) => !a.id.startsWith("uc_"))} />
           </Card>
+
+          {stats.ultimate_connect && <UltimateConnectCard uc={stats.ultimate_connect} />}
 
           <Card title="Recent activity">
             {stats.recent.length ? (
@@ -456,6 +458,49 @@ function timeAgo(iso) {
   const h = Math.round(mins / 60);
   if (h < 24) return `${h} h ago`;
   return new Date(iso).toLocaleDateString("en-ZA", { day: "numeric", month: "short" });
+}
+
+/** Ultimate Connect usage: anonymous events sent by the app itself (web + Android), plus GitHub APK downloads. */
+function UltimateConnectCard({ uc }) {
+  const n = (v) => (v ?? 0).toLocaleString("en-ZA");
+  const c = uc.counts || {};
+  const taps = [
+    ["Call taps", c.call], ["WhatsApp taps", c.whatsapp], ["Directions taps", c.directions],
+    ["Website taps", c.website], ["Searches", c.search], ["Businesses registered", c.register],
+  ];
+  const maxOpens = Math.max(1, ...uc.daily_opens.map((d) => d.opens));
+  const platforms = Object.entries(uc.platforms || {});
+  return (
+    <Card title="Ultimate Connect app" action={<span className="text-[11px] text-zinc-500">web + Android</span>}>
+      <div className="grid grid-cols-2 gap-3">
+        <Kpi label="App opens" value={n(c.open)} sub={`${n(uc.users)} app users`} />
+        <Kpi label="APK downloads" value={uc.apk_downloads == null ? "—" : n(uc.apk_downloads)} sub="All time, from GitHub" />
+        <Kpi label="Screens viewed" value={n(c.screen)} sub={platforms.length ? platforms.map(([p, v]) => `${p} ${v}`).join(" · ") : "No users yet"} small />
+        <Kpi label="Contact taps" value={n((c.call || 0) + (c.whatsapp || 0) + (c.directions || 0) + (c.website || 0))} sub="Call · WhatsApp · Directions · Website" small />
+      </div>
+      <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+        {taps.map(([label, v]) => (
+          <li key={label} className="flex justify-between gap-2"><span className="text-zinc-400">{label}</span><span className="font-semibold text-white">{n(v)}</span></li>
+        ))}
+      </ul>
+      <p className="mb-1 mt-4 text-xs font-semibold uppercase tracking-wider text-zinc-500">Daily app opens</p>
+      <div className="flex h-16 items-end gap-[2px]" role="img" aria-label="Daily Ultimate Connect app opens">
+        {uc.daily_opens.map((d) => (
+          <div key={d.date} title={`${d.date}: ${d.opens}`} className="flex-1 rounded-t bg-gold/80" style={{ height: `${Math.max(3, (d.opens / maxOpens) * 100)}%`, opacity: d.opens ? 1 : 0.25 }} />
+        ))}
+      </div>
+      {uc.top_screens.length > 0 && (
+        <div className="mt-4">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">Top screens</p>
+          <ul className="space-y-1 text-sm">
+            {uc.top_screens.map((s) => (
+              <li key={s.screen} className="flex justify-between gap-3"><span className="truncate text-zinc-300">{s.screen}</span><span className="text-zinc-400">{n(s.views)}</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </Card>
+  );
 }
 
 function AppsTable({ apps }) {

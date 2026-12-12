@@ -27,16 +27,22 @@ const UC_FEATURES = [
 ];
 const UC_STACK = ["React Native (Expo)", "Expo Router", "Supabase / PostgreSQL", "Leaflet / OpenStreetMap", "Android & Web"];
 
-const SPAZA_URL = "/spaza/";
-const SPAZA_GUIDE = "/portfolio/spaza-stock-user-guide.pdf";
-const SPAZA_MANUAL = "/portfolio/spaza-stock-quick-start-manual.pdf";
-const SPAZA_LEGAL = "/portfolio/spaza-stock-legal-and-ip-notices.pdf";
+const SPAZA_URL = "/tracesa/";
+const SPAZA_VERIFY = "/tracesa/verify";
+const SPAZA_GUIDE = "/portfolio/tracesa-user-guide.pdf";
+const SPAZA_MANUAL = "/portfolio/tracesa-quick-start-manual.pdf";
+const SPAZA_LEGAL = "/portfolio/tracesa-legal-and-ip-notices.pdf";
 const SPAZA_DEMO = [
   { role: "Owner", note: "sees everything", phone: "082 000 0001", pin: "1234" },
   { role: "Cashier", note: "sells, counts blind", phone: "082 000 0002", pin: "4321" },
 ];
 
 const SPAZA_FEATURES = [
+  "National traceability: Register, Scan, Record, Verify, Monitor",
+  "Public product check: origin, batch expiry and safety recalls",
+  "Recalls reach every shop holding the batch, with a one-tap shelf pull",
+  "Expiry traffic light (FEFO) and a tamper-evident inspection log",
+  "Field packing crews with a completion certificate",
   "Works with no signal: sells and counts save on the phone, then sync",
   "Scan barcodes to count, sell and add deliveries (cases become singles)",
   "New item? Scan it and add the product on the spot",
@@ -94,6 +100,10 @@ export default function Portfolio() {
               <a href={UC_URL} target="_blank" rel="noopener noreferrer"
                 className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
                 Open the live app ↗
+              </a>
+              <a href={SPAZA_VERIFY} target="_blank" rel="noopener"
+                className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
+                Verify a product (no login) ↗
               </a>
               <a href={UC_APK_URL} download
                 className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
@@ -261,20 +271,21 @@ export default function Portfolio() {
         <div className="grid gap-0 lg:grid-cols-[1.1fr_1fr]">
           <div className="p-6 sm:p-8">
             <div className="flex items-center gap-4">
-              <img src="/portfolio/spaza-stock-icon.svg" alt="Spaza Stock logo" width="72" height="72"
+              <img src="/portfolio/spaza-stock-icon.svg" alt="TraceSA logo" width="72" height="72"
                 className="h-18 w-18 rounded-2xl" loading="lazy" />
               <div>
                 <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold">
-                  Featured · Offline-First POS & Inventory
+                  Featured · National Goods Traceability
                 </span>
-                <h3 className="mt-2 text-2xl font-extrabold text-white">Spaza Stock</h3>
-                <p className="text-sm text-zinc-400">Count, sell and share stock between your shops</p>
+                <h3 className="mt-2 text-2xl font-extrabold text-white">TraceSA</h3>
+                <p className="text-sm text-zinc-400">Register · Scan · Record · Verify · Monitor (formerly Spaza Stock)</p>
               </div>
             </div>
             <p className="mt-5 leading-relaxed text-zinc-300">
-              An inventory, till and multi-shop stock app built for spaza shops and mini-markets, where load-shedding and
-              patchy data are normal. Everything works offline on an ordinary phone and syncs when there is signal, so the
-              owner always knows what was sold, what is missing and what to order.
+              Government- and customs-ready goods traceability for South Africa, from manufacturer and importer to the
+              spaza shelf and the shopper. It grew out of an offline-first stock, till and multi-shop app for spaza shops:
+              everything still works on an ordinary phone without signal, and now every batch can be verified, recalled
+              and tracked, with regulators seeing only anonymised totals (POPIA).
             </p>
             <ul className="mt-5 grid gap-2 text-sm text-zinc-300 sm:grid-cols-2">
               {SPAZA_FEATURES.map((f) => (
@@ -289,11 +300,11 @@ export default function Portfolio() {
                 className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
                 Open the live app ↗
               </a>
-              <a href={SPAZA_GUIDE} download="Spaza-Stock-User-Guide.pdf"
+              <a href={SPAZA_GUIDE} download="TraceSA-User-Guide.pdf"
                 className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
                 Download the picture guide (PDF) ↓
               </a>
-              <a href={SPAZA_MANUAL} download="Spaza-Stock-Quick-Start-Manual.pdf"
+              <a href={SPAZA_MANUAL} download="TraceSA-Quick-Start-Manual.pdf"
                 className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
                 Shopkeeper quick-start manual (PDF) ↓
               </a>
@@ -301,7 +312,7 @@ export default function Portfolio() {
                 className="rounded-lg border border-edge px-4 py-2.5 text-sm font-semibold text-zinc-300 transition hover:border-gold hover:text-gold">
                 Licence, IP &amp; POPIA notices (PDF)
               </a>
-              <AskOnWhatsApp app="Spaza Stock" />
+              <AskOnWhatsApp app="TraceSA" />
             </div>
             <div className="mt-5 rounded-xl border border-gold/40 bg-ink p-4">
               <p className="text-sm font-bold text-white">Demo login: try it without signing up</p>
@@ -320,20 +331,20 @@ export default function Portfolio() {
               </p>
             </div>
             <p className="mt-4 text-xs text-zinc-500">
-              Spaza Stock was created by iammasterheavenly. © {new Date().getFullYear()} iammasterheavenly (Pty) Ltd
+              TraceSA (formerly Spaza Stock) was created by iammasterheavenly. © {new Date().getFullYear()} iammasterheavenly (Pty) Ltd
               (Enterprise No. 2026/716018/07). All rights reserved. The app, its design, name, logo and guide may not be
               copied or reproduced without written permission.
             </p>
           </div>
 
           {/* A drawn preview of the home screen (the real app needs its own tab for its offline database). */}
-          <a href={SPAZA_URL} target="_blank" rel="noopener" aria-label="Open Spaza Stock"
+          <a href={SPAZA_URL} target="_blank" rel="noopener" aria-label="Open TraceSA"
             className="flex items-center justify-center border-t border-edge bg-ink/60 p-6 lg:border-l lg:border-t-0">
             <div className="relative w-[300px] rounded-[2.2rem] border-[10px] border-zinc-800 bg-[#F4F6F5] shadow-2xl shadow-black/60">
               <div className="absolute left-1/2 top-1.5 z-10 h-4 w-20 -translate-x-1/2 rounded-full bg-zinc-800" aria-hidden="true" />
               <div className="rounded-t-[1.6rem] bg-[#0B6E4F] px-4 pb-3 pt-7 text-white">
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-extrabold">Spaza Stock</span>
+                  <span className="text-base font-extrabold">TraceSA</span>
                   <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-[#0B6E4F]">● Synced</span>
                 </div>
               </div>
