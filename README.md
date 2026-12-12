@@ -48,6 +48,13 @@ A password-protected, mobile-first dashboard for Master (works great on iPhone).
 The Fuel & Distance Calculator source is **proprietary — all rights reserved** (see `LICENSE-FUEL-CALCULATOR.md`).
 The code is public for viewing only; copying, embedding or commercial use needs a written licence.
 
+## Services page (/services) and enquiries
+
+- Packages and prices live in `frontend/src/data/services.js` (`price: null` shows "Free quote"; a number shows "From R…").
+- The "Get a free mock-up" form posts to `POST /api/enquiries` (`backend/enquiries.py`). It needs a consent tick, has a bot honeypot and a site-wide limit (`ENQUIRY_LIMIT_PER_HOUR`, default 30).
+- Enquiries show in the Founder portal (status New / Contacted / Won / Closed, WhatsApp link, delete). They are deleted after `ENQUIRY_RETENTION_DAYS` (default 365) for POPIA.
+- Tests: `cd backend && python -m pytest tests`.
+
 ## Founder page (/founder) — gallery & vlog
 
 - **Photos:** drop .jpg/.png/.webp files into `frontend/src/content/founder/photos/`. The file name is the caption;

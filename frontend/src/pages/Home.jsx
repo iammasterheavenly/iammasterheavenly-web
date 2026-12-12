@@ -205,6 +205,25 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Services teaser: leads to /services and the enquiry form */}
+      <section id="services" className="scroll-mt-20 border-t border-edge/60 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col gap-6 rounded-2xl border border-gold/40 bg-gold/5 p-8 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-widest text-gold">For businesses</p>
+              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">Need a website, app or AI assistant?</h2>
+              <p className="mt-2 max-w-2xl text-zinc-400">
+                Websites for local businesses, TraceSA for shops, WhatsApp AI assistants and sites for NGOs and churches.
+                See a free mock-up before you pay anything.
+              </p>
+            </div>
+            <a href="/services" className="shrink-0 rounded-lg bg-gold px-6 py-3 text-center font-semibold text-ink transition hover:bg-gold-dim">
+              See services & get a free mock-up
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Showcase */}
       {/* Portfolio */}
       <section id="portfolio" className="scroll-mt-20 border-t border-edge/60 py-16">
@@ -313,6 +332,10 @@ export default function Home() {
           <a href={whatsappLink("Hi Master, I have a project in mind for iammasterheavenly.")} target="_blank" rel="noopener noreferrer"
             className="mt-8 inline-block rounded-lg bg-gold px-6 py-3 font-semibold text-ink transition hover:bg-gold-dim">
             WhatsApp Master · {WHATSAPP_DISPLAY}
+          </a>
+          <a href="/services#enquire"
+            className="mt-8 ml-0 inline-block rounded-lg border border-gold/60 px-6 py-3 font-semibold text-gold transition hover:bg-gold/10 sm:ml-3">
+            Or send an enquiry form
           </a>
         </div>
       </section>

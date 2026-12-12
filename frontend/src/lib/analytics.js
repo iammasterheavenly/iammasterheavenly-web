@@ -69,7 +69,7 @@ export function trackCalculatorRun(meta, signature = JSON.stringify(meta)) {
 
 const FEATURES = new Set([
   "vehicle_search", "quote_calculator", "savings_calculator", "ai_chat", "scripture_copy",
-  "scripture_share", "whatsapp_click", "cv_print", "spaza_open", "portfolio_open",
+  "scripture_share", "whatsapp_click", "enquiry_sent", "cv_print", "spaza_open", "portfolio_open",
 ]);
 const lastFeatureAt = new Map();
 /** Record one anonymous use of an app/feature (max once per 5 s per feature, to ignore double taps). */

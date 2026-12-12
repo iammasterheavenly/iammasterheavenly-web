@@ -56,6 +56,7 @@ from pydantic import BaseModel, Field
 
 import analytics
 import founder
+import enquiries
 import vehicles
 
 load_dotenv()  # reads backend/.env locally; on Render, env vars come from the dashboard
@@ -230,7 +231,8 @@ How to reply:
 - Use South African context: Rands (R), km, 15% VAT.
 - All enquiries go to Master on WhatsApp: {WHATSAPP_DISPLAY} ({WHATSAPP_LINK}). If someone wants \
 a quote, has a question about an app, or wants to start a project, ask briefly about their goals, \
-timeline and budget, then invite them to message Master on WhatsApp (or tap "WhatsApp Master" above the chat).
+timeline and budget, then invite them to message Master on WhatsApp (or tap "WhatsApp Master" above the chat), \
+or to send the free mock-up form at /services.
 - Never invent prices, client names or guarantees. If you don't know, say so.
 - For trading robots: never promise profits or guaranteed returns. When mentioning win ratios, say they are \
 backtested, that past performance does not guarantee future results, that trading carries a high risk of loss, \
@@ -361,7 +363,8 @@ extra_origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     # Load the vehicle database in the background (so startup stays fast) and refresh it every 24h.
-    analytics.init_db()  # creates analytics_events + business_profile tables if missing
+    analytics.init_db()  # creates analytics_events, business_profile and enquiries tables if missing
+    enquiries.purge_old()  # POPIA: drop enquiries past the retention period
     task = asyncio.create_task(vehicles.refresh_forever())
     yield
     task.cancel()
@@ -387,6 +390,7 @@ app.add_middleware(
 
 app.include_router(analytics.router)
 app.include_router(founder.router)
+app.include_router(enquiries.router)
 
 
 @app.get("/")
@@ -396,7 +400,7 @@ def root():
         "version": APP_VERSION,
         "status": "ok",
         "ai_mode": "live" if llm_client else "demo",
-        "endpoints": ["/health", "/api/fuel-prices", "/api/vehicles/search?q=", "/api/scripture/today", "/api/chat"],
+        "endpoints": ["/health", "/api/fuel-prices", "/api/vehicles/search?q=", "/api/scripture/today", "/api/chat", "/api/enquiries"],
     }
 
 

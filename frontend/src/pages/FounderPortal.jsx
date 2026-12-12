@@ -246,6 +246,7 @@ function Dashboard({ onLogout }) {
             </div>
           </Card>
 
+          <Enquiries onAuthLost={onLogout} />
           <BusinessPlan stats={stats} onAuthLost={onLogout} />
           <CompanyProfile onAuthLost={onLogout} />
           <Security onAuthLost={onLogout} />
@@ -265,6 +266,86 @@ function Kpi({ label, value, sub, small }) {
       <p className={`mt-1 font-black text-white ${small ? "text-xl" : "text-3xl"}`}>{value}</p>
       <p className="mt-1 text-[11px] leading-snug text-zinc-500">{sub}</p>
     </div>
+  );
+}
+
+const ENQUIRY_STATUSES = [
+  ["new", "New"],
+  ["contacted", "Contacted"],
+  ["won", "Won"],
+  ["closed", "Closed"],
+];
+
+// Leads from the /services "Get a free mock-up" form (personal data: shown only here, deleted after 12 months).
+function Enquiries({ onAuthLost }) {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState("");
+  const [filter, setFilter] = useState("new");
+
+  const load = useCallback(() => {
+    api("/enquiries").then(setData).catch((e) => (e.status === 401 ? onAuthLost() : setError(e.message)));
+  }, [onAuthLost]);
+  useEffect(load, [load]);
+
+  const act = async (uid, options) => {
+    try { await api(`/enquiries/${uid}`, options); load(); } catch (e) { e.status === 401 ? onAuthLost() : setError(e.message); }
+  };
+  const remove = (item) => {
+    if (window.confirm(`Delete the enquiry from ${item.name}? This cannot be undone.`)) act(item.uid, { method: "DELETE" });
+  };
+
+  const items = (data?.items || []).filter((i) => filter === "all" || i.status === filter);
+  const waLink = (contact) => {
+    const digits = contact.replace(/[^0-9]/g, "");
+    if (contact.includes("@") || digits.length < 9) return null;
+    return `https://wa.me/${digits.startsWith("0") ? "27" + digits.slice(1) : digits}`;
+  };
+
+  return (
+    <Card title="Enquiries" action={data && <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[11px] font-semibold text-gold">{data.counts.new} new</span>}>
+      {error && <p className="mb-3 text-sm text-red-300" role="alert">{error}</p>}
+      {!data && !error && <p className="text-sm text-zinc-500">Loading…</p>}
+      {data && (
+        <>
+          <div className="mb-3 flex flex-wrap gap-2 text-xs">
+            {[...ENQUIRY_STATUSES, ["all", "All"]].map(([id, label]) => (
+              <button key={id} type="button" onClick={() => setFilter(id)}
+                className={`rounded-full border px-3 py-1.5 font-semibold ${filter === id ? "border-gold bg-gold text-ink" : "border-edge text-zinc-400"}`}>
+                {label}{id !== "all" ? ` · ${data.counts[id]}` : ""}
+              </button>
+            ))}
+          </div>
+          {items.length ? (
+            <ul className="space-y-3">
+              {items.map((i) => (
+                <li key={i.uid} className="rounded-xl border border-edge bg-ink p-3 text-sm">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-white">{i.name}{i.business ? ` · ${i.business}` : ""}</p>
+                      <p className="text-xs text-zinc-500">{i.service_label}{i.area ? ` · ${i.area}` : ""} · {timeAgo(i.created_at)}</p>
+                    </div>
+                    <select aria-label="Status" value={i.status} onChange={(e) => act(i.uid, { method: "PATCH", body: JSON.stringify({ status: e.target.value }) })}
+                      className="rounded-lg border border-edge bg-panel px-2 py-1 text-xs text-zinc-200">
+                      {ENQUIRY_STATUSES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+                    </select>
+                  </div>
+                  <p className="mt-2 whitespace-pre-line text-zinc-300">{i.message}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
+                    {waLink(i.contact) ? (
+                      <a href={waLink(i.contact)} target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-300">WhatsApp {i.contact}</a>
+                    ) : i.contact.includes("@") ? (
+                      <a href={`mailto:${i.contact}`} className="font-semibold text-gold">{i.contact}</a>
+                    ) : <span className="text-zinc-300">{i.contact}</span>}
+                    <button type="button" onClick={() => remove(i)} className="ml-auto text-zinc-500 underline">Delete</button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="text-sm text-zinc-500">No {filter === "all" ? "" : filter + " "}enquiries yet.</p>}
+          <p className="mt-3 text-xs text-zinc-500">Personal details from the form · deleted automatically after {data.retention_days} days.</p>
+        </>
+      )}
+    </Card>
   );
 }
 
