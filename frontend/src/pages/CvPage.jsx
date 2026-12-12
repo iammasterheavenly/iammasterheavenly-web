@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
+import { PAGE_META } from "../lib/pageMeta.js";
 import { trackFeature } from "../lib/analytics.js";
-import { COMPETENCIES, EDUCATION, EXPERIENCE, PROFILE, PROJECTS, SKILLS, SPOKEN, SUMMARY, SUMMARY_OPS } from "../data/cv.js";
+import { COMPETENCIES, EDUCATION, EXPERIENCE, PROFILE, PROJECTS, REFERENCES, SKILLS, SPOKEN, SUMMARY, SUMMARY_OPS } from "../data/cv.js";
 
 const FILTERS = [
   { key: "all", label: "All Experience" },
@@ -35,6 +36,7 @@ const ICONS = {
   link: "M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1 M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1",
   print: "M6 9V2h12v7 M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2 M6 14h12v8H6z",
   chevron: "M6 9l6 6 6-6",
+  code: "M8 6l-6 6 6 6 M16 6l6 6-6 6",
 };
 
 /** Interactive CV — /cv. Prints/saves to PDF on A4 via the print styles in index.css. */
@@ -45,7 +47,7 @@ export default function CvPage() {
 
   useEffect(() => {
     const prev = document.title;
-    document.title = `${PROFILE.name} — CV | iammasterheavenly`;
+    document.title = PAGE_META["/cv"].title;
     return () => { document.title = prev; };
   }, []);
 
@@ -89,7 +91,9 @@ export default function CvPage() {
           <li><a href={`mailto:${PROFILE.email}`} className="inline-flex items-center gap-2 text-zinc-300 hover:text-gold print:text-black"><Icon d={ICONS.mail} />{PROFILE.email}</a></li>
           <li><a href={PROFILE.phoneHref} className="inline-flex items-center gap-2 text-zinc-300 hover:text-gold print:text-black"><Icon d={ICONS.phone} />{PROFILE.phone}</a></li>
           <li><a href={PROFILE.linkedinHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-zinc-300 hover:text-gold print:text-black"><Icon d={ICONS.link} />{PROFILE.linkedin}</a></li>
+          <li><a href={PROFILE.githubHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-zinc-300 hover:text-gold print:text-black"><Icon d={ICONS.code} />{PROFILE.github}</a></li>
           <li className="inline-flex items-center gap-2 text-zinc-300 print:text-black"><Icon d={ICONS.pin} />{PROFILE.location}</li>
+          <li className="sm:col-span-2 print:col-span-2"><a href="https://iammasterheavenly.co.za/#hire" className="inline-flex items-center gap-2 text-zinc-300 hover:text-gold print:text-black"><Icon d={ICONS.link} />Portfolio &amp; case studies: iammasterheavenly.co.za</a></li>
         </ul>
       </header>
 
@@ -147,6 +151,7 @@ export default function CvPage() {
             >
               {allOpen ? "Collapse all" : "Expand all"}
             </button>
+            {filter !== "all" && <span className="text-[11px] text-zinc-500">Printing shows this filtered view</span>}
           </div>
         }
       >
@@ -155,7 +160,7 @@ export default function CvPage() {
             const shown = filter === "all" || job.tracks.includes(filter);
             const expanded = open.has(i);
             return (
-              <li key={job.role + job.org} className={`${shown ? "" : "hidden"} cv-avoid-break print:block`}>
+              <li key={job.role + job.org} className={`${shown ? "print:block" : "hidden"} cv-avoid-break`}>
                 <article className="rounded-xl border border-edge bg-panel/80 transition hover:border-gold/40 print:rounded-none print:border-0 print:bg-transparent">
                   <button
                     type="button"
@@ -214,6 +219,9 @@ export default function CvPage() {
               <h3 className="font-bold text-white print:inline print:text-[10pt] print:text-black">{p.name}</h3>
               <span className="hidden print:inline print:text-[9.5pt] print:text-black"> — </span>
               <p className="mt-1.5 text-sm leading-relaxed text-zinc-400 print:inline print:text-[9.5pt] print:text-black">{p.blurb}</p>
+              {p.status && (
+                <p className="mt-2 w-fit rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 print:hidden">{p.status}</p>
+              )}
               {p.link && (
                 <a href={p.link.href} target={p.link.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
                   className="mt-3 inline-block text-sm font-semibold text-gold hover:underline print:hidden">
@@ -223,6 +231,10 @@ export default function CvPage() {
             </article>
           ))}
         </div>
+        <p className="mt-4 text-sm text-zinc-400 print:mt-1 print:text-[9pt] print:text-black">
+          Read my code: <a href={PROFILE.codeSample.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold hover:underline print:font-normal print:text-black">{PROFILE.codeSample.label}</a>
+          <span className="hidden print:inline"> — {PROFILE.codeSample.href.replace(/^https:\/\//, "")}</span>
+        </p>
       </Section>
 
       <Section id="skills" title="Technical Skills" aside={<p className="text-xs text-zinc-500 print:hidden">Tap a skill to see the projects that use it</p>}>
@@ -282,6 +294,22 @@ export default function CvPage() {
           </ul>
         </Section>
       </div>
+
+      <Section id="references" title="References">
+        {REFERENCES.length ? (
+          <ul className="grid gap-3 sm:grid-cols-2 print:block print:space-y-1">
+            {REFERENCES.map((r) => (
+              <li key={r.name} className="cv-avoid-break rounded-xl border border-edge bg-panel/80 p-4 print:rounded-none print:border-0 print:bg-transparent print:p-0">
+                {r.quote && <p className="text-sm italic leading-relaxed text-zinc-300 print:text-[9.5pt] print:text-black">“{r.quote}”</p>}
+                <p className="mt-2 text-sm font-semibold text-white print:mt-0 print:text-[9.5pt] print:text-black">{r.name}</p>
+                <p className="text-xs text-zinc-400 print:text-[9pt] print:text-zinc-800">{[r.role, r.org].filter(Boolean).join(", ")}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-zinc-300 print:text-[9.5pt] print:text-black">Available on request.</p>
+        )}
+      </Section>
 
       <p className="mt-6 text-center text-xs text-zinc-500 print:hidden">
         <a href="/#portfolio" className="hover:text-gold">See the portfolio →</a>

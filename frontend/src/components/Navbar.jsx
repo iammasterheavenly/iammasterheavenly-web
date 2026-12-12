@@ -3,7 +3,9 @@ import { COMPANY } from "../lib/company.js";
 
 // "/#…" so the links also work from the /cv and /founder pages.
 const LINKS = [
-  { href: "/#calculator", label: "Calculators" },
+  { href: "/#calculator", label: "Fuel Calculator" },
+  { href: "/#hire", label: "Hire me" },
+  { href: "/cv", label: "CV" },
   { href: "/#portfolio", label: "Portfolio" },
   { href: "/#showcase", label: "Our Work" },
   { href: "/#va", label: "Virtual Assistant" },
@@ -11,7 +13,6 @@ const LINKS = [
   { href: "/#ai", label: "AI Assistants" },
   { href: "/#scripture", label: "Scripture" },
   { href: "/founder", label: "Founder" },
-  { href: "/cv", label: "CV" },
 ];
 
 export default function Navbar() {
@@ -30,19 +31,27 @@ export default function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-6 text-sm lg:flex">
+        <ul className="hidden items-center gap-5 whitespace-nowrap text-sm xl:flex">
           {LINKS.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="text-zinc-300 transition hover:text-gold">
+              <a href={link.href} className={link.href === "/#calculator"
+                ? "rounded-full bg-gold px-3 py-1.5 font-semibold text-ink transition hover:bg-gold-dim"
+                : `transition hover:text-gold ${link.href === "/#hire" ? "font-semibold text-gold" : "text-zinc-300"}`}>
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
 
+        {/* The fuel calculator brings in most visitors, so it stays one tap away on phones too. */}
+        <div className="flex items-center gap-2 xl:hidden">
+        <a href="/#calculator" onClick={() => setOpen(false)}
+          className="rounded-full bg-gold px-3 py-1.5 text-xs font-semibold text-ink transition hover:bg-gold-dim">
+          ⛽ Fuel<span className="hidden min-[400px]:inline"> Calculator</span>
+        </a>
         <button
           type="button"
-          className="rounded-md border border-edge p-2 text-zinc-300 lg:hidden"
+          className="rounded-md border border-edge p-2 text-zinc-300"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -55,16 +64,17 @@ export default function Navbar() {
             )}
           </svg>
         </button>
+        </div>
       </nav>
 
       {open && (
-        <ul className="space-y-1 border-t border-edge px-4 pb-4 pt-2 lg:hidden">
+        <ul className="space-y-1 border-t border-edge px-4 pb-4 pt-2 xl:hidden">
           {LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-md px-3 py-2 text-zinc-300 hover:bg-panel hover:text-gold"
+                className={`block rounded-md px-3 py-2 hover:bg-panel hover:text-gold ${link.href === "/#hire" ? "font-semibold text-gold" : "text-zinc-300"}`}
               >
                 {link.label}
               </a>

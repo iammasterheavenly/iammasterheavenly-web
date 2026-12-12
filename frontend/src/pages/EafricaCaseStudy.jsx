@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { PAGE_META } from "../lib/pageMeta.js";
 import { EAFRICA, EAFRICA_AREAS, EAFRICA_SHOTS, EAFRICA_TIMELINE } from "../data/eafrica.js";
 import { whatsappLink } from "../lib/company.js";
 
@@ -15,7 +16,7 @@ function Section({ title, kicker, children }) {
 /** Case study — /work/eafrica-crm */
 export default function EafricaCaseStudy() {
   useEffect(() => {
-    document.title = "E-Africa CRM case study | Ndikho Master Ndzima";
+    document.title = PAGE_META["/work/eafrica-crm"].title;
     window.scrollTo(0, 0);
   }, []);
 

@@ -5,6 +5,7 @@ import AIAssistants from "../components/AIAssistants.jsx";
 import Portfolio from "../components/Portfolio.jsx";
 import TradingRobots from "../components/TradingRobots.jsx";
 import VirtualAssistant from "../components/VirtualAssistant.jsx";
+import HireMe from "../components/HireMe.jsx";
 import { COMPANY, WHATSAPP_DISPLAY, whatsappLink } from "../lib/company.js";
 
 const SHOWCASE = [
@@ -142,16 +143,20 @@ export default function Home() {
             faith-inspired e-books and PDFs.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#ai" className="rounded-lg bg-gold px-5 py-3 font-semibold text-ink transition hover:bg-gold-dim">
-              Try the AI Assistant
+            <a href="#calculator" className="rounded-lg bg-gold px-5 py-3 font-semibold text-ink transition hover:bg-gold-dim">
+              ⛽ Free Petrol &amp; Trip Calculator
+            </a>
+            <a href="#hire"
+              className="rounded-lg border border-gold/60 bg-gold/10 px-5 py-3 font-semibold text-gold transition hover:bg-gold/20">
+              Hiring? See my work
             </a>
             <a href={whatsappLink("Hi Master, I'd like to talk about a project with iammasterheavenly.")} target="_blank" rel="noopener noreferrer"
               className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-5 py-3 font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
               WhatsApp Master
             </a>
-            <a href="#calculator"
+            <a href="#ai"
               className="rounded-lg border border-edge px-5 py-3 font-semibold text-white transition hover:border-gold hover:text-gold">
-              Free Calculators
+              Try the AI Assistant
             </a>
           </div>
 
@@ -186,6 +191,9 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      {/* Employer route: case studies, CV and contact (kept after the calculator, which brings in most visitors) */}
+      <HireMe />
 
       {/* Everyday tools */}
       <section id="tools" className="scroll-mt-20 border-t border-edge/60 py-16">

@@ -12,6 +12,10 @@ export const PROFILE = {
   email: "ndikhomasterndzima@gmail.com",
   linkedin: "linkedin.com/in/ndikho-master-ndzima",
   linkedinHref: "https://www.linkedin.com/in/ndikho-master-ndzima",
+  github: "github.com/iammasterheavenly",
+  githubHref: "https://github.com/iammasterheavenly",
+  // Public code an employer can read (this website's own source).
+  codeSample: { label: "Source of this website (React + FastAPI)", href: "https://github.com/iammasterheavenly/iammasterheavenly-web" },
 };
 
 export const SUMMARY =
@@ -199,45 +203,48 @@ export const PROJECTS = [
     name: "BACF Farmer Portal & Conference Platform",
     blurb:
       "Built during my internship at E-Africa Telecoms (an E-Africa Telecoms client project, not an iammasterheavenly project). Full-stack farmer portal and conference platform for the Black Agricultural Commodities Federation: registration and payments, bulk SMS and email (Clickatell, Mailchimp), invoices, staff roles and audit logs, and a check-in page with cash at the door and an attendance register, built for its 2nd International Conference (25–26 November 2026).",
-    skills: ["JavaScript (ES6+)", "React.js", "Node.js", "REST APIs", "SQL", "MySQL", "Git"],
+    skills: ["JavaScript (ES6+)", "React.js", "Node.js", "Express", "REST APIs", "SQL", "MySQL", "Tailwind CSS", "Git"],
     link: { href: "/work/bacf", label: "Read the case study" },
   },
   {
     name: "E-Africa Staff Workspace, CRM & Invoicing",
     blurb:
       "Built during my internship at E-Africa Telecoms (an E-Africa Telecoms internal project, not an iammasterheavenly project). One secure place for the company's daily work: attendance register, searchable reports, documents with an Executive Vault, clients and a work board for installs and support tickets, quotes, SARS-style tax invoices, credit notes and recurring billing. Five roles with department isolation, mandatory two-step sign-in for super users and an append-only audit log.",
-    skills: ["JavaScript (ES6+)", "React.js", "Node.js", "REST APIs", "SQL", "PostgreSQL", "Git"],
+    skills: ["JavaScript (ES6+)", "React.js", "Node.js", "Express", "REST APIs", "SQL", "PostgreSQL", "Tailwind CSS", "Docker", "Render", "Git"],
     link: { href: "/work/eafrica-crm", label: "Read the case study" },
   },
   {
     name: "FX Trading Assistant (MetaTrader 5)",
     blurb:
       "An iammasterheavenly in-house product. Runs a Demo and a Real MetaTrader 5 account side by side: a Python strategy engine with three modules and a risk gate (spread, volume, news and correlation filters, drawdown limits), approvals from any device via Web Push, Telegram and an installable web app, and a read-only AI auditor (Model Context Protocol) that proposes bounded improvements from wins, losses and blocked setups. 68 automated tests.",
-    skills: ["Python", "FastAPI", "Node.js", "React.js", "TypeScript", "PostgreSQL", "REST APIs", "Git"],
+    skills: ["Python", "FastAPI", "Node.js", "Express", "React.js", "TypeScript", "PostgreSQL", "Tailwind CSS", "Cloudflare", "REST APIs", "Git"],
     link: { href: "/work/fx-assistant", label: "Read the case study" },
   },
   {
     name: "Cross-Platform Ride-Hailing Mobile App",
     blurb: "Built with React Native (Expo) and a Python backend for real-time ride matching and dispatch.",
+    status: "In development · private code, live walkthrough on request",
     skills: ["React Native (Expo)", "Python", "REST APIs", "JavaScript (ES6+)"],
   },
   {
     name: "Spaza Stock — Offline-First POS & Inventory App",
     blurb:
       "Mobile inventory counting, point-of-sale, credit book and multi-store stock-linking app for spaza shops and mini-markets. Works offline and syncs to a Python (FastAPI) and MySQL backend.",
-    skills: ["React Native (Expo)", "SQLite", "Python", "SQL", "MySQL", "REST APIs", "JavaScript (ES6+)"],
+    skills: ["React Native (Expo)", "SQLite", "Python", "FastAPI", "SQL", "MySQL", "REST APIs", "JavaScript (ES6+)"],
     link: { href: "/spaza/", label: "Live web app" },
   },
   {
     name: "Algorithmic Trading & Automation Pipeline",
     blurb:
-      "Automated multi-timeframe Floor Pivot Point and hedged-grid trading system integrating MetaTrader 5 (MT5), Python, local LLMs (AnythingLLM), Obsidian knowledge bases, and Telegram bot controls.",
+      "Automated multi-timeframe Floor Pivot Point and hedged-grid trading system integrating MetaTrader 5 (MT5), Python, local LLMs (AnythingLLM), Obsidian knowledge bases, and Telegram bot controls. Its approval and risk-gate ideas grew into the FX Trading Assistant.",
     skills: ["Python", "REST APIs"],
+    status: "Private research system · walkthrough on request",
+    link: { href: "/work/fx-assistant", label: "See the FX Assistant it led to" },
   },
   {
     name: "iammasterheavenly Interactive Web Suite",
     blurb: "Custom React and Python web hub hosting interactive calculators and omnichannel AI chat assistants.",
-    skills: ["React.js", "Python", "Tailwind CSS", "JavaScript (ES6+)", "HTML5", "CSS3", "REST APIs", "Git", "GitHub"],
+    skills: ["React.js", "Python", "FastAPI", "Tailwind CSS", "JavaScript (ES6+)", "HTML5", "CSS3", "REST APIs", "PostgreSQL", "Cloudflare", "Render", "Git", "GitHub"],
     link: { href: "/", label: "This website" },
   },
 ];
@@ -254,16 +261,25 @@ export const EDUCATION = [
   { title: "IEC Electoral Officer Training, incl. Cyber Security Course", org: "Electoral Commission of South Africa · 2026", detail: "All voting-station roles, special votes, counting and results procedures" },
 ];
 
+// Only skills used in shipped work go in the main groups. Languages and platforms met in the Damelin IT
+// diploma but not yet used in a project sit under "Coursework" so an employer can tell the two apart.
 export const SKILLS = {
   "Languages & Frameworks": [
-    "Java", "Python", "C#", "VB.NET", "C++", "JavaScript (ES6+)", "HTML5", "CSS3", "React.js",
-    "React Native (Expo)", "Node.js", "ASP.NET", "Tailwind CSS", "Bootstrap",
+    "JavaScript (ES6+)", "TypeScript", "Python", "React.js", "React Native (Expo)", "Node.js", "Express",
+    "FastAPI", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap",
   ],
   "Databases & Cloud/Tools": [
-    "SQL", "MySQL", "PostgreSQL", "SQLite", "REST APIs", "Git", "GitHub", "AWS", "Azure DevOps", "Visual Studio", "VS Code", "Microsoft 365",
+    "SQL", "MySQL", "PostgreSQL", "SQLite", "REST APIs", "Git", "GitHub", "Docker", "Cloudflare", "Render",
+    "Visual Studio", "VS Code", "Microsoft 365",
   ],
+  "Coursework (not yet used in a shipped project)": ["Java", "C#", "VB.NET", "C++", "ASP.NET", "AWS", "Azure DevOps"],
   "Admin & Creative Tools": ["MS Word", "MS Excel", "MS Outlook", "Google Forms", "Jotform", "FL Studio", "Virtual DJ", "Cubase"],
 };
+
+// Referees and short quotes. Add only with the person's permission, e.g.
+// { name: "…", role: "…", org: "…", quote: "…" }. Quotes also show in the homepage "Hire me" section.
+// While this list is empty the CV says "References available on request".
+export const REFERENCES = [];
 
 export const SPOKEN = [
   "English (Fluent)", "isiZulu (Fluent)", "isiXhosa (Fluent)", "Sesotho (Proficient)", "Sepedi (Proficient)",
