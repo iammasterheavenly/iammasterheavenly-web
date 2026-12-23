@@ -28,6 +28,8 @@ services:
         sync: false
       - key: TELEGRAM_WEBHOOK_SECRET
         sync: false
+      - key: FOUNDER_TELEGRAM_CHAT_ID   # optional: Telegram alert for each /start-project lead
+        sync: false
       - key: META_VERIFY_TOKEN
         sync: false
       - key: META_APP_SECRET

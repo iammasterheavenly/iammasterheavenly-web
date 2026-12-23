@@ -8,6 +8,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { trackCalculatorRun, trackFeature } from "../lib/analytics.js";
 import { API_URL, zar, toNumber } from "../lib/api.js";
+import BuiltByBanner from "./BuiltByBanner.jsx";
 import { VEHICLES, searchVehicles } from "../data/vehicles.js";
 import {
   CLASS_PRESETS, CONDITIONS, ENVIRONMENTS, GAUGE_PRESETS, KM_PER_LITRE, LITRES_PER_100KM,
@@ -540,6 +541,7 @@ export default function FuelCalculator() {
             </div>
           </dl>
           <div className="mt-auto space-y-2">
+            <BuiltByBanner />
             <FuelPriceDates data={priceData} status={priceStatus} region={region} />
             <p className="text-[11px] text-zinc-500">
               Your vehicle settings are saved on this device.{" "}

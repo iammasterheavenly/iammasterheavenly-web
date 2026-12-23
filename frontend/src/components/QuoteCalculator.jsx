@@ -1,3 +1,4 @@
+import BuiltByBanner from "./BuiltByBanner.jsx";
 import { useMemo, useState } from "react";
 import { zar, toNumber, inputClass, labelClass } from "../lib/api.js";
 import { useFeatureTracking } from "../lib/useFeatureTracking.js";
@@ -117,6 +118,7 @@ export default function QuoteCalculator() {
             </div>
           ))}
         </dl>
+        <div className="mt-auto"><BuiltByBanner /></div>
       </div>
     </div>
   );

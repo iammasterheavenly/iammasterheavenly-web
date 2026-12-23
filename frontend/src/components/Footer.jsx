@@ -31,7 +31,8 @@ export default function Footer() {
             <li><a href="/#tools" className="hover:text-gold">Quote &amp; Savings Calculators</a></li>
             <li><a href="/#scripture" className="hover:text-gold">Scripture of the Day</a></li>
             <li><a href="/#portfolio" className="hover:text-gold">Portfolio</a></li>
-            <li><a href="/#showcase" className="hover:text-gold">Web Apps Showcase</a></li>
+            <li><a href="/#pricing" className="hover:text-gold">Packages &amp; Pricing</a></li>
+            <li><a href="/start-project" className="hover:text-gold">Start Your Project</a></li>
             <li><a href="/founder" className="hover:text-gold">Founder — Gallery &amp; Vlog</a></li>
             <li><a href="/cv" className="hover:text-gold">CV — Ndikho Master Ndzima</a></li>
             <li><a href="/#va" className="hover:text-gold">Virtual Assistant</a></li>

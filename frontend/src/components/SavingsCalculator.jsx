@@ -1,3 +1,4 @@
+import BuiltByBanner from "./BuiltByBanner.jsx";
 import { useMemo, useState } from "react";
 import { useFeatureTracking } from "../lib/useFeatureTracking.js";
 import { zar, toNumber, inputClass, labelClass } from "../lib/api.js";
@@ -157,6 +158,7 @@ export default function SavingsCalculator() {
         <p className="mt-auto text-xs text-zinc-500">
           Illustration only, assuming a constant return compounded monthly. Not financial advice.
         </p>
+        <BuiltByBanner />
       </div>
     </div>
   );

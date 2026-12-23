@@ -6,64 +6,29 @@ import Portfolio from "../components/Portfolio.jsx";
 import TradingRobots from "../components/TradingRobots.jsx";
 import VirtualAssistant from "../components/VirtualAssistant.jsx";
 import HireMe from "../components/HireMe.jsx";
+import Pricing from "../components/Pricing.jsx";
+import WhatsAppWedge from "../components/WhatsAppWedge.jsx";
+import CaseStudies from "../components/CaseStudies.jsx";
+import ReferAndEarn from "../components/ReferAndEarn.jsx";
+import { COMMISSION, DISCOUNT, discounted, pct, rand } from "../lib/offers.js";
 import { COMPANY, WHATSAPP_DISPLAY, whatsappLink } from "../lib/company.js";
 
-const SHOWCASE = [
+// The three commercial revenue drivers the hero and services section sell.
+const PILLARS = [
   {
-    tag: "Live tool",
-    title: "SA Petrol & Trip Calculator",
-    blurb: "Live fuel prices from a FastAPI backend, vehicle presets and return-trip costing in Rands.",
-    stack: ["React", "FastAPI", "Tailwind"],
-    href: "#calculator",
+    title: "Custom Web & Mobile Apps",
+    blurb: "Business websites, portals, booking systems and Android/iOS apps built in React and React Native — fast, mobile-first and cheap to host.",
+    points: [`Websites from ${rand(discounted(2500))}`, `Web apps & MVPs from ${rand(discounted(5500))}`, "Cloudflare hosting"],
   },
   {
-    tag: "Live tool",
-    title: "ZAR Hourly Rate & Quote Calculator",
-    blurb: "Quotes with 15% VAT, contingency and deposit split for South African freelancers and clients.",
-    stack: ["React", "Tailwind"],
-    href: "#tools",
+    title: "24/7 WhatsApp & Telegram AI Automation",
+    blurb: "AI assistants that answer FAQs, capture leads, take orders and book appointments on WhatsApp, Telegram, Messenger and Instagram — while you sleep.",
+    points: [`From ${rand(discounted(950))} setup + ${rand(discounted(350))}/mo`, "Your own knowledge base", "Live demo on this page"],
   },
   {
-    tag: "Live tool",
-    title: "Compound Savings & Goal Calculator",
-    blurb: "Monthly compounding projections, a year-by-year table and time-to-goal in ZAR.",
-    stack: ["React", "Tailwind"],
-    href: "#tools",
-  },
-  {
-    tag: "Live demo",
-    title: "AI Chat Assistant",
-    blurb: "A Python + LLM assistant wired into this website, ready for WhatsApp, Telegram, Messenger and Instagram.",
-    stack: ["Python", "FastAPI", "Claude"],
-    href: "#ai",
-  },
-  {
-    tag: "Service",
-    title: "Business Websites",
-    blurb: "Fast, modern, mobile-first websites without WordPress: hosted cheaply on Cloudflare and Render.",
-    stack: ["React", "Vite", "Cloudflare"],
-    href: "#contact",
-  },
-  {
-    tag: "Service",
-    title: "Custom Web Apps & Dashboards",
-    blurb: "Booking systems, portals, internal tools and calculators built around how your business works.",
-    stack: ["React", "Python", "APIs"],
-    href: "#contact",
-  },
-  {
-    tag: "Service",
-    title: "Virtual Assistant & Admin Support",
-    blurb: "Remote inbox, calendar and workflow management for busy founders and CEOs, in South Africa, the UK and beyond.",
-    stack: ["Google Workspace", "Asana", "Notion"],
-    href: "#va",
-  },
-  {
-    tag: "Service",
-    title: "Custom Trading Robots",
-    blurb: "Automated trading robots built around your strategy and trading style, plus ready-made robots for sale.",
-    stack: ["MetaTrader 5", "MQL5", "Python"],
-    href: "#trading",
+    title: "Business Systems: CRMs & Offline-First Inventory",
+    blurb: "CRMs, quoting and invoicing, staff portals and stock systems that keep working through load-shedding and patchy data.",
+    points: ["Multi-role, audit-ready", "POPIA-minded security", "PDF & Excel exports"],
   },
 ];
 
@@ -115,57 +80,51 @@ export default function Home() {
       <section id="home" className="relative overflow-hidden">
         <div aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.10),transparent_60%)]" />
-        <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-20 sm:px-6 sm:pt-28">
-          <div className="mb-4 flex flex-wrap items-center gap-2">
+        <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pt-24">
+          <div className="mb-5 flex flex-wrap items-center gap-2">
             <p className="inline-block rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold">
-              Proudly South African
+              Brakpan · Gauteng · South Africa
             </p>
             <p className="inline-block rounded-full border border-edge bg-ink/60 px-3 py-1 text-xs font-semibold tracking-wider text-zinc-300">
-              Enterprise No. {COMPANY.enterpriseNo}
+              {COMPANY.name} · Enterprise No. {COMPANY.enterpriseNo}
             </p>
           </div>
-          {/* Logo mark beside the name (the mark carries the golden-spiral scripture & prayers) */}
-          <div className="flex items-center gap-3 sm:gap-6">
+          <div className="flex items-start gap-3 sm:gap-6">
             <img src="/brand/hero-mark.svg" alt="" aria-hidden="true" width="524" height="524"
-              className="h-11 w-11 shrink-0 select-none drop-shadow-[0_6px_18px_rgba(212,175,55,0.25)] sm:h-24 sm:w-24 lg:h-28 lg:w-28" />
+              className="mt-1 h-11 w-11 shrink-0 select-none drop-shadow-[0_6px_18px_rgba(212,175,55,0.25)] sm:h-24 sm:w-24 lg:h-28 lg:w-28" />
             <div className="min-w-0">
-              <h1 className="max-w-3xl break-words text-[clamp(1.5rem,6.6vw,2.25rem)] font-black leading-tight text-white sm:text-6xl">
-                iammasterheavenly <span className="text-gold">(Pty) Ltd</span>
+              <h1 className="max-w-4xl text-[clamp(1.75rem,6.5vw,3.75rem)] font-black leading-[1.08] text-white">
+                Custom software, mobile apps &amp; <span className="text-gold">24/7 WhatsApp AI</span> for South African businesses
               </h1>
-              <p className="mt-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-gloss sm:text-sm">For your heavenly solutions</p>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold-gloss sm:text-sm">iammasterheavenly — For your heavenly solutions</p>
             </div>
           </div>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-300">
-            <span className="font-semibold text-white">iammasterheavenly</span> is a full-stack software and
-            web development studio founded by <a href="/founder" className="font-semibold text-white underline decoration-gold/60 underline-offset-4 hover:text-gold">Master</a>.
-            We build websites, web apps and calculators, create custom AI assistants for WhatsApp, Telegram,
-            Messenger and Instagram, offer remote virtual assistant support for busy business owners, build custom trading robots that automate a trader's strategy, and publish
-            faith-inspired e-books and PDFs.
+            We design and build the systems that win you customers and save you hours: <span className="font-semibold text-white">custom web &amp; mobile apps</span>,{" "}
+            <span className="font-semibold text-white">WhatsApp &amp; Telegram AI assistants</span> that sell and book around the clock, and{" "}
+            <span className="font-semibold text-white">business systems</span> — CRMs and offline-first inventory that survive load-shedding.
+            Transparent Rand pricing, rapid delivery, one accountable developer:{" "}
+            <a href="/founder" className="font-semibold text-white underline decoration-gold/60 underline-offset-4 hover:text-gold">Master</a>.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#calculator" className="rounded-lg bg-gold px-5 py-3 font-semibold text-ink transition hover:bg-gold-dim">
-              ⛽ Free Petrol &amp; Trip Calculator
+            <a href="/start-project" className="rounded-lg bg-gold px-6 py-3 font-semibold text-ink shadow-lg shadow-gold/20 transition hover:bg-gold-dim">
+              Start Your Project
             </a>
-            <a href="#hire"
-              className="rounded-lg border border-gold/60 bg-gold/10 px-5 py-3 font-semibold text-gold transition hover:bg-gold/20">
-              Hiring? See my work
-            </a>
-            <a href={whatsappLink("Hi Master, I'd like to talk about a project with iammasterheavenly.")} target="_blank" rel="noopener noreferrer"
-              className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-5 py-3 font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
-              WhatsApp Master
-            </a>
-            <a href="#ai"
-              className="rounded-lg border border-edge px-5 py-3 font-semibold text-white transition hover:border-gold hover:text-gold">
-              Try the AI Assistant
+            <a href="#ai" className="rounded-lg border border-gold/60 px-6 py-3 font-semibold text-gold transition hover:bg-gold hover:text-ink">
+              Test Live AI Assistant
             </a>
           </div>
+          <p className="mt-3 text-sm text-zinc-500">
+            Or WhatsApp Master directly:{" "}
+            <a href={whatsappLink("Hi Master, I'd like to talk about a project with iammasterheavenly.")} target="_blank" rel="noopener noreferrer" className="text-zinc-300 hover:text-gold">{WHATSAPP_DISPLAY}</a>
+          </p>
 
-          <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-6 border-t border-edge pt-6 sm:grid-cols-4">
+          <dl className="mt-12 grid max-w-4xl grid-cols-2 gap-6 border-t border-edge pt-6 sm:grid-cols-4">
             {[
-              ["Web Development", "React · Python"],
-              ["AI Assistants", "4 platforms"],
-              ["Trading Robots", "Custom & ready-made"],
-              ["E-Books & PDFs", "Faith-inspired"],
+              ["Web & Mobile Apps", "React · React Native"],
+              ["WhatsApp AI", "24/7 · 4 platforms"],
+              ["Business Systems", "CRMs · offline stock"],
+              ["Pricing", `From ${rand(discounted(450))}/mo${DISCOUNT > 0 ? ` · ${pct(DISCOUNT)} off` : ""}`],
             ].map(([a, b]) => (
               <div key={a}>
                 <dt className="text-base font-bold text-white sm:text-lg">{a}</dt>
@@ -176,48 +135,84 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Flagship tool */}
-      <section id="calculator" className="scroll-mt-20 border-t border-edge/60 py-16">
+      {/* Services */}
+      <section id="services" className="scroll-mt-20 border-t border-edge/60 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading eyebrow="Flagship Tool" title="How much will your trip cost?">
-            Enter your distance, pick your vehicle and fuel grade, and get an instant estimate in Rands —
-            one-way or return.
+          <SectionHeading eyebrow="What we build" title="Three ways we grow your business">
+            Built with React, React Native, Python FastAPI and PostgreSQL — no WordPress, fast to load and cheap to run.
           </SectionHeading>
-          <FuelCalculator />
-          <p className="mt-4 text-center text-xs text-zinc-500">
-            © 2026 iammasterheavenly (Pty) Ltd. Proprietary calculator — all rights reserved.{" "}
-            <a href={whatsappLink("Hi Master, I'm interested in a licence to embed the Fuel & Distance Calculator on our website.")}
-              target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">Licence it for your business</a>
+          <div className="grid gap-5 lg:grid-cols-3">
+            {PILLARS.map((p) => (
+              <article key={p.title} className="flex flex-col rounded-2xl border border-edge bg-panel p-6 transition hover:-translate-y-1 hover:border-gold/60">
+                <h3 className="text-xl font-bold text-white">{p.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{p.blurb}</p>
+                <ul className="mt-5 space-y-1.5 text-sm text-zinc-300">
+                  {p.points.map((x) => <li key={x} className="flex gap-2"><span className="text-gold" aria-hidden="true">✓</span>{x}</li>)}
+                </ul>
+                <a href="/start-project" className="mt-6 text-sm font-semibold text-gold hover:underline">Start Your Project →</a>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-zinc-500">
+            Also available: <a href="#va" className="text-zinc-300 hover:text-gold">remote virtual assistant support</a> and{" "}
+            <a href="#trading" className="text-zinc-300 hover:text-gold">custom trading robots</a>.
           </p>
         </div>
       </section>
 
-      {/* Employer route: case studies, CV and contact (kept after the calculator, which brings in most visitors) */}
-      <HireMe />
-
-      {/* Everyday tools */}
-      <section id="tools" className="scroll-mt-20 border-t border-edge/60 py-16">
+      {/* Vertical wedge */}
+      <section id="whatsapp-ordering" className="scroll-mt-20 border-t border-edge/60 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading eyebrow="Everyday Tools Suite" title="More free calculators">
-            Practical money tools for South Africans: price your work properly and plan your savings.
+          <WhatsAppWedge />
+        </div>
+      </section>
+
+      {/* Case studies */}
+      <section id="case-studies" className="scroll-mt-20 border-t border-edge/60 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading eyebrow="Case studies" title="Problems solved, not just pages built">
+            Real systems in production. Client names and private data are kept confidential.
           </SectionHeading>
-          <ToolsSuite />
+          <CaseStudies />
         </div>
       </section>
 
-      {/* Scripture */}
-      <section id="scripture" className="scroll-mt-20 border-t border-edge/60 py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <SectionHeading eyebrow="Scripture of the Day" title="A word of encouragement" />
-          <DailyScripture />
+      {/* Pricing */}
+      <section id="pricing" className="scroll-mt-20 border-t border-edge/60 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading eyebrow="Packages & Pricing" title="Transparent starting prices in Rand">
+            No surprises: know roughly what you'll spend before we even talk.
+          </SectionHeading>
+          <Pricing />
         </div>
       </section>
 
-      {/* Showcase */}
+      {/* Referral programme */}
+      <section id="refer" className="scroll-mt-20 border-t border-edge/60 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading eyebrow="Refer & Earn" title={`Earn ${pct(COMMISSION)} for every paying client you refer`}>
+            Know a business that needs a website, app, WhatsApp bot or business system? Send them our way and earn a commission
+            once they've paid.
+          </SectionHeading>
+          <ReferAndEarn />
+        </div>
+      </section>
+
+      {/* AI assistants */}
+      <section id="ai" className="scroll-mt-20 border-t border-edge/60 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading eyebrow="Live AI Assistant" title="Test our AI assistant right now">
+            The same Python-powered engine we deploy on WhatsApp, Telegram, Messenger and Instagram. It answers questions,
+            takes bookings and captures leads around the clock.
+          </SectionHeading>
+          <AIAssistants />
+        </div>
+      </section>
+
       {/* Portfolio */}
       <section id="portfolio" className="scroll-mt-20 border-t border-edge/60 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading eyebrow="Portfolio" title="Apps & platforms I've built">
+          <SectionHeading eyebrow="Portfolio" title="Apps & platforms we've built">
             Real products, from idea to launch — mobile apps, web platforms and automation. Each project says who it
             was built for: iammasterheavenly's own products, or client work done as an intern at E-Africa Telecoms.
           </SectionHeading>
@@ -225,29 +220,47 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="showcase" className="scroll-mt-20 border-t border-edge/60 py-16">
+      {/* Employer route: case studies, CV and contact */}
+      <HireMe />
+
+      {/* Free tools (SEO lead magnets) */}
+      <section id="free-tools" className="scroll-mt-20 border-t border-edge/60 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading eyebrow="Our Work" title="Full-Stack Web Apps & Calculators">
-            Built with React, Tailwind and Python FastAPI — no WordPress, fast to load and cheap to host.
+          <SectionHeading eyebrow="Free Tools" title="Free calculators for South Africans">
+            Built by iammasterheavenly and free to use: the trip-cost calculator, a freelancer quote calculator, a savings planner and free PDFs.
           </SectionHeading>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SHOWCASE.map((item) => (
-              <a key={item.title} href={item.href}
-                className="group flex flex-col rounded-2xl border border-edge bg-panel p-6 transition hover:-translate-y-1 hover:border-gold/60">
-                <span className={`w-fit rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider ${
-                  item.tag === "Service" ? "bg-violet/15 text-violet-300" : "bg-emerald-500/15 text-emerald-300"
-                }`}>
-                  {item.tag}
-                </span>
-                <h3 className="mt-4 text-lg font-bold text-white group-hover:text-gold">{item.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">{item.blurb}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {item.stack.map((s) => (
-                    <span key={s} className="rounded-md border border-edge bg-ink px-2 py-0.5 text-xs text-zinc-400">{s}</span>
-                  ))}
-                </div>
-              </a>
-            ))}
+          <div id="calculator" className="scroll-mt-20">
+            <h3 className="mb-4 text-2xl font-bold text-white">SA Fuel &amp; Trip-Cost Calculator</h3>
+            <FuelCalculator />
+            <p className="mt-4 text-center text-xs text-zinc-500">
+              © 2026 iammasterheavenly (Pty) Ltd. Proprietary calculator — all rights reserved.{" "}
+              <a href={whatsappLink("Hi Master, I'm interested in a licence to embed the Fuel & Distance Calculator on our website.")}
+                target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">Licence it for your business</a>
+            </p>
+          </div>
+          <div id="tools" className="mt-14 scroll-mt-20">
+            <h3 className="mb-4 text-2xl font-bold text-white">Developer &amp; money calculators</h3>
+            <ToolsSuite />
+          </div>
+          <div id="ebooks" className="mt-14 scroll-mt-20">
+            <h3 className="text-2xl font-bold text-white">Digital e-books &amp; PDFs</h3>
+            <p className="mb-6 mt-2 text-zinc-400">Faith-inspired reading and practical printables. Coming soon.</p>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {PUBLICATIONS.map((item) => (
+                <article key={item.title}
+                  className="group overflow-hidden rounded-2xl border border-edge bg-panel transition hover:-translate-y-1 hover:border-gold/60">
+                  <div className={`grid aspect-[4/3] place-items-center bg-gradient-to-br ${item.accent}`}>
+                    <span className="text-6xl opacity-80 transition group-hover:scale-110" aria-hidden="true">{item.icon}</span>
+                  </div>
+                  <div className="p-5">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-gold">{item.type}</span>
+                    <h4 className="mt-1 text-lg font-bold text-white">{item.title}</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.blurb}</p>
+                    <span className="mt-4 inline-block rounded-full border border-edge px-3 py-1 text-xs text-zinc-400">Coming soon</span>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -272,56 +285,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* AI assistants */}
-      <section id="ai" className="scroll-mt-20 border-t border-edge/60 py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading eyebrow="AI Assistants Hub" title="Custom AI chat assistants for your business">
-            Python-powered assistants on the platforms your customers already use. They answer questions,
-            take bookings and capture leads around the clock.
-          </SectionHeading>
-          <AIAssistants />
-        </div>
-      </section>
-
-      {/* Publications */}
-      <section id="ebooks" className="scroll-mt-20 border-t border-edge/60 py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading eyebrow="Coming Soon" title="Digital E-Books & PDFs">
-            Faith-inspired reading and practical printables on purpose, strength and building well.
-          </SectionHeading>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PUBLICATIONS.map((item) => (
-              <article key={item.title}
-                className="group overflow-hidden rounded-2xl border border-edge bg-panel transition hover:-translate-y-1 hover:border-gold/60">
-                <div className={`grid aspect-[4/3] place-items-center bg-gradient-to-br ${item.accent}`}>
-                  <span className="text-6xl opacity-80 transition group-hover:scale-110" aria-hidden="true">{item.icon}</span>
-                </div>
-                <div className="p-5">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-gold">{item.type}</span>
-                  <h3 className="mt-1 text-lg font-bold text-white">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.blurb}</p>
-                  <span className="mt-4 inline-block rounded-full border border-edge px-3 py-1 text-xs text-zinc-400">
-                    Coming soon
-                  </span>
-                </div>
-              </article>
-            ))}
-          </div>
+      {/* Scripture */}
+      <section id="scripture" className="scroll-mt-20 border-t border-edge/60 py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <SectionHeading eyebrow="Scripture of the Day" title="A word of encouragement" />
+          <DailyScripture />
         </div>
       </section>
 
       {/* Contact CTA */}
       <section id="contact" className="scroll-mt-20 border-t border-edge/60 py-16">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">Have a project in mind?</h2>
+          <h2 className="text-3xl font-bold text-white sm:text-4xl">Ready to start?</h2>
           <p className="mx-auto mt-3 max-w-2xl text-zinc-400">
-            Websites, web apps, calculators or an AI assistant for your business — message Master directly
-            on WhatsApp and we'll take it from there.
+            Tell us what you need in 60 seconds and get a clear scope and a quote in Rands — or message Master directly on WhatsApp.
           </p>
-          <a href={whatsappLink("Hi Master, I have a project in mind for iammasterheavenly.")} target="_blank" rel="noopener noreferrer"
-            className="mt-8 inline-block rounded-lg bg-gold px-6 py-3 font-semibold text-ink transition hover:bg-gold-dim">
-            WhatsApp Master · {WHATSAPP_DISPLAY}
-          </a>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a href="/start-project" className="rounded-lg bg-gold px-6 py-3 font-semibold text-ink transition hover:bg-gold-dim">Start Your Project</a>
+            <a href={whatsappLink("Hi Master, I have a project in mind for iammasterheavenly.")} target="_blank" rel="noopener noreferrer"
+              className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
+              WhatsApp Master · {WHATSAPP_DISPLAY}
+            </a>
+          </div>
         </div>
       </section>
     </>

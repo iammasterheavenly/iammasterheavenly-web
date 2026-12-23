@@ -8,9 +8,15 @@ const NAME = "Ndikho Master Ndzima";
 
 export const PAGE_META = {
   "/": {
-    title: "iammasterheavenly (Pty) Ltd — For your heavenly solutions",
+    title: "iammasterheavenly | Custom Software, Mobile Apps & WhatsApp AI Automation in Gauteng & SA",
     description:
-      "Free South African petrol & trip cost calculator with this month's fuel prices. iammasterheavenly (Pty) Ltd (Enterprise No. 2026/716018/07), founded by Ndikho Master Ndzima: full-stack web development, AI chat assistants, virtual assistant services and trading robots. Hiring? See the case studies and CV.",
+      "Custom React web apps, offline-first systems, and 24/7 WhatsApp & Telegram AI assistants built in South Africa. Transparent pricing and rapid delivery.",
+    image: "/og-image.png",
+  },
+  "/start-project": {
+    title: "Start Your Project | iammasterheavenly — Web Apps, WhatsApp Bots & Business Systems",
+    description:
+      "Tell us what you need in 60 seconds: website, web or mobile app, WhatsApp/AI bot or custom business system. Quotes in ZAR from Brakpan, Gauteng, with 10% off every package.",
     image: "/og-image.png",
   },
   "/cv": {

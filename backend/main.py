@@ -6,7 +6,8 @@ FastAPI backend for the iammasterheavenly website:
   * GET  /api/scripture/today    Scripture of the Day + reflection (rotates daily, SAST)
   * POST /api/chat               Website AI assistant (Claude via the Anthropic SDK)
   * POST /api/analytics/track    Anonymous page_view / calculator_run events (no IPs or personal data)
-  * /api/founder/*               Password-protected founder portal API (stats, business profile)
+  * POST /api/leads             /start-project intake (POPIA consent; founder sees them at /api/founder/leads)
+  * /api/founder/*               Password-protected founder portal API (stats, business profile, leads)
   * GET/POST /webhooks/meta      WhatsApp Cloud API, Messenger and Instagram DMs
   * POST /webhooks/telegram      Telegram bot
 
@@ -28,6 +29,7 @@ Environment variables (all optional — the site works without them):
   ANALYTICS_SALT            Secret used to hash anonymous session IDs
   FOUNDER_PASSWORD          Password for /founder-portal (portal disabled until set)
   FOUNDER_JWT_SECRET        Optional session-signing key (derived from FOUNDER_PASSWORD if unset)
+  FOUNDER_TELEGRAM_CHAT_ID  Optional: Telegram chat that gets an alert for every new project lead
 """
 
 from __future__ import annotations
@@ -56,6 +58,7 @@ from pydantic import BaseModel, Field
 
 import analytics
 import founder
+import leads  # noqa: E402  (registers the project_leads table before init_db)
 import vehicles
 
 load_dotenv()  # reads backend/.env locally; on Render, env vars come from the dashboard
@@ -387,6 +390,7 @@ app.add_middleware(
 
 app.include_router(analytics.router)
 app.include_router(founder.router)
+app.include_router(leads.router)
 
 
 @app.get("/")
@@ -396,7 +400,7 @@ def root():
         "version": APP_VERSION,
         "status": "ok",
         "ai_mode": "live" if llm_client else "demo",
-        "endpoints": ["/health", "/api/fuel-prices", "/api/vehicles/search?q=", "/api/scripture/today", "/api/chat"],
+        "endpoints": ["/health", "/api/fuel-prices", "/api/vehicles/search?q=", "/api/scripture/today", "/api/chat", "/api/leads"],
     }
 
 

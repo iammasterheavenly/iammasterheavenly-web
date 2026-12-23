@@ -3,16 +3,16 @@ import { COMPANY } from "../lib/company.js";
 
 // "/#…" so the links also work from the /cv and /founder pages.
 const LINKS = [
-  { href: "/#calculator", label: "Fuel Calculator" },
+  { href: "/#services", label: "Services" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#case-studies", label: "Case Studies" },
+  { href: "/#refer", label: "Refer & Earn" },
+  { href: "/#ai", label: "AI Demo" },
+  { href: "/#free-tools", label: "Free Tools" },
   { href: "/#hire", label: "Hire me" },
-  { href: "/cv", label: "CV" },
   { href: "/#portfolio", label: "Portfolio" },
-  { href: "/#showcase", label: "Our Work" },
-  { href: "/#va", label: "Virtual Assistant" },
-  { href: "/#trading", label: "Trading Robots" },
-  { href: "/#ai", label: "AI Assistants" },
-  { href: "/#scripture", label: "Scripture" },
   { href: "/founder", label: "Founder" },
+  { href: "/cv", label: "CV" },
 ];
 
 export default function Navbar() {
@@ -41,6 +41,11 @@ export default function Navbar() {
               </a>
             </li>
           ))}
+          <li>
+            <a href="/start-project" className="rounded-lg bg-gold px-4 py-2 font-semibold text-ink transition hover:bg-gold-dim">
+              Start Your Project
+            </a>
+          </li>
         </ul>
 
         {/* The fuel calculator brings in most visitors, so it stays one tap away on phones too. */}
@@ -80,6 +85,12 @@ export default function Navbar() {
               </a>
             </li>
           ))}
+          <li className="pt-2">
+            <a href="/start-project" onClick={() => setOpen(false)}
+              className="block rounded-md bg-gold px-3 py-2 text-center font-semibold text-ink">
+              Start Your Project
+            </a>
+          </li>
         </ul>
       )}
     </header>
