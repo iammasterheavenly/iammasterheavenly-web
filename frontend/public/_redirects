@@ -29,4 +29,9 @@
 /spaza/* /tracesa/:splat 301
 /fx-demo/strategies /fx-demo/ 200
 /fx-demo/learning /fx-demo/ 200
-/* /index.html 200
+# Pages that exist only in the browser app (no pre-rendered HTML) get the empty app shell.
+# Every other page is served from its own pre-rendered file (dist/<page>.html, see scripts/prerender.mjs);
+# unknown addresses fall back to the home page, which the app then routes.
+/founder-portal /app 200
+/founder-portal/* /app 200
+/founder/vlog/* /app 200

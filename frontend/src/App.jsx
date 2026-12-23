@@ -10,6 +10,8 @@ import FxAssistCaseStudy from "./pages/FxAssistCaseStudy.jsx";
 import FounderPage from "./pages/FounderPage.jsx";
 import StartProject from "./pages/StartProject.jsx";
 import VerifyPrep from "./pages/VerifyPrep.jsx";
+import ServicePage from "./pages/ServicePage.jsx";
+import { SERVICES } from "./content/services.js";
 import { lazy, Suspense, useEffect } from "react";
 import { installLinkTracking, trackPageView } from "./lib/analytics.js";
 import { applyPageSeo } from "./lib/seo.js";
@@ -18,8 +20,11 @@ import { captureReferral } from "./lib/referral.js";
 // Loaded only when /founder-portal is opened, so visitors never download the portal code.
 const FounderPortal = lazy(() => import("./pages/FounderPortal.jsx"));
 
-export default function App() {
-  const path = window.location.pathname.replace(/\/+$/, "");
+// `path` is passed in when pages are pre-rendered to HTML at build time (scripts/prerender.mjs);
+// in the browser it comes from the address bar.
+export default function App({ path: ssrPath } = {}) {
+  const isBrowser = typeof window !== "undefined";
+  const path = (ssrPath ?? (isBrowser ? window.location.pathname : "/")).replace(/\/+$/, "");
   const isPortal = path === "/founder-portal";
 
   // Anonymous page-view count (skipped for the private founder portal).
@@ -42,7 +47,7 @@ export default function App() {
 
   // Visit /?wallpaper to see the scripture collage on its own at full strength
   // (handy for screenshots or using it as a desktop wallpaper).
-  if (new URLSearchParams(window.location.search).has("wallpaper")) {
+  if (isBrowser && new URLSearchParams(window.location.search).has("wallpaper")) {
     return <ScriptureBackdrop full />;
   }
 
@@ -53,6 +58,7 @@ export default function App() {
   const isFx = path === "/work/fx-assistant";
   const isStart = path === "/start-project";
   const isVerify = path === "/verify-prep";
+  const isService = Boolean(SERVICES[path]);
   const isFounder = path === "/founder" || path.startsWith("/founder/vlog/");
   const vlogSlug = path.startsWith("/founder/vlog/") ? decodeURIComponent(path.slice("/founder/vlog/".length)) : null;
 
@@ -61,11 +67,13 @@ export default function App() {
     // The backdrop is fixed behind the page and drifts slowly as you scroll.
     <div className="relative isolate flex min-h-screen flex-col">
       {/* Site chrome is hidden when printing so the CV prints as a clean A4 page. */}
-      <div className="print:hidden"><ScriptureBackdrop /></div>
+      {/* The decorative scripture board is left out of the pre-rendered HTML (it is ~190 KB of verse text
+          that would swamp each page's real content for search engines); the browser draws it on load. */}
+      {!ssrPath && <div className="print:hidden"><ScriptureBackdrop /></div>}
       <div className="print:hidden"><WordOfTheDay /></div>
       <div className="sticky top-0 z-50 print:hidden"><Navbar /></div>
       <main className="flex-1">
-        {isVerify ? <VerifyPrep /> : isStart ? <StartProject /> : isCv ? <CvPage /> : isBacf ? <BacfCaseStudy /> : isEafrica ? <EafricaCaseStudy /> : isFx ? <FxAssistCaseStudy /> : isFounder ? <FounderPage slug={vlogSlug} /> : <Home />}
+        {isService ? <ServicePage path={path} /> : isVerify ? <VerifyPrep /> : isStart ? <StartProject /> : isCv ? <CvPage /> : isBacf ? <BacfCaseStudy /> : isEafrica ? <EafricaCaseStudy /> : isFx ? <FxAssistCaseStudy /> : isFounder ? <FounderPage slug={vlogSlug} /> : <Home />}
       </main>
       <div className="print:hidden"><Footer /></div>
     </div>

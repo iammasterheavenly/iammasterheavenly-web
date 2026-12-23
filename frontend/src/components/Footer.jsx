@@ -37,6 +37,10 @@ export default function Footer() {
             <li><a href="/#scripture" className="hover:text-gold">Scripture of the Day</a></li>
             <li><a href="/#portfolio" className="hover:text-gold">Portfolio</a></li>
             <li><a href="/#pricing" className="hover:text-gold">Packages &amp; Pricing</a></li>
+            <li><a href="/website-design-brakpan" className="hover:text-gold">Website Design in Brakpan</a></li>
+            <li><a href="/app-development-ekurhuleni" className="hover:text-gold">App Development in Ekurhuleni</a></li>
+            <li><a href="/whatsapp-chatbot-south-africa" className="hover:text-gold">WhatsApp Chatbots</a></li>
+            <li><a href="/stock-system-spaza-shops" className="hover:text-gold">Stock System for Spaza Shops</a></li>
             <li><a href="/start-project" className="hover:text-gold">Start Your Project</a></li>
             <li><a href="/founder" className="hover:text-gold">Founder — Gallery &amp; Vlog</a></li>
             <li><a href="/cv" className="hover:text-gold">CV — Ndikho Master Ndzima</a></li>

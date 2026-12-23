@@ -3,6 +3,8 @@
 // into the HTML before it is sent, so WhatsApp, LinkedIn and email previews show the right name and text.
 // Keep this file free of browser-only code: it also runs on Cloudflare.
 
+import { SERVICES } from "../content/services.js";
+
 export const SITE_URL = "https://iammasterheavenly.co.za";
 const NAME = "Ndikho Master Ndzima";
 
@@ -49,6 +51,17 @@ export const PAGE_META = {
     image: "/og/master.jpg",
   },
 };
+
+PAGE_META["/verify-prep"] = {
+  title: "Verification checklist | iammasterheavenly",
+  description: "Private launch and Google Business Profile verification checklist.",
+  image: "/og-image.png",
+};
+
+// Service and area landing pages take their titles and descriptions from content/services.js.
+for (const [path, s] of Object.entries(SERVICES)) {
+  PAGE_META[path] = { title: s.title, description: s.description, image: "/og-image.png" };
+}
 
 /** Meta for a path, ignoring a trailing slash. Vlog posts share the founder page's preview. */
 export function metaFor(pathname) {

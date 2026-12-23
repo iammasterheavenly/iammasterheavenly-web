@@ -155,6 +155,12 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <ul className="mt-6 flex flex-wrap gap-3 text-sm">
+            <li><a href="/website-design-brakpan" className="rounded-lg border border-edge px-3 py-2 text-zinc-300 transition hover:border-gold hover:text-gold">Website design in Brakpan →</a></li>
+            <li><a href="/app-development-ekurhuleni" className="rounded-lg border border-edge px-3 py-2 text-zinc-300 transition hover:border-gold hover:text-gold">App development in Ekurhuleni →</a></li>
+            <li><a href="/whatsapp-chatbot-south-africa" className="rounded-lg border border-edge px-3 py-2 text-zinc-300 transition hover:border-gold hover:text-gold">WhatsApp chatbots →</a></li>
+            <li><a href="/stock-system-spaza-shops" className="rounded-lg border border-edge px-3 py-2 text-zinc-300 transition hover:border-gold hover:text-gold">Stock system for spaza shops →</a></li>
+          </ul>
           <p className="mt-6 text-sm text-zinc-500">
             Also available: <a href="#va" className="text-zinc-300 hover:text-gold">remote virtual assistant support</a> and{" "}
             <a href="#trading" className="text-zinc-300 hover:text-gold">custom trading robots</a>.

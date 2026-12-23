@@ -2,7 +2,7 @@ import { whatsappLink } from "../lib/company.js";
 import { DISCOUNT, discounted, pct, rand } from "../lib/offers.js";
 
 // Transparent "starting from" anchors in ZAR. Final quotes depend on scope.
-const TIERS = [
+export const TIERS = [
   {
     name: "Business Website & SEO Launchpad",
     price: 2500,
