@@ -5,6 +5,14 @@ export const COMPANY = {
   enterpriseNo: "2026/716018/07", // CIPC enterprise (registration) number
   founder: "Ndikho Master Ndzima",
   founderShort: "Master",
+  email: "master@iammasterheavenly.co.za",
+  // Same wording and hours as the Google Business Profile, so Google sees one consistent business.
+  serviceArea: ["Brakpan", "Ekurhuleni", "Gauteng", "Remote Worldwide"],
+  hours: [
+    ["Mon – Fri", "17:00 – 21:00"],
+    ["Saturday", "Closed (Sabbath)"],
+    ["Sunday", "14:00 – 21:00"],
+  ],
 };
 
 // All enquiries go straight to Master's WhatsApp.

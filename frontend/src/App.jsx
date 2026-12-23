@@ -9,6 +9,7 @@ import EafricaCaseStudy from "./pages/EafricaCaseStudy.jsx";
 import FxAssistCaseStudy from "./pages/FxAssistCaseStudy.jsx";
 import FounderPage from "./pages/FounderPage.jsx";
 import StartProject from "./pages/StartProject.jsx";
+import VerifyPrep from "./pages/VerifyPrep.jsx";
 import { lazy, Suspense, useEffect } from "react";
 import { installLinkTracking, trackPageView } from "./lib/analytics.js";
 import { applyPageSeo } from "./lib/seo.js";
@@ -51,6 +52,7 @@ export default function App() {
   const isEafrica = path === "/work/eafrica-crm";
   const isFx = path === "/work/fx-assistant";
   const isStart = path === "/start-project";
+  const isVerify = path === "/verify-prep";
   const isFounder = path === "/founder" || path.startsWith("/founder/vlog/");
   const vlogSlug = path.startsWith("/founder/vlog/") ? decodeURIComponent(path.slice("/founder/vlog/".length)) : null;
 
@@ -63,7 +65,7 @@ export default function App() {
       <div className="print:hidden"><WordOfTheDay /></div>
       <div className="sticky top-0 z-50 print:hidden"><Navbar /></div>
       <main className="flex-1">
-        {isStart ? <StartProject /> : isCv ? <CvPage /> : isBacf ? <BacfCaseStudy /> : isEafrica ? <EafricaCaseStudy /> : isFx ? <FxAssistCaseStudy /> : isFounder ? <FounderPage slug={vlogSlug} /> : <Home />}
+        {isVerify ? <VerifyPrep /> : isStart ? <StartProject /> : isCv ? <CvPage /> : isBacf ? <BacfCaseStudy /> : isEafrica ? <EafricaCaseStudy /> : isFx ? <FxAssistCaseStudy /> : isFounder ? <FounderPage slug={vlogSlug} /> : <Home />}
       </main>
       <div className="print:hidden"><Footer /></div>
     </div>

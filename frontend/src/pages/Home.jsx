@@ -10,6 +10,7 @@ import Pricing from "../components/Pricing.jsx";
 import WhatsAppWedge from "../components/WhatsAppWedge.jsx";
 import CaseStudies from "../components/CaseStudies.jsx";
 import ReferAndEarn from "../components/ReferAndEarn.jsx";
+import AngelDescentReveal from "../components/AngelDescentReveal.jsx";
 import { COMMISSION, DISCOUNT, discounted, pct, rand } from "../lib/offers.js";
 import { COMPANY, WHATSAPP_DISPLAY, whatsappLink } from "../lib/company.js";
 
@@ -80,6 +81,7 @@ export default function Home() {
       <section id="home" className="relative overflow-hidden">
         <div aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.10),transparent_60%)]" />
+        <AngelDescentReveal />
         <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pt-24">
           <div className="mb-5 flex flex-wrap items-center gap-2">
             <p className="inline-block rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold">

@@ -7,6 +7,8 @@
     <!-- Link-preview tags. /cv, /work/*, /founder and /start-project get their own values from functions/ (src/lib/pageMeta.js). -->
     <meta name="description" content="Custom React web apps, offline-first systems, and 24/7 WhatsApp &amp; Telegram AI assistants built in South Africa. Transparent pricing and rapid delivery." />
     <meta name="author" content="Ndikho Master Ndzima" />
+    <meta name="application-name" content="iammasterheavenly" />
+    <meta name="apple-mobile-web-app-title" content="iammasterheavenly" />
     <link rel="canonical" href="https://iammasterheavenly.co.za/" />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
@@ -23,6 +25,8 @@
     <meta name="twitter:description" content="Custom React web apps, offline-first systems, and 24/7 WhatsApp &amp; Telegram AI assistants built in South Africa. Transparent pricing and rapid delivery." />
     <meta name="twitter:image" content="https://iammasterheavenly.co.za/og-image.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,44 +36,171 @@
     />
     <title>iammasterheavenly | Custom Software, Mobile Apps &amp; WhatsApp AI Automation in Gauteng &amp; SA</title>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": ["LocalBusiness", "ProfessionalService"],
-        "@id": "https://iammasterheavenly.co.za/#business",
-        "name": "iammasterheavenly (Pty) Ltd",
-        "alternateName": "iammasterheavenly",
-        "slogan": "For your heavenly solutions",
-        "description": "Custom React web apps, mobile apps, offline-first business systems and 24/7 WhatsApp & Telegram AI assistants, built in Brakpan, Gauteng, South Africa.",
-        "url": "https://iammasterheavenly.co.za/",
-        "logo": "https://iammasterheavenly.co.za/apple-touch-icon.png",
-        "image": "https://iammasterheavenly.co.za/og-image.png",
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://iammasterheavenly.co.za/#website",
+      "url": "https://iammasterheavenly.co.za/",
+      "name": "iammasterheavenly",
+      "alternateName": [
+        "iammasterheavenly (Pty) Ltd",
+        "I am Master Heavenly"
+      ],
+      "publisher": {
+        "@id": "https://iammasterheavenly.co.za/#org"
+      },
+      "inLanguage": "en-ZA"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://iammasterheavenly.co.za/#org",
+      "name": "iammasterheavenly",
+      "legalName": "iammasterheavenly (Pty) Ltd",
+      "alternateName": "iammasterheavenly",
+      "url": "https://iammasterheavenly.co.za/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://iammasterheavenly.co.za/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://iammasterheavenly.co.za/og-image.png",
+      "slogan": "For your heavenly solutions",
+      "email": "master@iammasterheavenly.co.za",
+      "telephone": "+27672766216",
+      "foundingDate": "2026-09",
+      "founder": {
+        "@type": "Person",
+        "@id": "https://iammasterheavenly.co.za/founder#person",
+        "name": "Ndikho Master Ndzima",
+        "alternateName": "Master",
+        "url": "https://iammasterheavenly.co.za/founder",
+        "sameAs": [
+          "https://www.linkedin.com/in/ndikho-master-ndzima",
+          "https://github.com/iammasterheavenly"
+        ]
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "CIPC Enterprise No.",
+        "value": "2026/716018/07"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
         "telephone": "+27672766216",
         "email": "master@iammasterheavenly.co.za",
-        "founder": { "@type": "Person", "name": "Ndikho Master Ndzima" },
-        "foundingDate": "2026-09",
-        "identifier": { "@type": "PropertyValue", "propertyID": "CIPC Enterprise No.", "value": "2026/716018/07" },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Brakpan",
-          "addressRegion": "Gauteng",
-          "postalCode": "1541",
-          "addressCountry": "ZA"
-        },
-        "areaServed": [
-          { "@type": "AdministrativeArea", "name": "Ekurhuleni" },
-          { "@type": "AdministrativeArea", "name": "Gauteng" },
-          { "@type": "Country", "name": "South Africa" }
-        ],
-        "priceRange": "R405 - R15000+",
-        "currenciesAccepted": "ZAR",
-        "knowsAbout": ["Custom software development", "React web apps", "Mobile apps", "WhatsApp AI chatbots", "Telegram bots", "Offline-first inventory systems", "CRM portals"],
-        "sameAs": [
-          "https://github.com/iammasterheavenly",
-          "https://www.linkedin.com/in/ndikho-master-ndzima",
-          "https://dribbble.com/iammasterheavenly",
-          "https://www.behance.net/ndikhondzima"
+        "areaServed": "Worldwide",
+        "availableLanguage": [
+          "en",
+          "xh",
+          "zu"
         ]
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/ndikho-master-ndzima",
+        "https://github.com/iammasterheavenly",
+        "https://dribbble.com/iammasterheavenly",
+        "https://www.behance.net/ndikhondzima"
+      ]
+    },
+    {
+      "@type": [
+        "ProfessionalService",
+        "LocalBusiness"
+      ],
+      "@id": "https://iammasterheavenly.co.za/#business",
+      "name": "iammasterheavenly (Pty) Ltd",
+      "alternateName": "iammasterheavenly",
+      "parentOrganization": {
+        "@id": "https://iammasterheavenly.co.za/#org"
+      },
+      "url": "https://iammasterheavenly.co.za/",
+      "logo": "https://iammasterheavenly.co.za/icon-512.png",
+      "image": "https://iammasterheavenly.co.za/og-image.png",
+      "description": "Custom React web apps, mobile apps, offline-first business systems and 24/7 WhatsApp & Telegram AI assistants. Service-area business based in Brakpan, Gauteng, delivering remotely across Africa and worldwide.",
+      "telephone": "+27672766216",
+      "email": "master@iammasterheavenly.co.za",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Brakpan",
+        "addressRegion": "Gauteng",
+        "addressCountry": "ZA"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Brakpan"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Ekurhuleni"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Gauteng"
+        },
+        {
+          "@type": "Country",
+          "name": "South Africa"
+        },
+        {
+          "@type": "Place",
+          "name": "Worldwide (remote delivery)"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "17:00",
+          "closes": "21:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "14:00",
+          "closes": "21:00"
+        }
+      ],
+      "priceRange": "R405 - R15000+",
+      "currenciesAccepted": "ZAR",
+      "knowsAbout": [
+        "Custom software development",
+        "React web apps",
+        "Mobile apps",
+        "WhatsApp AI chatbots",
+        "Telegram bots",
+        "Offline-first inventory systems",
+        "CRM portals"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://iammasterheavenly.co.za/tracesa/#app",
+      "name": "TraceSA",
+      "alternateName": "Spaza Stock",
+      "url": "https://iammasterheavenly.co.za/tracesa/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Android",
+      "description": "Offline-first stock control and FEFO expiry tracking for spaza shops and independent retailers.",
+      "publisher": {
+        "@id": "https://iammasterheavenly.co.za/#org"
+      },
+      "author": {
+        "@id": "https://iammasterheavenly.co.za/founder#person"
       }
+    }
+  ]
+}
     </script>
   </head>
   <body>

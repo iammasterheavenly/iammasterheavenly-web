@@ -14,6 +14,11 @@ export default function Footer() {
             </div>
           </div>
           <p className="mt-1 text-sm text-zinc-400">{COMPANY.name} · Enterprise No. {COMPANY.enterpriseNo}</p>
+          <p className="mt-3 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-gold/30 bg-gold/5 px-3 py-1.5 text-xs font-semibold text-gold">
+            <span aria-hidden="true">✓</span> Registered with CIPC (South Africa)
+            <span className="text-zinc-500" aria-hidden="true">|</span>
+            <span className="text-zinc-300">{COMPANY.serviceArea.join(" • ")}</span>
+          </p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
             A South African full-stack software and web development studio, remote virtual assistant service, AI assistant and trading robot
             builder, and faith-inspired digital publisher, founded by Master.
@@ -50,7 +55,15 @@ export default function Footer() {
             <li>Private Company — (Pty) Ltd</li>
             <li>Registered in the Republic of South Africa</li>
             <li>Founder &amp; Director: {COMPANY.founder}</li>
+            <li><a href={`mailto:${COMPANY.email}`} className="text-zinc-300 hover:text-gold">{COMPANY.email}</a></li>
           </ul>
+          <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-zinc-300">Hours (SAST)</p>
+          <dl className="mt-3 space-y-1 text-sm text-zinc-400">
+            {COMPANY.hours.map(([d, h]) => (
+              <div key={d} className="flex justify-between gap-4"><dt>{d}</dt><dd className="text-zinc-300">{h}</dd></div>
+            ))}
+          </dl>
+          <p className="mt-2 text-xs text-zinc-500">Service-area business: we come to you or work remotely.</p>
         </div>
       </div>
 

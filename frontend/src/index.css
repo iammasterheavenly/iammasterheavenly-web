@@ -213,3 +213,49 @@ input[type="number"] {
   .cv-avoid-break { break-inside: avoid; page-break-inside: avoid; }
   .cv-section h2 { break-after: avoid; }
 }
+
+/* ---------- AngelDescentReveal (hero entrance). Transform/opacity only; no layout impact. ---------- */
+.angel-halo {
+  position: absolute; left: 50%; top: -30%; width: 120%; height: 70%;
+  transform: translate3d(-50%, 0, 0);
+  background: radial-gradient(ellipse at center, rgba(253, 230, 138, 0.22), rgba(245, 158, 11, 0.08) 40%, transparent 70%);
+  opacity: 0; animation: angel-halo 3.2s ease-out forwards;
+}
+.angel-ray {
+  position: absolute; top: -20%; height: 120%;
+  background: linear-gradient(to bottom, rgba(253, 230, 138, 0.42), rgba(245, 158, 11, 0.12) 55%, transparent);
+  filter: blur(6px); transform-origin: top center; opacity: 0;
+  animation: angel-ray 2.9s ease-out forwards;
+}
+.angel-feather {
+  position: absolute; top: -40px; opacity: 0; will-change: transform, opacity;
+  filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.55));
+  animation-name: angel-fall; animation-timing-function: cubic-bezier(0.33, 0.1, 0.45, 1); animation-fill-mode: forwards;
+}
+.angel-motes { position: absolute; inset: 0; animation: angel-fade-in 1.4s ease-out both; }
+.angel-motes-late { animation-delay: 2.2s; }
+.angel-mote {
+  position: absolute; border-radius: 9999px; background: #fde68a;
+  box-shadow: 0 0 6px rgba(253, 230, 138, 0.8); opacity: 0.2;
+  animation-name: angel-mote; animation-timing-function: ease-in-out; animation-iteration-count: infinite;
+}
+@keyframes angel-halo { 0% { opacity: 0 } 25% { opacity: 1 } 100% { opacity: 0.25 } }
+@keyframes angel-ray {
+  0% { opacity: 0; transform: translate3d(0, -35%, 0) rotate(var(--r)) scaleY(0.6) }
+  30% { opacity: 0.6 }
+  100% { opacity: 0; transform: translate3d(0, 5%, 0) rotate(var(--r)) scaleY(1) }
+}
+@keyframes angel-fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) }
+  12% { opacity: 0.95 }
+  75% { opacity: 0.75 }
+  100% { opacity: 0; transform: translate3d(var(--drift), var(--angel-fall, 600px), 0) rotate(var(--rot)) }
+}
+@keyframes angel-mote {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.12 }
+  50% { transform: translate3d(6px, -16px, 0); opacity: 0.55 }
+}
+@keyframes angel-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) {
+  .angel-layer *, .angel-layer { animation: none !important; }
+}

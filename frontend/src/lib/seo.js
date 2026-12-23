@@ -10,6 +10,11 @@ const PAGES = {
     title: "Start Your Project | iammasterheavenly — Web Apps, WhatsApp Bots & Business Systems",
     description: "Tell us what you need in 60 seconds: website, web or mobile app, WhatsApp/AI bot or custom business system. Quotes in ZAR from Brakpan, Gauteng.",
   },
+  "/verify-prep": {
+    title: "Verification checklist | iammasterheavenly",
+    description: "Private launch and Google Business Profile verification checklist.",
+    robots: "noindex, nofollow",
+  },
 };
 
 function setMeta(selector, attr, value) {
@@ -35,4 +40,5 @@ export function applyPageSeo(path) {
     setMeta('meta[property="og:title"]', "content", page.title);
     setMeta('meta[property="og:description"]', "content", page.description);
   }
+  setMeta('meta[name="robots"]', "content", page?.robots || "index, follow");
 }
