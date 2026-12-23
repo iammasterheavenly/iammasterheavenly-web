@@ -17,6 +17,10 @@ export default function Footer() {
           <p className="mt-3 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-gold/30 bg-gold/5 px-3 py-1.5 text-xs font-semibold text-gold">
             <span aria-hidden="true">✓</span> Registered with CIPC (South Africa)
             <span className="text-zinc-500" aria-hidden="true">|</span>
+            <span title="CIPC EME B-BBEE certificate, 135% procurement recognition, valid to 6 September 2027">
+              <span aria-hidden="true">✓</span> B-BBEE Level 1 Contributor
+            </span>
+            <span className="text-zinc-500" aria-hidden="true">|</span>
             <span className="text-zinc-300">{COMPANY.serviceArea.join(" • ")}</span>
           </p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
