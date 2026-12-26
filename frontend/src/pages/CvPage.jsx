@@ -312,7 +312,7 @@ export default function CvPage() {
       </Section>
 
       <p className="mt-6 text-center text-xs text-zinc-500 print:hidden">
-        <a href="/#portfolio" className="hover:text-gold">See the portfolio →</a>
+        <a href="/showcase" className="hover:text-gold">See the portfolio →</a>
       </p>
     </div>
   );

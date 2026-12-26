@@ -120,7 +120,7 @@ export const SERVICES = {
       ["Get custom features", "Need something specific for your shop or a group of shops? We can build it."],
     ],
     cta: { label: "Open TraceSA", href: "/tracesa/" },
-    related: { label: "Read the TraceSA case study", href: "/#case-studies" },
+    related: { label: "Read the TraceSA case study", href: "/showcase#tracesa" },
     faqs: [
       ["What is the best stock system for a spaza shop?", "One that works on a phone, keeps working without power or data, and is simple enough to use every day. TraceSA was built for exactly that, with expiry tracking and a credit book included."],
       ["Does it work without internet?", "Yes. TraceSA is offline-first: you can keep counting and selling during load-shedding or with no data, and it syncs when you're back online."],

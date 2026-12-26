@@ -199,8 +199,8 @@ function ChatWidget() {
 
 export default function AIAssistants() {
   return (
-    <div className="grid gap-8 lg:grid-cols-2">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
         {CHANNELS.map((c) => {
           const live = Boolean(c.handle);
           return (

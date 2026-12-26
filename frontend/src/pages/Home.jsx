@@ -2,13 +2,13 @@ import FuelCalculator from "../components/FuelCalculator.jsx";
 import ToolsSuite from "../components/ToolsSuite.jsx";
 import DailyScripture from "../components/DailyScripture.jsx";
 import AIAssistants from "../components/AIAssistants.jsx";
-import Portfolio from "../components/Portfolio.jsx";
+import HeroVisual from "../components/HeroVisual.jsx";
+import Showcase from "../components/Showcase.jsx";
 import TradingRobots from "../components/TradingRobots.jsx";
 import VirtualAssistant from "../components/VirtualAssistant.jsx";
 import HireMe from "../components/HireMe.jsx";
 import Pricing from "../components/Pricing.jsx";
 import WhatsAppWedge from "../components/WhatsAppWedge.jsx";
-import CaseStudies from "../components/CaseStudies.jsx";
 import ReferAndEarn from "../components/ReferAndEarn.jsx";
 import AngelDescentReveal from "../components/AngelDescentReveal.jsx";
 import { COMMISSION, DISCOUNT, discounted, pct, rand } from "../lib/offers.js";
@@ -31,6 +31,13 @@ const PILLARS = [
     blurb: "CRMs, quoting and invoicing, staff portals and stock systems that keep working through load-shedding and patchy data.",
     points: ["Multi-role, audit-ready", "POPIA-minded security", "PDF & Excel exports"],
   },
+];
+
+const STEPS = [
+  ["Tell us what you need", "Use the 60-second form, WhatsApp or email. We agree on a written scope and a quote in Rands."],
+  ["See it early", "You get working screens to look at as we build, so changes happen before they become expensive."],
+  ["Test it", "Key features are tested, and you try it with the people who will use it."],
+  ["Launch and support", "We put it live and hand it over. Monthly care is optional."],
 ];
 
 const PUBLICATIONS = [
@@ -91,35 +98,36 @@ export default function Home() {
               {COMPANY.name} · Enterprise No. {COMPANY.enterpriseNo}
             </p>
           </div>
-          <div className="flex items-start gap-3 sm:gap-6">
-            <img src="/brand/hero-mark.svg" alt="" aria-hidden="true" width="524" height="524"
-              className="mt-1 h-11 w-11 shrink-0 select-none drop-shadow-[0_6px_18px_rgba(212,175,55,0.25)] sm:h-24 sm:w-24 lg:h-28 lg:w-28" />
-            <div className="min-w-0">
-              <h1 className="max-w-4xl text-[clamp(1.75rem,6.5vw,3.75rem)] font-black leading-[1.08] text-white">
-                Custom software, mobile apps &amp; <span className="text-gold">24/7 WhatsApp AI</span> for South African businesses
-              </h1>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold-gloss sm:text-sm">iammasterheavenly — For your heavenly solutions</p>
-            </div>
-          </div>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-300">
-            We design and build the systems that win you customers and save you hours: <span className="font-semibold text-white">custom web &amp; mobile apps</span>,{" "}
-            <span className="font-semibold text-white">WhatsApp &amp; Telegram AI assistants</span> that sell and book around the clock, and{" "}
-            <span className="font-semibold text-white">business systems</span> — CRMs and offline-first inventory that survive load-shedding.
-            Transparent Rand pricing, rapid delivery, one accountable developer:{" "}
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+          <div className="min-w-0">
+          <h1 className="text-[clamp(2rem,8vw,3.4rem)] font-black leading-[1.08] text-white">
+            Custom software, mobile apps &amp; <span className="text-gold">24/7 WhatsApp AI</span> for South African businesses
+          </h1>
+          <p className="mt-4 flex items-center gap-3 text-sm font-semibold text-gold-gloss">
+            <img src="/brand/hero-mark.svg" alt="" aria-hidden="true" width="32" height="32" className="h-8 w-8 shrink-0" />
+            <span>For your heavenly solutions</span>
+          </p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-300">
+            We build websites, apps, WhatsApp assistants and business systems that keep working through load-shedding. You get
+            clear Rand prices and one accountable developer:{" "}
             <a href="/founder" className="font-semibold text-white underline decoration-gold/60 underline-offset-4 hover:text-gold">Master</a>.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="/start-project" className="rounded-lg bg-gold px-6 py-3 font-semibold text-ink shadow-lg shadow-gold/20 transition hover:bg-gold-dim">
               Start Your Project
             </a>
-            <a href="#ai" className="rounded-lg border border-gold/60 px-6 py-3 font-semibold text-gold transition hover:bg-gold hover:text-ink">
-              Test Live AI Assistant
+            <a href="/showcase" className="rounded-lg border border-gold/60 px-6 py-3 font-semibold text-gold transition hover:bg-gold hover:text-ink">
+              See Our Work
             </a>
           </div>
           <p className="mt-3 text-sm text-zinc-500">
-            Or WhatsApp Master directly:{" "}
+            WhatsApp{" "}
             <a href={whatsappLink("Hi Master, I'd like to talk about a project with iammasterheavenly.")} target="_blank" rel="noopener noreferrer" className="text-zinc-300 hover:text-gold">{WHATSAPP_DISPLAY}</a>
+            {" "}or email <a href={`mailto:${COMPANY.email}`} className="text-zinc-300 hover:text-gold">{COMPANY.email}</a>
           </p>
+          </div>
+          <HeroVisual />
+          </div>
 
           <dl className="mt-12 grid max-w-4xl grid-cols-2 gap-6 border-t border-edge pt-6 sm:grid-cols-4">
             {[
@@ -134,6 +142,19 @@ export default function Home() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* Our work: real products first, before the sales sections. Both old anchors still land here. */}
+      <section id="portfolio" className="scroll-mt-20 border-t border-edge/60 py-16">
+        <div id="case-studies" className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6">
+          <SectionHeading eyebrow="Our work" title="Real products you can open and try">
+            Not mock-ups. Look through the screens, open a live demo, or read how each one was built.
+          </SectionHeading>
+          <Showcase />
+          <a href="/showcase" className="mt-8 inline-block rounded-lg border border-gold/60 px-6 py-3 font-semibold text-gold transition hover:bg-gold hover:text-ink">
+            See the full showcase
+          </a>
         </div>
       </section>
 
@@ -175,16 +196,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Case studies */}
-      <section id="case-studies" className="scroll-mt-20 border-t border-edge/60 py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading eyebrow="Case studies" title="Problems solved, not just pages built">
-            Real systems in production. Client names and private data are kept confidential.
-          </SectionHeading>
-          <CaseStudies />
-        </div>
-      </section>
-
       {/* Pricing */}
       <section id="pricing" className="scroll-mt-20 border-t border-edge/60 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -192,6 +203,22 @@ export default function Home() {
             No surprises: know roughly what you'll spend before we even talk.
           </SectionHeading>
           <Pricing />
+        </div>
+      </section>
+
+      {/* How a project runs (same steps as the service pages) */}
+      <section id="process" className="scroll-mt-20 border-t border-edge/60 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading eyebrow="How it works" title="From first message to launch" />
+          <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map(([title, text], i) => (
+              <li key={title} className="border-t-2 border-gold pt-4">
+                <span className="text-3xl font-black text-gold">{i + 1}</span>
+                <h3 className="mt-2 text-lg font-bold text-white">{title}</h3>
+                <p className="mt-2 leading-relaxed text-zinc-400">{text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -214,17 +241,6 @@ export default function Home() {
             takes bookings and captures leads around the clock.
           </SectionHeading>
           <AIAssistants />
-        </div>
-      </section>
-
-      {/* Portfolio */}
-      <section id="portfolio" className="scroll-mt-20 border-t border-edge/60 py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading eyebrow="Portfolio" title="Apps & platforms we've built">
-            Real products, from idea to launch — mobile apps, web platforms and automation. Each project says who it
-            was built for: iammasterheavenly's own products, or client work done as an intern at E-Africa Telecoms.
-          </SectionHeading>
-          <Portfolio />
         </div>
       </section>
 
@@ -314,6 +330,7 @@ export default function Home() {
               className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
               WhatsApp Master · {WHATSAPP_DISPLAY}
             </a>
+            <a href={`mailto:${COMPANY.email}`} className="rounded-lg border border-edge px-6 py-3 font-semibold text-white transition hover:border-gold hover:text-gold">Email us</a>
           </div>
         </div>
       </section>

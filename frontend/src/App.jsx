@@ -10,6 +10,7 @@ import FxAssistCaseStudy from "./pages/FxAssistCaseStudy.jsx";
 import FounderPage from "./pages/FounderPage.jsx";
 import StartProject from "./pages/StartProject.jsx";
 import VerifyPrep from "./pages/VerifyPrep.jsx";
+import ShowcasePage from "./pages/ShowcasePage.jsx";
 import ServicePage from "./pages/ServicePage.jsx";
 import { SERVICES } from "./content/services.js";
 import { lazy, Suspense, useEffect } from "react";
@@ -57,6 +58,7 @@ export default function App({ path: ssrPath } = {}) {
   const isEafrica = path === "/work/eafrica-crm";
   const isFx = path === "/work/fx-assistant";
   const isStart = path === "/start-project";
+  const isShowcase = path === "/showcase";
   const isVerify = path === "/verify-prep";
   const isService = Boolean(SERVICES[path]);
   const isFounder = path === "/founder" || path.startsWith("/founder/vlog/");
@@ -73,7 +75,7 @@ export default function App({ path: ssrPath } = {}) {
       <div className="print:hidden"><WordOfTheDay /></div>
       <div className="sticky top-0 z-50 print:hidden"><Navbar /></div>
       <main className="flex-1">
-        {isService ? <ServicePage path={path} /> : isVerify ? <VerifyPrep /> : isStart ? <StartProject /> : isCv ? <CvPage /> : isBacf ? <BacfCaseStudy /> : isEafrica ? <EafricaCaseStudy /> : isFx ? <FxAssistCaseStudy /> : isFounder ? <FounderPage slug={vlogSlug} /> : <Home />}
+        {isService ? <ServicePage path={path} /> : isShowcase ? <ShowcasePage /> : isVerify ? <VerifyPrep /> : isStart ? <StartProject /> : isCv ? <CvPage /> : isBacf ? <BacfCaseStudy /> : isEafrica ? <EafricaCaseStudy /> : isFx ? <FxAssistCaseStudy /> : isFounder ? <FounderPage slug={vlogSlug} /> : <Home />}
       </main>
       <div className="print:hidden"><Footer /></div>
     </div>

@@ -69,7 +69,7 @@ export default function Portfolio() {
 
   return (
     <div className="space-y-6">
-      <article className="overflow-hidden rounded-2xl border border-gold/40 bg-panel">
+      <article id="ultimate-connect-details" className="scroll-mt-28 overflow-hidden rounded-2xl border border-gold/40 bg-panel">
         <div className="grid gap-0 lg:grid-cols-[1.1fr_1fr]">
           <div className="p-6 sm:p-8">
             <div className="flex items-center gap-4">
@@ -100,10 +100,6 @@ export default function Portfolio() {
               <a href={UC_URL} target="_blank" rel="noopener noreferrer"
                 className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
                 Open the live app ↗
-              </a>
-              <a href={SPAZA_VERIFY} target="_blank" rel="noopener"
-                className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
-                Verify a product (no login) ↗
               </a>
               <a href={UC_APK_URL} download
                 className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
@@ -267,7 +263,7 @@ export default function Portfolio() {
         </div>
       </article>
 
-      <article className="overflow-hidden rounded-2xl border border-gold/40 bg-panel">
+      <article id="tracesa-details" className="scroll-mt-28 overflow-hidden rounded-2xl border border-gold/40 bg-panel">
         <div className="grid gap-0 lg:grid-cols-[1.1fr_1fr]">
           <div className="p-6 sm:p-8">
             <div className="flex items-center gap-4">
@@ -299,6 +295,10 @@ export default function Portfolio() {
               <a href={SPAZA_URL} target="_blank" rel="noopener"
                 className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-dim">
                 Open the live app ↗
+              </a>
+              <a href={SPAZA_VERIFY} target="_blank" rel="noopener"
+                className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
+                Verify a product (no login) ↗
               </a>
               <a href={SPAZA_GUIDE} download="TraceSA-User-Guide.pdf"
                 className="rounded-lg border border-gold/60 px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">

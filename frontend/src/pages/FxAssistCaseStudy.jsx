@@ -25,7 +25,7 @@ export default function FxAssistCaseStudy() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-      <a href="/#portfolio" className="mt-6 inline-block text-sm text-zinc-400 transition hover:text-gold">← Back to portfolio</a>
+      <a href="/showcase" className="mt-6 inline-block text-sm text-zinc-400 transition hover:text-gold">← Back to our work</a>
 
       <header className="py-10">
         <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold">

@@ -39,7 +39,8 @@ export default function Footer() {
             <li><a href="/#calculator" className="hover:text-gold">Petrol &amp; Trip Calculator</a></li>
             <li><a href="/#tools" className="hover:text-gold">Quote &amp; Savings Calculators</a></li>
             <li><a href="/#scripture" className="hover:text-gold">Scripture of the Day</a></li>
-            <li><a href="/#portfolio" className="hover:text-gold">Portfolio</a></li>
+            <li><a href="/showcase" className="hover:text-gold">Our Work</a></li>
+            <li><a href="/#refer" className="hover:text-gold">Refer &amp; Earn</a></li>
             <li><a href="/#pricing" className="hover:text-gold">Packages &amp; Pricing</a></li>
             <li><a href="/website-design-brakpan" className="hover:text-gold">Website Design in Brakpan</a></li>
             <li><a href="/app-development-ekurhuleni" className="hover:text-gold">App Development in Ekurhuleni</a></li>
@@ -63,7 +64,7 @@ export default function Footer() {
             <li>Private Company — (Pty) Ltd</li>
             <li>Registered in the Republic of South Africa</li>
             <li>Founder &amp; Director: {COMPANY.founder}</li>
-            <li><a href={`mailto:${COMPANY.email}`} className="text-zinc-300 hover:text-gold">{COMPANY.email}</a></li>
+            <li><a href={`mailto:${COMPANY.email}`} className="break-words text-zinc-300 [overflow-wrap:anywhere] hover:text-gold">{COMPANY.email}</a></li>
           </ul>
           <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-zinc-300">Hours (SAST)</p>
           <dl className="mt-3 space-y-1 text-sm text-zinc-400">

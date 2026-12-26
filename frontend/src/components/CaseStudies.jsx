@@ -27,7 +27,7 @@ const CASES = [
     problem: "Local town merchants and community services lack affordable digital storefronts and a central place to be found.",
     solution: "Developed a map-based business directory with merchant profiles (call, WhatsApp, directions, enquiries), owner analytics and admin moderation, as a web app and Android app.",
     impact: "Connects local buyers directly with township and regional businesses on mobile.",
-    href: "/#portfolio",
+    href: "https://iammasterheavenly.github.io/ultimate-connect-web/",
     cta: "Open the live app",
   },
 ];

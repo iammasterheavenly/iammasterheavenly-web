@@ -21,6 +21,12 @@ export const PAGE_META = {
       "Tell us what you need in 60 seconds: website, web or mobile app, WhatsApp/AI bot or custom business system. Quotes in ZAR from Brakpan, Gauteng, with 10% off every package.",
     image: "/og-image.png",
   },
+  "/showcase": {
+    title: "Our Work | Apps, CRMs & Platforms You Can Try | iammasterheavenly",
+    description:
+      "Real software built in Brakpan, South Africa: a business discovery app, offline stock system, CRM and invoicing, member portal and trading software. Open the live demos.",
+    image: "/og-image.png",
+  },
   "/cv": {
     title: `${NAME} | CV · Full-Stack Software & Web Developer`,
     description:
