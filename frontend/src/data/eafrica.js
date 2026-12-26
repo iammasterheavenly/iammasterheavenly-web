@@ -10,7 +10,7 @@ export const EAFRICA = {
   period: "December 2026",
   demoUrl: "https://iammasterheavenly-db01.tail7d31b5.ts.net/",
   summary:
-    "After a staff mailbox was deleted and weeks of business email were lost, management asked for one secure place for the company's daily work. I designed and built E-Africa's internal workspace: staff clock in and out, submit reports and file documents there, and the sales, technical and finance teams run clients, jobs, quotes and invoices from it. Each department sees only its own work, directors see everything with mandatory two-step sign-in, and every action is recorded in an audit log that can't be changed.",
+    "Management asked for one secure place for the company's daily work. I designed and built E-Africa's internal workspace: staff clock in and out, submit reports and file documents there, and the sales, technical and finance teams run clients, jobs, quotes and invoices from it. Each department sees only its own work, directors see everything with mandatory two-step sign-in, and every action is recorded in an audit log that can't be changed.",
   stats: [
     { value: "3", label: "phases shipped in 2 days" },
     { value: "117", label: "automated tests passing" },

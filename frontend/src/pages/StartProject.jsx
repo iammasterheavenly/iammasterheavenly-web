@@ -1,3 +1,4 @@
+import { playSound } from "../lib/sound.js";
 import { useState } from "react";
 import { inputClass, labelClass } from "../lib/api.js";
 import { WHATSAPP_DISPLAY, whatsappLink } from "../lib/company.js";
@@ -81,6 +82,7 @@ export default function StartProject() {
       const data = await res.json();
       setRef(data.ref || "");
       setStatus("done");
+      playSound("success");
     } catch {
       setStatus("failed"); // Render may be asleep or offline: hand the lead over via WhatsApp instead.
     }
@@ -181,7 +183,7 @@ export default function StartProject() {
             </div>
             <label className="mt-4 flex items-start gap-3 text-sm text-zinc-400">
               <input type="checkbox" checked={a.consent} onChange={(e) => set("consent", e.target.checked)} className="mt-1 h-4 w-4 accent-[#d4af37]" />
-              <span>I agree that iammasterheavenly (Pty) Ltd may store these details and contact me on WhatsApp about this project (POPIA). They are never sold or shared.</span>
+              <span>I agree that iammasterheavenly (Pty) Ltd may store these details and contact me on WhatsApp about this project (POPIA). They are never sold. See our <a href="/privacy" target="_blank" className="text-gold underline">privacy policy</a>.</span>
             </label>
             {error && <p className="mt-3 text-sm text-red-400" role="alert">{error}</p>}
             <div className="mt-6 flex flex-wrap items-center gap-3">

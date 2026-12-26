@@ -77,7 +77,7 @@ export const SERVICES = {
     intro:
       "Your customers are already on WhatsApp. An AI assistant from iammasterheavenly answers their questions any time of day, in plain language, using information about your own business: prices, hours, services and policies. It collects the details of people who want to buy or book, and passes them straight to you, so you spend your time on real customers instead of the same questions.",
     benefits: [
-      ["Answers 24/7", "Common questions about prices, hours, location and services get an instant, accurate reply, even at night and on weekends."],
+      ["Answers 24/7", "Common questions about prices, hours, location and services get an instant reply, based on information you approve, even at night and on weekends."],
       ["Captures leads for you", "When someone wants a quote or a booking, the assistant collects their name, number and what they need, and sends it to you."],
       ["Books appointments", "Customers can pick an available time without the back-and-forth."],
       ["Knows your business", "It answers from a knowledge base about your business that we set up together and keep updated, and hands over to a person when it should."],

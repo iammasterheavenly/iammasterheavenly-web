@@ -1,3 +1,4 @@
+import SoundToggle from "./SoundToggle.jsx";
 import { COMPANY, WHATSAPP_DISPLAY, whatsappLink } from "../lib/company.js";
 
 export default function Footer() {
@@ -24,8 +25,8 @@ export default function Footer() {
             <span className="text-zinc-300">{COMPANY.serviceArea.join(" • ")}</span>
           </p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
-            A South African full-stack software and web development studio, remote virtual assistant service, AI assistant and trading robot
-            builder, and faith-inspired digital publisher, founded by Master.
+            A South African full-stack software and web development studio, remote virtual assistant service and AI assistant
+            builder, founded by Master.
           </p>
           <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"
             className="mt-5 inline-flex items-center gap-2 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
@@ -52,7 +53,7 @@ export default function Footer() {
             <li><a href="/#va" className="hover:text-gold">Virtual Assistant</a></li>
             <li><a href="/#trading" className="hover:text-gold">Trading Robots</a></li>
             <li><a href="/#ai" className="hover:text-gold">AI Assistants</a></li>
-            <li><a href="/#ebooks" className="hover:text-gold">E-Books &amp; PDFs</a></li>
+            <li><a href="/privacy" className="hover:text-gold">Privacy Policy</a></li>
           </ul>
         </div>
 
@@ -72,6 +73,7 @@ export default function Footer() {
               <div key={d} className="flex justify-between gap-4"><dt>{d}</dt><dd className="text-zinc-300">{h}</dd></div>
             ))}
           </dl>
+          <SoundToggle label className="mt-5 min-h-11 text-sm" />
           <p className="mt-2 text-xs text-zinc-500">Service-area business: we come to you or work remotely.</p>
         </div>
       </div>

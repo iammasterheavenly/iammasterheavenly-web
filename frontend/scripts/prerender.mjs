@@ -23,7 +23,7 @@ const { render, PAGE_META, SITE_URL, SERVICE_PATHS } = await import(pathToFileUR
 if (!PAGE_META || !SERVICE_PATHS) throw new Error("prerender: page data missing from the server build");
 
 const NOINDEX = new Set(["/verify-prep"]);
-const ROUTES = ["/", "/showcase", "/start-project", "/cv", "/founder", "/work/eafrica-crm", "/work/fx-assistant", "/work/bacf", "/verify-prep", ...SERVICE_PATHS];
+const ROUTES = ["/", "/showcase", "/privacy", "/start-project", "/cv", "/founder", "/work/eafrica-crm", "/work/fx-assistant", "/work/bacf", "/verify-prep", ...SERVICE_PATHS];
 
 const template = await readFile(join(dist, "index.html"), "utf8");
 if (!template.includes('<div id="root"></div>')) throw new Error("prerender: #root not found in dist/index.html");

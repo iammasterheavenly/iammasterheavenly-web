@@ -38,7 +38,7 @@ const SPAZA_DEMO = [
 ];
 
 const SPAZA_FEATURES = [
-  "National traceability: Register, Scan, Record, Verify, Monitor",
+  "Batch tracking: Register, Scan, Record, Verify, Monitor",
   "Public product check: origin, batch expiry and safety recalls",
   "Recalls reach every shop holding the batch, with a one-tap shelf pull",
   "Expiry traffic light (FEFO) and a tamper-evident inspection log",
@@ -271,17 +271,16 @@ export default function Portfolio() {
                 className="h-18 w-18 rounded-2xl" loading="lazy" />
               <div>
                 <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold">
-                  Featured · National Goods Traceability
+                  Featured · Stock &amp; Batch Tracking
                 </span>
                 <h3 className="mt-2 text-2xl font-extrabold text-white">TraceSA</h3>
                 <p className="text-sm text-zinc-400">Register · Scan · Record · Verify · Monitor (formerly Spaza Stock)</p>
               </div>
             </div>
             <p className="mt-5 leading-relaxed text-zinc-300">
-              Government- and customs-ready goods traceability for South Africa, from manufacturer and importer to the
-              spaza shelf and the shopper. It grew out of an offline-first stock, till and multi-shop app for spaza shops:
-              everything still works on an ordinary phone without signal, and now every batch can be verified, recalled
-              and tracked, with regulators seeing only anonymised totals (POPIA).
+              A stock, till and multi-shop app for spaza shops that works on an ordinary phone without signal. It is
+              designed to follow a product from the manufacturer or importer to the shelf, so a batch can be checked,
+              tracked and recalled. TraceSA is our own product and is not a government system.
             </p>
             <ul className="mt-5 grid gap-2 text-sm text-zinc-300 sm:grid-cols-2">
               {SPAZA_FEATURES.map((f) => (

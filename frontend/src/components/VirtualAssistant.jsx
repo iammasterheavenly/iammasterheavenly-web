@@ -12,8 +12,8 @@ const SERVICES = [
 
 const STEPS = [
   ["Intro call", "We talk through your businesses, tools and the tasks you want off your plate."],
-  ["Set up access", "You share the inbox, calendar and workspace access you're comfortable with — confidentiality guaranteed."],
-  ["Daily support", "I work during your business hours (South Africa is only 1–2 hours ahead of the UK) and report back."],
+  ["Set up access", "You share the inbox, calendar and workspace access you're comfortable with, and it stays confidential."],
+  ["Daily support", "We agree on the hours up front (South Africa is only 1–2 hours ahead of the UK) and I report back."],
   ["Review & grow", "We review weekly and add more tasks or businesses as you need."],
 ];
 
@@ -58,8 +58,8 @@ export default function VirtualAssistant() {
           <h3 className="mt-3 text-2xl font-extrabold text-white">Run several businesses without drowning in admin</h3>
           <p className="mt-3 leading-relaxed text-zinc-300">
             Whether you're in South Africa, the UK or anywhere else, a remote assistant keeps your inbox under control,
-            your diary organised and every business's to-do list visible in one shared workspace. Available part-time,
-            full-time or per project.
+            your diary organised and every business's to-do list visible in one shared workspace. Available part-time
+            or per project.
           </p>
           <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-zinc-500">Tools I work with</p>
           <div className="mt-2 flex flex-wrap gap-2">

@@ -11,11 +11,13 @@ import FounderPage from "./pages/FounderPage.jsx";
 import StartProject from "./pages/StartProject.jsx";
 import VerifyPrep from "./pages/VerifyPrep.jsx";
 import ShowcasePage from "./pages/ShowcasePage.jsx";
+import PrivacyPage from "./pages/PrivacyPage.jsx";
 import ServicePage from "./pages/ServicePage.jsx";
 import { SERVICES } from "./content/services.js";
 import { lazy, Suspense, useEffect } from "react";
 import { installLinkTracking, trackPageView } from "./lib/analytics.js";
 import { applyPageSeo } from "./lib/seo.js";
+import { installSounds } from "./lib/sound.js";
 import { captureReferral } from "./lib/referral.js";
 
 // Loaded only when /founder-portal is opened, so visitors never download the portal code.
@@ -36,6 +38,9 @@ export default function App({ path: ssrPath } = {}) {
     captureReferral();
     return installLinkTracking();
   }, [isPortal, path]);
+
+  // Soft click sounds on buttons and features (muted from the menu or footer).
+  useEffect(() => (isPortal ? undefined : installSounds()), [isPortal]);
 
   // Private, mobile-first founder portal: full-screen, without the public site chrome.
   if (isPortal) {
@@ -59,6 +64,7 @@ export default function App({ path: ssrPath } = {}) {
   const isFx = path === "/work/fx-assistant";
   const isStart = path === "/start-project";
   const isShowcase = path === "/showcase";
+  const isPrivacy = path === "/privacy";
   const isVerify = path === "/verify-prep";
   const isService = Boolean(SERVICES[path]);
   const isFounder = path === "/founder" || path.startsWith("/founder/vlog/");
@@ -75,7 +81,7 @@ export default function App({ path: ssrPath } = {}) {
       <div className="print:hidden"><WordOfTheDay /></div>
       <div className="sticky top-0 z-50 print:hidden"><Navbar /></div>
       <main className="flex-1">
-        {isService ? <ServicePage path={path} /> : isShowcase ? <ShowcasePage /> : isVerify ? <VerifyPrep /> : isStart ? <StartProject /> : isCv ? <CvPage /> : isBacf ? <BacfCaseStudy /> : isEafrica ? <EafricaCaseStudy /> : isFx ? <FxAssistCaseStudy /> : isFounder ? <FounderPage slug={vlogSlug} /> : <Home />}
+        {isService ? <ServicePage path={path} /> : isShowcase ? <ShowcasePage /> : isPrivacy ? <PrivacyPage /> : isVerify ? <VerifyPrep /> : isStart ? <StartProject /> : isCv ? <CvPage /> : isBacf ? <BacfCaseStudy /> : isEafrica ? <EafricaCaseStudy /> : isFx ? <FxAssistCaseStudy /> : isFounder ? <FounderPage slug={vlogSlug} /> : <Home />}
       </main>
       <div className="print:hidden"><Footer /></div>
     </div>

@@ -1,3 +1,4 @@
+import { playSound } from "../lib/sound.js";
 import { useEffect, useRef, useState } from "react";
 import { trackFeature } from "../lib/analytics.js";
 import { API_URL } from "../lib/api.js";
@@ -49,7 +50,7 @@ const CHANNELS = [
 
 const GREETING = {
   role: "assistant",
-  content: "Hi! 👋 I'm the iammasterheavenly assistant. Ask me about websites, AI chatbots, our calculators or e-books — or tap \"WhatsApp Master\" to talk to Master directly.",
+  content: "Hi! 👋 I'm the iammasterheavenly assistant. Ask me about websites, AI chatbots or our calculators — or tap \"WhatsApp Master\" to talk to Master directly.",
 };
 
 const SUGGESTIONS = [
@@ -95,6 +96,7 @@ function ChatWidget() {
       if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
       setMode(data.mode);
       setMessages((m) => [...m, { role: "assistant", content: data.reply }]);
+      playSound("select");
     } catch (err) {
       setMode("offline");
       const msg = String(err?.message || "");
@@ -193,6 +195,9 @@ function ChatWidget() {
           Send
         </button>
       </form>
+      <p className="px-4 pb-3 text-xs text-zinc-400">
+        AI can make mistakes. Don't share ID, bank or password details. <a href="/privacy#collect" className="text-gold underline">Privacy</a>
+      </p>
     </div>
   );
 }

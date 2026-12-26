@@ -58,7 +58,7 @@ The code is public for viewing only; copying, embedding or commercial use needs 
 - Commit and push — Cloudflare rebuilds the site in about two minutes.
 
 Website for **iammasterheavenly (Pty) Ltd**, a South African **full-stack software &
-web development studio**, **AI assistant builder** and **faith-inspired digital publisher**.
+web development studio** and **AI assistant builder**.
 
 | Part | Stack | Deploys to |
 | --- | --- | --- |
@@ -74,7 +74,6 @@ No WordPress or CMS.
 - **Scripture of the Day** — 35 KJV verses on success, purpose, strength and the goodness of God, with a reflection, Copy Verse and Share on WhatsApp. Rotates at midnight SA time via `GET /api/scripture/today`; the page shows the same verse instantly from a local copy.
 - **Full-Stack Web Apps & Calculators showcase**.
 - **AI Assistants Hub** — WhatsApp, Telegram, Messenger and Instagram cards (Live / Coming soon from env vars) and a live web chat widget wired to `POST /api/chat`.
-- **Digital E-Books & PDFs** — upcoming faith-inspired publications.
 
 ```
 .
@@ -249,7 +248,6 @@ Add the final Pages URL (and any custom domain) to `ALLOWED_ORIGINS` on Render.
   `backend/data/sa_vehicles.json` and copy it to `frontend/src/data/sa_vehicles.json` (used instantly while the
   API wakes up). Electric vehicles are excluded. Users can adjust the consumption after picking a vehicle.
 - **Scripture list:** edit `backend/data/scriptures.json`, then copy it to `frontend/src/data/scriptures.json` so both pick the same verse each day.
-- **E-books:** edit `PUBLICATIONS` in `frontend/src/pages/Home.jsx`.
 - **Scripture scribble-board background:** edit `frontend/src/data/backdropVerses.js` (~160 KJV verses in six
   themes: protection, equipping, encouragement, God's promises, God's glory, the Holy Spirit). Fonts, sizes,
   tilts and shades are assigned automatically in `ScriptureBackdrop.jsx`; the list repeats down the page

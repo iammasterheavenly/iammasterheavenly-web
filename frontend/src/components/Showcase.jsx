@@ -1,3 +1,4 @@
+import { playSound } from "../lib/sound.js";
 import { useEffect, useRef, useState } from "react";
 import { FILTERS, SHOWCASE } from "../data/showcase.js";
 
@@ -43,6 +44,7 @@ function Preview({ project }) {
 function ShotViewer({ project, onClose }) {
   const ref = useRef(null);
   const [i, setI] = useState(0);
+  const [touring, setTouring] = useState(false);
   const count = project.shots.length;
   const shot = project.shots[i];
   const go = (step) => setI((n) => (n + step + count) % count);
@@ -54,23 +56,35 @@ function ShotViewer({ project, onClose }) {
     return () => { document.body.style.overflow = ""; };
   }, []);
 
+  // "Play tour" moves on by itself; any manual step stops it.
+  useEffect(() => {
+    if (!touring) return;
+    const t = setTimeout(() => { if (i === count - 1) setTouring(false); else { setI(i + 1); playSound("next"); } }, 3500);
+    return () => clearTimeout(t);
+  }, [touring, i, count]);
+  const step = (n) => { setTouring(false); go(n); playSound("next"); };
+
   const arrow = "grid h-11 w-11 shrink-0 place-items-center rounded-full border border-edge bg-ink text-xl text-white transition hover:border-gold hover:text-gold";
   return (
-    <dialog ref={ref} onClose={onClose} aria-label={`${project.name} screenshots`}
+    <dialog ref={ref} onClose={() => { playSound("close"); onClose(); }} aria-label={`${project.name} screenshots`}
       onClick={(e) => { if (e.target === ref.current) ref.current.close(); }}
-      onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}
+      onKeyDown={(e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); }}
       className="m-auto w-[min(68rem,94vw)] max-w-none rounded-2xl border border-edge bg-panel p-4 text-white backdrop:bg-black/85 sm:p-6">
       <div className="flex items-center justify-between gap-4">
         <p className="font-bold">{project.name} <span className="ml-2 text-sm font-normal text-zinc-400">{i + 1} of {count}</span></p>
-        <button type="button" onClick={() => ref.current.close()} className="rounded-lg border border-edge px-4 py-2.5 text-sm font-semibold hover:border-gold hover:text-gold">Close</button>
+        <div className="flex gap-2">
+        <button type="button" data-sound="select" onClick={() => { if (!touring && i === count - 1) setI(0); setTouring(!touring); }}
+          className="rounded-lg bg-gold px-4 py-2.5 text-sm font-bold text-ink">{touring ? "Pause" : "Play tour"}</button>
+        <button type="button" data-sound="none" onClick={() => ref.current.close()} className="rounded-lg border border-edge px-4 py-2.5 text-sm font-semibold hover:border-gold hover:text-gold">Close</button>
+        </div>
       </div>
       <div className="mt-4 grid h-[62vh] place-items-center">
         <img key={shot.src} src={shot.src} alt={shot.caption} className="max-h-[62vh] max-w-full rounded-lg object-contain" />
       </div>
       <div className="mt-4 flex items-center justify-between gap-4">
-        <button type="button" onClick={() => go(-1)} aria-label="Previous screenshot" className={arrow}>‹</button>
+        <button type="button" data-sound="none" onClick={() => step(-1)} aria-label="Previous screenshot" className={arrow}>‹</button>
         <p className="text-center text-sm text-zinc-300" aria-live="polite">{shot.caption}</p>
-        <button type="button" onClick={() => go(1)} aria-label="Next screenshot" className={arrow}>›</button>
+        <button type="button" data-sound="none" onClick={() => step(1)} aria-label="Next screenshot" className={arrow}>›</button>
       </div>
     </dialog>
   );
@@ -87,7 +101,7 @@ export default function Showcase({ filters = false }) {
       {filters && (
         <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
           {FILTERS.map((f) => (
-            <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}
+            <button key={f} type="button" data-sound="select" aria-pressed={filter === f} onClick={() => setFilter(f)}
               className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition ${filter === f ? "border-gold bg-gold text-ink" : "border-edge bg-panel text-zinc-300 hover:border-gold hover:text-gold"}`}>
               {f}
             </button>
@@ -99,7 +113,7 @@ export default function Showcase({ filters = false }) {
         {items.map((p, i) => (
           <article key={p.id} id={filters ? p.id : undefined}
             className={`group flex scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-edge bg-panel transition hover:border-gold/60 ${filter === "All" && i > 1 ? "lg:col-span-2" : "lg:col-span-3"} ${filter === "All" && i === 4 ? "md:col-span-2" : ""}`}>
-            <button type="button" onClick={() => setOpen(p)} aria-label={`View ${p.name} screenshots`}
+            <button type="button" data-sound="open" onClick={() => setOpen(p)} aria-label={`View ${p.name} screenshots`}
               className="relative block h-64 w-full overflow-hidden border-b border-edge bg-gradient-to-br from-zinc-700/60 via-zinc-800/60 to-ink text-left">
               <Preview project={p} />
               <span className="absolute bottom-3 right-3 rounded-lg border border-zinc-600 bg-ink px-3 py-1.5 text-xs font-semibold text-white">

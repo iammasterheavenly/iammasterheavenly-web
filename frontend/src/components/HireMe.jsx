@@ -41,7 +41,7 @@ export default function HireMe() {
           <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">Hire me: {PROFILE.name}</h2>
           <p className="mt-3 max-w-2xl text-zinc-400">
             Full-stack developer (React, Node.js, Python, PostgreSQL) currently interning at E-Africa Telecoms.
-            These three systems are live or in daily use. Each case study shows what I built, how, and the results.
+            Each case study shows what I built, how I built it and who it was for.
           </p>
         </div>
 

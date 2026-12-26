@@ -29,7 +29,7 @@ const PILLARS = [
   {
     title: "Business Systems: CRMs & Offline-First Inventory",
     blurb: "CRMs, quoting and invoicing, staff portals and stock systems that keep working through load-shedding and patchy data.",
-    points: ["Multi-role, audit-ready", "POPIA-minded security", "PDF & Excel exports"],
+    points: ["Separate access for each role", "POPIA-minded security", "PDF & Excel exports"],
   },
 ];
 
@@ -38,37 +38,6 @@ const STEPS = [
   ["See it early", "You get working screens to look at as we build, so changes happen before they become expensive."],
   ["Test it", "Key features are tested, and you try it with the people who will use it."],
   ["Launch and support", "We put it live and hand it over. Monthly care is optional."],
-];
-
-const PUBLICATIONS = [
-  {
-    type: "E-Book",
-    title: "Rooted for Success",
-    blurb: "31 days of scripture and practical steps for building your work and purpose on solid ground.",
-    accent: "from-gold/40 to-gold/5",
-    icon: "📖",
-  },
-  {
-    type: "E-Book",
-    title: "Faith at Work",
-    blurb: "Encouragement for entrepreneurs and professionals on diligence, excellence and integrity.",
-    accent: "from-violet/40 to-violet/5",
-    icon: "✝",
-  },
-  {
-    type: "PDF",
-    title: "Daily Strength Scripture Cards",
-    blurb: "Printable verse cards on strength, purpose and the goodness of God for your desk or fridge.",
-    accent: "from-sky-500/40 to-sky-500/5",
-    icon: "🕊",
-  },
-  {
-    type: "PDF",
-    title: "Freelancer's Quote & Budget Kit",
-    blurb: "Printable templates for quoting, VAT, deposits and monthly budgeting in Rands.",
-    accent: "from-emerald-500/40 to-emerald-500/5",
-    icon: "🧾",
-  },
 ];
 
 function SectionHeading({ eyebrow, title, children }) {
@@ -266,26 +235,6 @@ export default function Home() {
             <h3 className="mb-4 text-2xl font-bold text-white">Developer &amp; money calculators</h3>
             <ToolsSuite />
           </div>
-          <div id="ebooks" className="mt-14 scroll-mt-20">
-            <h3 className="text-2xl font-bold text-white">Digital e-books &amp; PDFs</h3>
-            <p className="mb-6 mt-2 text-zinc-400">Faith-inspired reading and practical printables. Coming soon.</p>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {PUBLICATIONS.map((item) => (
-                <article key={item.title}
-                  className="group overflow-hidden rounded-2xl border border-edge bg-panel transition hover:-translate-y-1 hover:border-gold/60">
-                  <div className={`grid aspect-[4/3] place-items-center bg-gradient-to-br ${item.accent}`}>
-                    <span className="text-6xl opacity-80 transition group-hover:scale-110" aria-hidden="true">{item.icon}</span>
-                  </div>
-                  <div className="p-5">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-gold">{item.type}</span>
-                    <h4 className="mt-1 text-lg font-bold text-white">{item.title}</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.blurb}</p>
-                    <span className="mt-4 inline-block rounded-full border border-edge px-3 py-1 text-xs text-zinc-400">Coming soon</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -303,7 +252,7 @@ export default function Home() {
       <section id="trading" className="scroll-mt-20 border-t border-edge/60 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading eyebrow="Trading Robots" title="Automate your trading strategy">
-            Custom trading robots designed for your trading style — or buy one of our ready-made robots.
+            Custom software built around your own trading rules and risk limits.
           </SectionHeading>
           <TradingRobots />
         </div>

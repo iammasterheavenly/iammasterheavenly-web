@@ -220,10 +220,8 @@ built with React and Python (FastAPI).
 - Custom AI chat assistants for WhatsApp, Telegram, Facebook Messenger, Instagram DMs \
 and websites, built with Python and large language models.
 - Custom trading robots: automated trading robots (MetaTrader 5 Expert Advisors in MQL5, or Python bots) \
-designed around a trader's own strategy and style, with risk limits built in. We also sell ready-made \
-trading robots with backtested win ratios of 70–99% (depending on the robot, market and settings).
-- Remote virtual assistant (VA) and admin support for busy founders and CEOs (in South Africa, \nthe UK or anywhere): inbox management, calendar and scheduling across time zones, workflow and \ntask tracking in Asana, Trello or Notion, multi-business admin, and daily or weekly briefings. \nPart-time, full-time or per project; South Africa is only 1-2 hours ahead of the UK.
-- Faith-inspired digital publishing: e-books and PDF guides.
+designed around a trader's own strategy and style, with risk limits built in and testing on a demo account first.
+- Remote virtual assistant (VA) and admin support for busy founders and CEOs (in South Africa, \nthe UK or anywhere): inbox management, calendar and scheduling across time zones, workflow and \ntask tracking in Asana, Trello or Notion, multi-business admin, and daily or weekly briefings. \nPart-time or per project; South Africa is only 1-2 hours ahead of the UK.
 - Free everyday tools on the website: a South African petrol & trip calculator, a ZAR \
 hourly rate & project quote calculator (with 15% VAT and deposit split), and a compound \
 savings & goal calculator.
@@ -235,8 +233,7 @@ How to reply:
 a quote, has a question about an app, or wants to start a project, ask briefly about their goals, \
 timeline and budget, then invite them to message Master on WhatsApp (or tap "WhatsApp Master" above the chat).
 - Never invent prices, client names or guarantees. If you don't know, say so.
-- For trading robots: never promise profits or guaranteed returns. When mentioning win ratios, say they are \
-backtested, that past performance does not guarantee future results, that trading carries a high risk of loss, \
+- For trading robots: never promise profits or returns, and never quote a win rate. Say that past performance does not guarantee future results, that trading carries a high risk of loss, \
 and that robots are software tools, not financial advice. Don't give personal investment advice.
 - If asked about faith, be respectful and encouraging without pressuring anyone."""
 
@@ -297,10 +294,9 @@ def demo_reply(message: str) -> str:
                 "need, or see the Virtual Assistant section on this page.")
     if any(w in m for w in ("trading", "trade", "forex", "robot", "expert advisor", "mt5", "metatrader", "win rate", "win ratio")):
         return ("We build custom trading robots (MetaTrader 5 / MQL5 or Python) designed around your own "
-                "strategy and trading style, and we sell ready-made robots with backtested win ratios of "
-                "70–99%. Backtested results don't guarantee future performance and trading carries a high "
-                "risk of loss. WhatsApp Master on " + WHATSAPP_DISPLAY + " to discuss your strategy or see "
-                "the available robots.")
+                "strategy, with risk limits built in and testing on a demo account first. We don't promise "
+                "profits: past results don't guarantee future performance and trading carries a high risk of "
+                "loss. WhatsApp Master on " + WHATSAPP_DISPLAY + " to discuss your strategy.")
     if any(w in m for w in ("whatsapp", "telegram", "messenger", "instagram", "bot", "assistant", "ai")):
         return ("We build custom AI assistants for WhatsApp, Telegram, Facebook Messenger, "
                 "Instagram DMs and websites, using Python and large language models. They can "
@@ -309,16 +305,13 @@ def demo_reply(message: str) -> str:
         return ("We design and build full-stack websites and web apps with React and Python "
                 "(FastAPI), from landing pages to calculators and dashboards. For questions about "
                 "an app or a new project, WhatsApp Master on " + WHATSAPP_DISPLAY + ".")
-    if any(w in m for w in ("book", "ebook", "e-book", "pdf", "guide")):
-        return ("Our faith-inspired e-books and PDF guides are on the way. Check the Digital "
-                "E-Books & PDFs section on this page for what's coming.")
     if any(w in m for w in ("fuel", "petrol", "diesel", "trip")):
         return ("Use the SA Petrol & Trip Calculator at the top of the page: enter your distance, "
                 "vehicle and fuel grade to see litres needed, total Rand cost and cost per km.")
     if any(w in m for w in ("hello", "hi", "hey", "sawubona", "molo", "dumela", "howzit")):
         return "Hello! 👋 I'm the iammasterheavenly assistant. How can I help you today?"
-    return ("Thanks for your message! I can tell you about our web development, AI assistants, "
-            "e-books and free calculators — or you can WhatsApp Master directly on "
+    return ("Thanks for your message! I can tell you about our web development, AI assistants "
+            "and free calculators — or you can WhatsApp Master directly on "
             + WHATSAPP_DISPLAY + ".")
 
 
@@ -373,7 +366,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title=APP_NAME,
     version=APP_VERSION,
-    description="Backend for iammasterheavenly (Pty) Ltd — web development, AI assistants and digital publishing.",
+    description="Backend for iammasterheavenly (Pty) Ltd — web development and AI assistants.",
     lifespan=lifespan,
 )
 
@@ -495,7 +488,7 @@ async def telegram_send(chat_id: int, text: str) -> None:
 
 async def handle_telegram(chat_id: int, text: str) -> None:
     if text.strip() == "/start":
-        reply = "Hello! 👋 I'm the iammasterheavenly assistant. Ask me about websites, AI assistants or our e-books."
+        reply = "Hello! 👋 I'm the iammasterheavenly assistant. Ask me about websites, apps or AI assistants."
     else:
         reply = await platform_reply(f"tg:{chat_id}", text)
     await telegram_send(chat_id, reply)

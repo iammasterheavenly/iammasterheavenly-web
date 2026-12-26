@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SoundToggle from "./SoundToggle.jsx";
 import { COMPANY } from "../lib/company.js";
 
 // "/#…" so the links also work from the /cv and /founder pages.
@@ -46,6 +47,7 @@ export default function Navbar() {
               Start Your Project
             </a>
           </li>
+          <li className="flex"><SoundToggle className="p-1" /></li>
         </ul>
 
         {/* The fuel calculator brings in most visitors, so it stays one tap away on phones too. */}
@@ -58,6 +60,7 @@ export default function Navbar() {
           type="button"
           className="rounded-md border border-edge p-2 text-zinc-300"
           aria-label="Toggle menu"
+          data-sound={open ? "close" : "open"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
@@ -91,6 +94,7 @@ export default function Navbar() {
               Start Your Project
             </a>
           </li>
+          <li><SoundToggle label className="min-h-11 w-full px-3" /></li>
         </ul>
       )}
     </header>

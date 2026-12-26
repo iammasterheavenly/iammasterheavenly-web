@@ -1,3 +1,4 @@
+import { playSound } from "../lib/sound.js";
 import { useState } from "react";
 import { inputClass, labelClass } from "../lib/api.js";
 import { whatsappLink } from "../lib/company.js";
@@ -37,6 +38,7 @@ export default function ReferAndEarn() {
       if (!res.ok) throw new Error(String(res.status));
       setCode((await res.json()).code);
       setState("done");
+      playSound("success");
     } catch {
       setState("failed");
     }
@@ -114,7 +116,7 @@ export default function ReferAndEarn() {
               <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={f.website} onChange={(e) => set("website", e.target.value)} />
               <label className="flex items-start gap-3 text-sm text-zinc-400">
                 <input type="checkbox" checked={f.consent} onChange={(e) => set("consent", e.target.checked)} className="mt-1 h-4 w-4 accent-[#d4af37]" />
-                <span>I agree to the referral terms, and that iammasterheavenly (Pty) Ltd may store my details and contact me on WhatsApp about my referrals and commission (POPIA).</span>
+                <span>I agree to the referral terms, and that iammasterheavenly (Pty) Ltd may store my details and contact me on WhatsApp about my referrals and commission (POPIA). See our <a href="/privacy" target="_blank" className="text-gold underline">privacy policy</a>.</span>
               </label>
             </div>
             {error && <p className="mt-3 text-sm text-red-400" role="alert">{error}</p>}

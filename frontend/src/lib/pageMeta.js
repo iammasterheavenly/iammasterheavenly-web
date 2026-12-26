@@ -27,6 +27,11 @@ export const PAGE_META = {
       "Real software built in Brakpan, South Africa: a business discovery app, offline stock system, CRM and invoicing, member portal and trading software. Open the live demos.",
     image: "/og-image.png",
   },
+  "/privacy": {
+    title: "Privacy Policy | iammasterheavenly",
+    description: "What personal information iammasterheavenly (Pty) Ltd collects, why, who handles it and your rights under POPIA.",
+    image: "/og-image.png",
+  },
   "/cv": {
     title: `${NAME} | CV · Full-Stack Software & Web Developer`,
     description:
