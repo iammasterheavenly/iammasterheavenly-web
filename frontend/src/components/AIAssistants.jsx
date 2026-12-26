@@ -5,7 +5,7 @@ import { API_URL } from "../lib/api.js";
 import { WHATSAPP_NUMBER, whatsappLink } from "../lib/company.js";
 
 // Launch links come from environment variables so you can switch each channel
-// "live" without touching code. Leave a variable empty to show "Coming soon".
+// "live" without touching code. Leave a variable empty to show "Get a quote" instead.
 const env = import.meta.env;
 
 const CHANNELS = [
@@ -216,23 +216,18 @@ export default function AIAssistants() {
                     <path d={c.icon} fillRule="evenodd" />
                   </svg>
                 </span>
-                <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider ${
-                  live ? "bg-emerald-500/15 text-emerald-300" : "bg-amber-500/15 text-amber-300"
-                }`}>
-                  {live ? "● Live" : "Coming soon"}
-                </span>
               </div>
               <h3 className="mt-4 font-bold text-white">{c.name}</h3>
               <p className="mt-1 flex-1 text-sm leading-relaxed text-zinc-400">{c.desc}</p>
               {live ? (
                 <a href={c.href(c.handle)} target="_blank" rel="noopener noreferrer"
                   className="mt-4 rounded-lg bg-gold px-4 py-2 text-center text-sm font-semibold text-ink transition hover:bg-gold-dim">
-                  Launch on {c.name.split(" ")[0]}
+                  Chat on {c.name.split(" ")[0]}
                 </a>
               ) : (
-                <span className="mt-4 rounded-lg border border-edge px-4 py-2 text-center text-sm text-zinc-500">
-                  Launching soon
-                </span>
+                <a href="/start-project" className="mt-4 rounded-lg border border-gold/60 px-4 py-2 text-center text-sm font-semibold text-gold transition hover:bg-gold hover:text-ink">
+                  Get a quote
+                </a>
               )}
             </article>
           );
@@ -240,7 +235,7 @@ export default function AIAssistants() {
       </div>
 
       <div>
-        <h3 className="mb-3 text-lg font-bold text-white">Test the AI Assistant Live</h3>
+        <h3 className="mb-3 text-lg font-bold text-white">Try the website assistant</h3>
         <ChatWidget />
       </div>
     </div>

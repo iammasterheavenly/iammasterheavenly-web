@@ -24,7 +24,7 @@ export default function WhatsAppWedge() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="/start-project" className="rounded-lg bg-gold px-5 py-3 font-semibold text-ink transition hover:bg-gold-dim">Get a WhatsApp ordering quote</a>
-            <a href="#ai" className="rounded-lg border border-edge px-5 py-3 font-semibold text-white transition hover:border-gold hover:text-gold">Test the live AI assistant</a>
+            <a href="#ai" className="rounded-lg border border-edge px-5 py-3 font-semibold text-white transition hover:border-gold hover:text-gold">Try the assistant demo</a>
           </div>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">

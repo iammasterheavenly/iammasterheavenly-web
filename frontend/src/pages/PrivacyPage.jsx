@@ -21,7 +21,7 @@ const SECTIONS = [
       <li><strong>Referral programme.</strong> Your name and WhatsApp number, so we can give you a code, contact you and pay commission.</li>
       <li><strong>AI assistant.</strong> The messages you type, so it can answer. The website chat is not saved in our database. If you use one of our assistants on another app, recent messages are kept for a short time so it can follow the conversation. Please don't share ID numbers, bank details, passwords or health information in a chat.</li>
       <li><strong>Email, WhatsApp and calls.</strong> Your contact details and what you send us, so we can reply.</li>
-      <li><strong>Anonymous statistics.</strong> Pages viewed, features used and which calculator options were chosen. This uses a random number that lasts for one browser tab. We don't store your name, IP address, location or what you type. If your browser sends "Do Not Track", we don't record these statistics.</li>
+      <li><strong>Anonymous statistics.</strong> Pages viewed, features used and which calculator options were chosen. This uses a random number that lasts for one browser tab. We don't store your name, IP address, location or what you type. If your browser sends "Do Not Track", we don't record these statistics. Cloudflare, which hosts the site, also measures visits and page speed.</li>
     </ul>
   )],
   ["basis", "When we may use it", (
@@ -38,7 +38,7 @@ const SECTIONS = [
       <p>We never sell your information. We share it only with services that help us run the website, or when the law requires it:</p>
       <ul>
         <li><strong>Cloudflare</strong> delivers the website, and <strong>Render</strong> and our database host run the server and store form details.</li>
-        <li><strong>Anthropic</strong> processes chat messages to write the AI assistant's replies.</li>
+        <li><strong>Anthropic</strong> processes chat messages to write replies when the AI assistant is running in live mode. In demo mode, our own server answers.</li>
         <li><strong>Meta (WhatsApp, Messenger, Instagram) and Telegram</strong> carry messages you send through those apps. New project requests may also be sent to the founder through Telegram as an alert.</li>
         <li><strong>Google Fonts</strong> supplies the lettering, so Google receives your IP address when a page loads.</li>
         <li><strong>YouTube or TikTok</strong> receive information if you open a page that contains their videos.</li>

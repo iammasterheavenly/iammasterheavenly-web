@@ -24,7 +24,7 @@ const PILLARS = [
   {
     title: "24/7 WhatsApp & Telegram AI Automation",
     blurb: "AI assistants that answer FAQs, capture leads, take orders and book appointments on WhatsApp, Telegram, Messenger and Instagram — while you sleep.",
-    points: [`From ${rand(discounted(950))} setup + ${rand(discounted(350))}/mo`, "Your own knowledge base", "Live demo on this page"],
+    points: [`From ${rand(discounted(950))} setup + ${rand(discounted(350))}/mo`, "Your own knowledge base", "Try the demo on this page"],
   },
   {
     title: "Business Systems: CRMs & Offline-First Inventory",
@@ -205,9 +205,9 @@ export default function Home() {
       {/* AI assistants */}
       <section id="ai" className="scroll-mt-20 border-t border-edge/60 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading eyebrow="Live AI Assistant" title="Test our AI assistant right now">
-            The same Python-powered engine we deploy on WhatsApp, Telegram, Messenger and Instagram. It answers questions,
-            takes bookings and captures leads around the clock.
+          <SectionHeading eyebrow="AI Assistants" title="An assistant for your customers, day and night">
+            We build assistants that answer questions, take bookings and capture leads on WhatsApp, Telegram, Messenger,
+            Instagram or your website. Try the website demo below.
           </SectionHeading>
           <AIAssistants />
         </div>

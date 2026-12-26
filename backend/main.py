@@ -281,6 +281,11 @@ async def ask_llm(messages: list[dict]) -> str:
 def demo_reply(message: str) -> str:
     """Keyword replies used until LLM_API_KEY is set, so the widget always works."""
     m = message.lower()
+    if any(w in m for w in ("trading", "trade", "forex", "robot", "expert advisor", "mt5", "metatrader", "win rate", "win ratio")):
+        return ("We build custom trading robots (MetaTrader 5 / MQL5 or Python) designed around your own "
+                "strategy, with risk limits built in and testing on a demo account first. We don't promise "
+                "profits: past results don't guarantee future performance and trading carries a high risk of "
+                "loss. WhatsApp Master on " + WHATSAPP_DISPLAY + " to discuss your strategy.")
     if any(w in m for w in ("price", "cost", "quote", "how much", "rate")):
         return ("Every project is quoted individually. Try the Hourly Rate & Project Quote "
                 "calculator on this page for a ballpark (it includes 15% VAT and a deposit split), "
@@ -292,11 +297,6 @@ def demo_reply(message: str) -> str:
                 "keeping your tasks organised in Asana, Trello or Notion, admin across several businesses, and "
                 "short daily or weekly briefings. WhatsApp Master on " + WHATSAPP_DISPLAY + " to discuss what you "
                 "need, or see the Virtual Assistant section on this page.")
-    if any(w in m for w in ("trading", "trade", "forex", "robot", "expert advisor", "mt5", "metatrader", "win rate", "win ratio")):
-        return ("We build custom trading robots (MetaTrader 5 / MQL5 or Python) designed around your own "
-                "strategy, with risk limits built in and testing on a demo account first. We don't promise "
-                "profits: past results don't guarantee future performance and trading carries a high risk of "
-                "loss. WhatsApp Master on " + WHATSAPP_DISPLAY + " to discuss your strategy.")
     if any(w in m for w in ("whatsapp", "telegram", "messenger", "instagram", "bot", "assistant", "ai")):
         return ("We build custom AI assistants for WhatsApp, Telegram, Facebook Messenger, "
                 "Instagram DMs and websites, using Python and large language models. They can "
